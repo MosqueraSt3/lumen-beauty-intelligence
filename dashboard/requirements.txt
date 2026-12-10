@@ -1,0 +1,5 @@
+# Streamlit Community Cloud installs this from the repository root (public demo on synthetic data).
+# Editable, so lumen finds config/ and dbt/ in the checkout. Locally, use `make dashboard` / `make dashboard-demo`, which install from uv.lock.
+-e .
+plotly==7.2.0
+streamlit==1.67.0

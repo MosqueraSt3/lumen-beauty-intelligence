@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: dim_competitors
+    description: >
+      Every business found by the competitor census, with its segment, services, rating and a
+      weighted rating that discounts places with few reviews.
+    config:
+      contract: { enforced: true }
+    columns:
+      - { name: place_id, data_type: varchar, constraints: [{ type: not_null }], data_tests: [unique], description: Google Place ID. }
+      - { name: place_name, data_type: varchar, constraints: [{ type: not_null }] }
+      - { name: address, data_type: varchar }
+      - { name: latitude, data_type: double, data_tests: [{ is_between: { arguments: { min_value: -90, max_value: 90 } } }] }
+      - { name: longitude, data_type: double, data_tests: [{ is_between: { arguments: { min_value: -180, max_value: 180 } } }] }
+      - { name: primary_type, data_type: varchar }
+      - name: segment
+        data_type: varchar
+        constraints: [{ type: not_null }]
+        description: "`specialist` (service in the name), `likely_specialist` (found by several service-specific searches), `beauty_generalist`, `hair_salon` or `other`."
+      - { name: is_direct_competitor, data_type: boolean, description: Specialist or likely specialist. }
+      - { name: offers_lashes, data_type: boolean }
+      - { name: offers_brows, data_type: boolean }
+      - { name: offers_micropigmentation, data_type: boolean }
+      - { name: business_status, data_type: varchar }
+      - { name: is_operational, data_type: boolean }
+      - { name: is_own_studio, data_type: boolean, description: True for the studio itself (var `own_place_ids`). }
+      - { name: rating, data_type: "decimal(2,1)", data_tests: [{ is_between: { arguments: { min_value: 1, max_value: 5 } } }] }
+      - { name: review_count, data_type: integer }
+      - name: rating_band
+        data_type: varchar
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [no reviews, under 4.0, 4.0 to 4.4, 4.5 to 4.7, 4.8 to 5.0]
+      - name: weighted_rating
+        data_type: double
+        description: >
+          Bayesian average of the rating, shrunk toward the specialist market average with a prior of
+          `rating_prior_reviews` reviews. Use it to rank competitors fairly.
+      - { name: market_avg_rating, data_type: double, description: Prior mean of the weighted rating (average rating of operational specialists). }
+      - { name: rating_prior_reviews, data_type: integer, description: Prior weight of the weighted rating, in reviews. }
+      - { name: has_website, data_type: boolean }
+      - { name: website_url, data_type: varchar }
+      - { name: google_maps_url, data_type: varchar }
+      - { name: matched_queries, data_type: "varchar[]", description: Census queries that returned this place. }
+      - { name: first_seen_on, data_type: date }
+      - { name: last_seen_on, data_type: date }
+      - { name: runs_seen, data_type: bigint }
+      - { name: is_offline_fixture, data_type: boolean, description: True when the row comes from the fictional fixture. }
+
+  - name: agg_market_by_segment
+    description: Market headline numbers per segment from the latest census, excluding the studio itself.
+    columns:
+      - name: segment
+        data_tests: [unique, not_null]
+
+  - name: mart_direct_competition
+    description: >
+      Operational direct competitors (specialists and likely specialists) plus the studio itself, ranked
+      by weighted rating, with their distance to the studio. Feeds the monthly competition report.
+    columns:
+      - name: place_id
+        data_tests: [unique, not_null]
+      - name: weighted_rank
+        description: 1 = best weighted rating. Ties broken by review count.
+        data_tests: [not_null]
+      - name: distance_km_to_studio
+        description: Straight-line distance to the studio. Null when the studio is not in the census.
+        data_tests:
+          - is_between:
+              arguments: { min_value: 0, max_value: 100 }

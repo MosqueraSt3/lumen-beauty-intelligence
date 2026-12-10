@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: int_family_cycles
+    description: >
+      Per family: the seed's expected cycle, the observed median gap between visits, and `cycle_days_used`
+      (observed once there are `min_returns_for_observed_cycle` returns, otherwise expected).
+    columns:
+      - name: service_family
+        data_tests: [unique, not_null]
+      - name: cycle_days_used
+        data_tests:
+          - not_null
+          - is_between:
+              arguments: { min_value: 1, max_value: 730 }

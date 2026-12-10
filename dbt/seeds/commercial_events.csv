@@ -1,0 +1,29 @@
+event_id,event_key,event_name_es,event_date,date_confidence,kind,families,message_es
+dia_mujer_2026,dia_mujer,Día de la Mujer,2026-03-08,exact,commercial,lashes|brows|micropigmentation|waxing,Mensaje de autocuidado y bonos de regalo.
+festival_musica_ibague_2026,festival_musica_ibague,Festival Nacional de la Música Colombiana (Ibagué),2026-03-15,exact,local,lashes|brows,Lucirse en el festival: agenda prioritaria esa semana.
+semana_santa_2026,semana_santa,Semana Santa,2026-03-29,exact,season,lashes|brows,Lista para las vacaciones: pestañas que duran todo el viaje.
+dia_madre_2026,dia_madre,Día de la Madre,2026-05-10,exact,commercial,lashes|brows|micropigmentation|waxing,Bonos de regalo para mamá; combos madre e hija.
+grados_mitad_ano_2026,grados_mitad_ano,Temporada de grados (mitad de año),2026-06-15,approx,season,lashes|brows|micropigmentation,Look para el grado y las fotos.
+festival_folclorico_2026,festival_folclorico,Festival Folclórico Colombiano (Ibagué),2026-06-22,exact,local,lashes|brows,Brilla en el festival.
+prima_junio_2026,prima_junio,Prima de mitad de año,2026-06-30,exact,payday,lashes|brows|micropigmentation|waxing,Date el gusto con tu prima: paquetes y micropigmentación.
+amor_amistad_2026,amor_amistad,Amor y Amistad,2026-09-19,exact,commercial,lashes|brows,Bonos para regalar a la amiga o la pareja.
+halloween_2026,halloween,Halloween,2026-10-31,exact,commercial,lashes,Efectos fantasía y pestañas de color.
+black_friday_2026,black_friday,Black Friday,2026-11-27,exact,commercial,lashes|brows|micropigmentation|waxing,Paquetes prepagados y bonos con descuento.
+grados_fin_ano_2026,grados_fin_ano,Temporada de grados (fin de año),2026-11-23,approx,season,lashes|brows|micropigmentation,Look para el grado y las fotos.
+prima_diciembre_2026,prima_diciembre,Prima de diciembre,2026-12-20,exact,payday,lashes|brows|micropigmentation|waxing,Date el gusto con tu prima.
+navidad_2026,navidad,Navidad,2026-12-24,exact,season,lashes|brows,Lista para las fiestas: agenda de diciembre.
+ano_nuevo_2026,ano_nuevo,Año Nuevo,2026-12-31,exact,season,lashes|brows,Empieza el año con la mirada lista.
+dia_mujer_2027,dia_mujer,Día de la Mujer,2027-03-08,exact,commercial,lashes|brows|micropigmentation|waxing,Mensaje de autocuidado y bonos de regalo.
+festival_musica_ibague_2027,festival_musica_ibague,Festival Nacional de la Música Colombiana (Ibagué),2027-03-15,approx,local,lashes|brows,Lucirse en el festival: agenda prioritaria esa semana.
+semana_santa_2027,semana_santa,Semana Santa,2027-03-21,exact,season,lashes|brows,Lista para las vacaciones: pestañas que duran todo el viaje.
+dia_madre_2027,dia_madre,Día de la Madre,2027-05-09,exact,commercial,lashes|brows|micropigmentation|waxing,Bonos de regalo para mamá; combos madre e hija.
+grados_mitad_ano_2027,grados_mitad_ano,Temporada de grados (mitad de año),2027-06-15,approx,season,lashes|brows|micropigmentation,Look para el grado y las fotos.
+festival_folclorico_2027,festival_folclorico,Festival Folclórico Colombiano (Ibagué),2027-06-28,approx,local,lashes|brows,Brilla en el festival.
+prima_junio_2027,prima_junio,Prima de mitad de año,2027-06-30,exact,payday,lashes|brows|micropigmentation|waxing,Date el gusto con tu prima: paquetes y micropigmentación.
+amor_amistad_2027,amor_amistad,Amor y Amistad,2027-09-18,exact,commercial,lashes|brows,Bonos para regalar a la amiga o la pareja.
+halloween_2027,halloween,Halloween,2027-10-31,exact,commercial,lashes,Efectos fantasía y pestañas de color.
+black_friday_2027,black_friday,Black Friday,2027-11-26,exact,commercial,lashes|brows|micropigmentation|waxing,Paquetes prepagados y bonos con descuento.
+grados_fin_ano_2027,grados_fin_ano,Temporada de grados (fin de año),2027-11-22,approx,season,lashes|brows|micropigmentation,Look para el grado y las fotos.
+prima_diciembre_2027,prima_diciembre,Prima de diciembre,2027-12-20,exact,payday,lashes|brows|micropigmentation|waxing,Date el gusto con tu prima.
+navidad_2027,navidad,Navidad,2027-12-24,exact,season,lashes|brows,Lista para las fiestas: agenda de diciembre.
+ano_nuevo_2027,ano_nuevo,Año Nuevo,2027-12-31,exact,season,lashes|brows,Empieza el año con la mirada lista.

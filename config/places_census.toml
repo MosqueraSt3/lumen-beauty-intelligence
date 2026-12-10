@@ -1,0 +1,31 @@
+# Competitor census in Ibagué with the Google Places API (New) Text Search.
+#
+# Worst case per run: queries x tiles x 3 pages. Most tiles return fewer than 20 results,
+# so real usage is far lower. LUMEN_PLACES_MAX_REQUESTS_PER_RUN is the hard cap either way.
+
+[area]
+name = "Ibagué urban area"
+# Rough rectangle around the urban area, from El Salado (north) to Picaleña (east).
+south = 4.390
+west = -75.275
+north = 4.480
+east = -75.120
+
+[grid]
+rows = 3
+cols = 3
+# When a query returns the API's 60-result cap in a tile, repeat it on the tile's 4 children,
+# down to this many levels. Only saturated tiles are split, so quiet areas cost nothing extra.
+max_subdivision_depth = 2
+
+[search]
+language_code = "es"
+region_code = "CO"
+queries = [
+    "extensiones de pestañas",
+    "lifting de pestañas",
+    "diseño de cejas",
+    "microblading",
+    "micropigmentación",
+    "estudio de belleza pestañas y cejas",
+]

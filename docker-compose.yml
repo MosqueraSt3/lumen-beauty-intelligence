@@ -1,0 +1,38 @@
+# Local Airflow for scheduled runs: `make airflow-up`, then http://localhost:8080.
+services:
+  airflow:
+    build:
+      context: .
+      dockerfile: docker/airflow.Dockerfile
+    image: lumen-airflow:local
+    # The pool serialises warehouse writes across DAGs (DuckDB allows one writer).
+    command: >
+      bash -c "airflow db migrate &&
+               airflow pools set duckdb 1 'DuckDB allows a single writer' &&
+               exec airflow standalone"
+    ports:
+      - "127.0.0.1:8080:8080"  # local only
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: America/Bogota
+      # The booking app's PostgreSQL runs on the host machine.
+      LUMEN_BOOKINGS_DB_HOST: host.docker.internal
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/project/airflow/dags
+      # No login on this local, loopback-only instance. Never expose it like this.
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"
+    volumes:
+      - .:/opt/project
+      - airflow-home:/opt/airflow
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/api/v2/monitor/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    restart: unless-stopped
+
+volumes:
+  airflow-home:

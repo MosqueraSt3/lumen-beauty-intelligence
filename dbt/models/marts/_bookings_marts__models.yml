@@ -1,0 +1,114 @@
+version: 2
+
+models:
+  - name: fct_bookings
+    description: One row per booking from the studio's booking app, with family, local time and revenue.
+    columns:
+      - name: booking_id
+        data_tests: [unique, not_null]
+      - name: service_family
+        description: lashes, brows, waxing, micropigmentation or add_ons (seed `service_families`).
+        data_tests: [not_null]
+      - name: revenue
+        description: Price charged for completed bookings, the fine for no-shows, 0 otherwise.
+      - name: iso_weekday
+        description: 1 = Monday … 7 = Sunday.
+        data_tests:
+          - is_between:
+              arguments: { min_value: 1, max_value: 7 }
+
+  - name: dim_clients
+    description: >
+      One row per client with bookings: visit history, revenue and where she is in the refill cycle of
+      her main service family, evaluated on the snapshot date. No personal data: `client_key` is a
+      pseudonym.
+    columns:
+      - name: client_key
+        data_tests: [unique, not_null]
+      - name: cycle_status
+        description: >
+          booked (has an upcoming booking), active (inside her cycle), due (1 to 2 cycles since the last
+          visit), at_risk (2 to 4 cycles), lapsed (4+ cycles), add_ons_only, never_completed.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [booked, active, due, at_risk, lapsed, add_ons_only, never_completed]
+
+  - name: agg_monthly_revenue
+    description: Revenue, bookings, clients, new clients and average ticket per month and family.
+    data_tests:
+      - unique_combination:
+          arguments: { columns: [booked_month, service_family] }
+
+  - name: agg_retention_by_family
+    description: >
+      Expected refill cycle vs. the cycle observed in the data (gaps after the first follow-up), the
+      cycle used for client status, and repeat rate, per family.
+    columns:
+      - name: service_family
+        data_tests: [unique, not_null]
+
+  - name: agg_weekly_demand
+    description: Completed bookings and booked hours per weekday and start hour, with weekday utilisation.
+    data_tests:
+      - unique_combination:
+          arguments: { columns: [iso_weekday, start_hour] }
+    columns:
+      - name: weekday_utilisation
+        description: Booked hours / open agenda hours on that weekday over the period with bookings.
+
+  - name: agg_cross_sell
+    description: >
+      For each pair of service families, how many clients of the first have (and have not) used the
+      second. `clients_without_other` is the cross-selling opportunity.
+    data_tests:
+      - unique_combination:
+          arguments: { columns: [base_family, other_family] }
+    columns:
+      - name: clients_without_other
+        data_tests:
+          - is_between:
+              arguments: { min_value: 0, max_value: 100000 }
+
+
+  - name: agg_clients_by_status
+    description: Clients per cycle status and main family, with revenue. No client-level rows.
+    data_tests:
+      - unique_combination:
+          arguments: { columns: [cycle_status, main_family] }
+
+unit_tests:
+  - name: client_cycle_status_covers_every_case
+    description: >
+      Status on 2026-12-05 for a 21-day lash cycle, plus the special cases. A first micropigmentation
+      session 25 days ago is still inside its 45-day touch-up window.
+    model: dim_clients
+    given:
+      - input: ref('int_bookings__enriched')
+        format: csv
+        rows: |
+          client_key,booked_on,status,is_completed,service_family,family_label_es,expected_cycle_days,revenue,days_since_previous_family_visit,snapshot_on
+          active,2026-11-25,completed,true,lashes,Pestañas,21,90000,,2026-12-05
+          due,2026-11-05,completed,true,lashes,Pestañas,21,90000,,2026-12-05
+          at_risk,2026-10-01,completed,true,lashes,Pestañas,21,90000,,2026-12-05
+          lapsed,2026-06-01,completed,true,lashes,Pestañas,21,90000,,2026-12-05
+          booked,2026-10-01,completed,true,lashes,Pestañas,21,90000,,2026-12-05
+          booked,2026-12-10,confirmed,false,lashes,Pestañas,21,0,,2026-12-05
+          addons,2026-11-01,completed,true,add_ons,Adicionales,,15000,,2026-12-05
+          never,2026-11-20,cancelled,false,lashes,Pestañas,21,0,,2026-12-05
+          micro_new,2026-11-10,completed,true,micropigmentation,Micropigmentación,365,250000,,2026-12-05
+      - input: ref('int_family_cycles')
+        rows:
+          - { service_family: lashes, cycle_days_used: 21, first_visit_cycle_days: null }
+          - { service_family: micropigmentation, cycle_days_used: 365, first_visit_cycle_days: 45 }
+    expect:
+      rows:
+        - { client_key: active, cycle_status: active }
+        - { client_key: due, cycle_status: due }
+        - { client_key: at_risk, cycle_status: at_risk }
+        - { client_key: lapsed, cycle_status: lapsed }
+        - { client_key: booked, cycle_status: booked }
+        - { client_key: addons, cycle_status: add_ons_only }
+        - { client_key: never, cycle_status: never_completed }
+        - { client_key: micro_new, cycle_status: active }

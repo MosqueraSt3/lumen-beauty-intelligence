@@ -1,0 +1,34 @@
+# Secrets and local settings
+.env
+CLAUDE.local.md
+# Private brand files (the studio's identity); config/brand.toml is the public default
+config/*.local.toml
+.env.*
+!.env.example
+
+# Data and results never go into git (see docs/adr/0003-data-and-privacy.md)
+/data/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+logs/
+
+# Airflow (local)
+airflow/logs/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

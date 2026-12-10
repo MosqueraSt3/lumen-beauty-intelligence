@@ -1,0 +1,28 @@
+# Local, private dashboard: loopback only and no usage statistics sent to Streamlit.
+[server]
+address = "127.0.0.1"
+port = 8501
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+# The author's brand (Steven Mosquera), dark: the public default. Chart colours come from config/brand.toml.
+# A private deployment overrides these with STREAMLIT_THEME_* variables in .env (see .env.example).
+[theme]
+base = "dark"
+primaryColor = "#4ade80"
+backgroundColor = "#0b0f14"
+secondaryBackgroundColor = "#10161e"
+textColor = "#e7ebf0"
+linkColor = "#4ade80"
+borderColor = "#1e2732"
+showSidebarBorder = true
+baseRadius = "10px"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap, sans-serif"
+headingFont = "Space Grotesk:https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap, sans-serif"
+headingFontWeights = 700
+codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap, monospace"

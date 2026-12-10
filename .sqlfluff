@@ -1,0 +1,22 @@
+[sqlfluff]
+dialect = duckdb
+templater = jinja
+max_line_length = 120
+# AM04: `select *` in import CTEs is the dbt convention. ST07: `using` joins are clearer for single keys.
+exclude_rules = ST06, AM04, ST07
+
+[sqlfluff:templater:jinja]
+apply_dbt_builtins = True
+load_macros_from_path = dbt/macros
+
+[sqlfluff:templater:jinja:context]
+own_place_ids = []
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.functions]
+extended_capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.literals]
+capitalisation_policy = lower

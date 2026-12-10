@@ -1,0 +1,10 @@
+# DANE population projections (CNPV 2018 base, post-COVID update): municipality x area x sex x single age.
+# Yearly source: download once a year with `lumen dane download`, then `lumen dane extract`.
+
+[source]
+url = "https://www.dane.gov.co/files/censo2018/proyecciones-de-poblacion/Municipal/PPED-AreaSexoEdadMun-2018-2042_VP.xlsx"
+sheet = "PobMunicipalxÁreaSexoEdad"
+
+[filter]
+# DIVIPOLA municipality codes to keep. 73001 = Ibagué.
+municipalities = ["73001"]

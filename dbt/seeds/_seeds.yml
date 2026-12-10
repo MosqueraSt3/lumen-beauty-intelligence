@@ -1,0 +1,85 @@
+version: 2
+
+seeds:
+  - name: service_keywords
+    description: >
+      Keywords that reveal which services a business offers when they appear in its name
+      (matched case- and accent-insensitively). Edit this file to tune the classification.
+    config:
+      column_types: { service: varchar, keyword: varchar }
+    columns:
+      - name: service
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [lashes, brows, micropigmentation]
+      - name: keyword
+        data_tests: [not_null, unique]
+
+  - name: service_families
+    description: >
+      Groups the booking app's service categories into families and sets the expected days between
+      visits (refill or touch-up cycle). These are business assumptions: when a family has enough
+      observed returns (var `min_returns_for_observed_cycle`), the observed median replaces them.
+      `first_visit_cycle_days` covers services whose first follow-up differs, like the micropigmentation
+      touch-up ~45 days after the first session. `campaign_lead_days`: how long before a date a campaign
+      must start (micropigmentation needs healing and its touch-up before the date). Add-ons have no cycle.
+    config:
+      column_types:
+        category_slug: varchar
+        service_family: varchar
+        family_label_es: varchar
+        expected_cycle_days: integer
+        first_visit_cycle_days: integer
+        campaign_lead_days: integer
+    columns:
+      - name: category_slug
+        data_tests: [unique, not_null]
+      - name: service_family
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [lashes, brows, waxing, micropigmentation, add_ons]
+      - name: expected_cycle_days
+        data_tests:
+          - is_between:
+              arguments: { min_value: 7, max_value: 730 }
+
+  - name: co_holidays
+    description: Colombian public holidays 2026-2027 (Ley Emiliani included), from scripts/generate_calendar_seeds.py.
+    config:
+      column_types: { holiday_date: date, holiday_name: varchar }
+    columns:
+      - name: holiday_date
+        data_tests: [unique, not_null]
+
+  - name: commercial_events
+    description: >
+      Commercial, payday, seasonal and local dates that move beauty demand, from
+      scripts/generate_calendar_seeds.py. `date_confidence` is `approx` for dates that change every year
+      (local festivals, graduation seasons): confirm them before publishing a campaign.
+    config:
+      column_types:
+        event_id: varchar
+        event_key: varchar
+        event_name_es: varchar
+        event_date: date
+        date_confidence: varchar
+        kind: varchar
+        families: varchar
+        message_es: varchar
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: date_confidence
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [exact, approx]
+      - name: kind
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [commercial, local, season, payday]

@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: agg_month_part_effect
+    description: Bookings and revenue per open day by part of the month, with an index vs. the average day.
+    columns:
+      - name: month_part
+        data_tests: [unique, not_null]
+
+  - name: agg_event_uplift
+    description: >
+      Completed bookings in the 14 days before each commercial date of the observed period vs. the average
+      14-day window. A hint, not a measurement, while there are only a few months of data.
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+
+  - name: mart_campaign_calendar
+    description: >
+      2027 campaigns: one row per commercial date and service family, with campaign start (date minus the
+      family's lead time) and the 2026 hint for that date when available.
+    columns:
+      - name: campaign_id
+        data_tests: [unique, not_null]
+      - name: campaign_start
+        data_tests: [not_null]
+
+  - name: agg_market_size
+    description: >
+      Women in urban Ibagué by age group and year (DANE), with the core market (15 to 64) and, for the
+      snapshot year, the share of the core market the studio serves.
+    data_tests:
+      - unique_combination:
+          arguments: { columns: [year, age_group] }

@@ -1,0 +1,7 @@
+# Default gitleaks rules plus one narrow allowlist.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Synthetic booking fixture: client_key/staff_key hold random UUIDs from a seeded generator, not secrets"
+paths = ['''^tests/fixtures/bookings_synthetic\.json$''']

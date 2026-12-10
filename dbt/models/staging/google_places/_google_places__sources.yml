@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: google_places
+    # Only ever loaded into the temporary warehouse of `lumen competition report` (ADR 0006).
+    tags: [google_places]
+    description: Raw responses from the Google Places API (New), loaded only into the temporary warehouse of a live competition run.
+    schema: raw
+    tables:
+      - name: google_places__text_search
+        description: One row per Text Search response page. `response` is the untouched API payload.
+        config:
+          loaded_at_field: fetched_at
+          freshness:
+            # The census runs monthly.
+            warn_after: { count: 35, period: day }
+            error_after: { count: 45, period: day }
+        columns:
+          - name: run_id
+            data_tests: [not_null]
+          - name: fetched_at
+            data_tests: [not_null]
+          - name: query
+            data_tests: [not_null]
+          - name: tile_id
+            data_tests: [not_null]
+          - name: response
+            data_tests: [not_null]

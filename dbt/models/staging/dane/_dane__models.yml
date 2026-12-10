@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_dane__population
+    description: DANE projections by municipality, year, area (urban, rural, total), sex and single age.
+    data_tests:
+      - unique_combination:
+          arguments: { columns: [municipality_code, year, area, sex, age] }
+    columns:
+      - name: area
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [urban, rural, total]
+      - name: population
+        data_tests:
+          - is_between:
+              arguments: { min_value: 0, max_value: 10000000 }

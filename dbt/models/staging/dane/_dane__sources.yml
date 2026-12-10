@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: dane
+    description: DANE municipal population projections (CNPV 2018 base, post-COVID update), from `lumen dane extract`.
+    schema: raw
+    tables:
+      - name: dane__population
+        description: One row per municipality, year, area, sex and single age (100 = 100 and over).
+        config:
+          loaded_at_field: extracted_at
+          freshness:
+            warn_after: { count: 400, period: day }
+        columns:
+          - name: population
+            data_tests: [not_null]

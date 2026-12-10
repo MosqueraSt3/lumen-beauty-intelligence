@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_google_places__place_observations
+    description: >
+      Every place returned by every Text Search page, typed and renamed. The same place appears once
+      per query, tile and run it showed up in.
+    columns:
+      - name: place_id
+        description: Google Place ID, stable across runs.
+        data_tests: [not_null]
+      - name: place_name
+        data_tests: [not_null]
+      - name: business_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [OPERATIONAL, CLOSED_TEMPORARILY, CLOSED_PERMANENTLY]
+              config:
+                where: business_status is not null
+      - name: rating
+        description: Average Google rating, 1.0 to 5.0. Null when the place has no reviews.
+        data_tests:
+          - is_between:
+              arguments: { min_value: 1, max_value: 5 }
+      - name: review_count
+        description: Number of Google ratings. 0 when the API omits it.
+        data_tests:
+          - is_between:
+              arguments: { min_value: 0, max_value: 1000000 }
+      - name: observed_on
+        description: Date the raw file was ingested (partition of the raw layer).
+        data_tests: [not_null]

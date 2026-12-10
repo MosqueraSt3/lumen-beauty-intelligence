@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: stg_bookings_db__bookings
+    description: Latest snapshot of bookings, with local (America/Bogota) times. One row per booking.
+    columns:
+      - name: booking_id
+        data_tests: [unique, not_null]
+      - name: client_key
+        description: Pseudonymised client ID (HMAC). Cannot be traced back to a person without the app.
+        data_tests: [not_null]
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [pending, confirmed, completed, cancelled, no_show]
+      - name: price_charged
+        data_tests:
+          - is_between:
+              arguments: { min_value: 0, max_value: 5000000 }
+      - name: lead_time_days
+        description: Days between creating the booking and the appointment.
+
+  - name: stg_bookings_db__clients
+    description: Latest snapshot of clients (pseudonymised key and sign-up date only).
+    columns:
+      - name: client_key
+        data_tests: [unique, not_null]
+
+  - name: stg_bookings_db__staff
+    columns:
+      - name: staff_key
+        data_tests: [unique, not_null]
+
+  - name: stg_bookings_db__services
+    description: Services with their category, from the latest snapshot.
+    columns:
+      - name: service_id
+        data_tests: [unique, not_null]
+      - name: category_slug
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: { to: ref('service_families'), field: category_slug }
+
+  - name: stg_bookings_db__availability_slots
+    description: Agenda openings per staff member and day, with open hours.
+    columns:
+      - name: slot_id
+        data_tests: [unique, not_null]
+      - name: open_hours
+        data_tests:
+          - is_between:
+              arguments: { min_value: 0, max_value: 24 }

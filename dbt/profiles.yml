@@ -1,0 +1,8 @@
+lumen:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      # Relative to the directory dbt runs from (the repo root via `make`). Airflow sets an absolute path.
+      path: "{{ env_var('LUMEN_DUCKDB_PATH', 'data/warehouse/lumen.duckdb') }}"
+      threads: 4

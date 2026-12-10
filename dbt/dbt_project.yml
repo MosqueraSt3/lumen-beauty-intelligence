@@ -1,0 +1,55 @@
+name: lumen
+version: "0.1.0"
+config-version: 2
+profile: lumen
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages", "logs"]
+
+vars:
+  # Google Place IDs of the studio itself (comma-separated), so it is flagged and never counted as a
+  # competitor. Kept in the git-ignored .env, not in code, so the repo does not reveal the studio.
+  own_place_ids: "{{ env_var('LUMEN_OWN_PLACE_IDS', '') }}"
+  # Census queries that are not about one specific service; they do not count as evidence of specialism.
+  broad_queries: ["estudio de belleza pestañas y cejas"]
+  # A place without a service keyword in its name that shows up in at least this many service-specific
+  # searches is a likely specialist (Google ties it to those services).
+  likely_specialist_min_service_queries: 3
+  # Use the observed median refill cycle of a family once it has at least this many returns.
+  min_returns_for_observed_cycle: 20
+  # Prior used to shrink ratings with few reviews toward the market average (Bayesian average).
+  rating_prior_reviews: 10
+
+models:
+  lumen:
+    +persist_docs: { relation: true, columns: true }
+    staging:
+      +schema: staging
+      +materialized: view
+      # Google Places models only ever run inside the temporary on-demand analysis (ADR 0006).
+      google_places:
+        +tags: [google_places]
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+      competition:
+        +tags: [google_places]
+    marts:
+      +schema: marts
+      +materialized: table
+      competition:
+        +tags: [google_places]
+
+seeds:
+  lumen:
+    +schema: reference
+    # Seeds are tiny business tables: recreate them every run so a new column never clashes.
+    +full_refresh: true
+
+data_tests:
+  lumen:
+    +store_failures: false

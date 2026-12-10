@@ -1,0 +1,28 @@
+-- One row per booking, enriched. The base for revenue, demand and retention analysis.
+select
+    booking_id,
+    client_key,
+    staff_key,
+    service_id,
+    service_name,
+    category_name,
+    service_family,
+    family_label_es,
+    starts_at_local,
+    booked_on,
+    date_trunc('month', booked_on) as booked_month,
+    isodow(booked_on) as iso_weekday,
+    hour(starts_at_local) as start_hour,
+    duration_minutes,
+    status,
+    is_completed,
+    is_retouch,
+    price_charged,
+    revenue,
+    deposit_amount,
+    fine_amount,
+    lead_time_days,
+    family_visit_number,
+    days_since_previous_family_visit,
+    snapshot_on
+from {{ ref('int_bookings__enriched') }}

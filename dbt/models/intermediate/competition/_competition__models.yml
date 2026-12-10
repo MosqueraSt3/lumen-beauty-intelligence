@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: int_places__latest
+    description: One row per place with its latest observation and its history across census runs.
+    columns:
+      - name: place_id
+        data_tests: [unique, not_null]
+
+  - name: int_places__classified
+    description: >
+      Adds the services each place offers (keywords from `service_keywords` found in its name) and its
+      segment: `specialist` (the name names a lash, brow or micropigmentation service),
+      `likely_specialist` (no keyword in the name, but it shows up in at least
+      `likely_specialist_min_service_queries` service-specific searches), `hair_salon`,
+      `beauty_generalist` or `other`.
+    columns:
+      - name: place_id
+        data_tests: [unique, not_null]
+      - name: service_query_count
+        description: How many service-specific census queries returned this place.
+      - name: segment
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [specialist, likely_specialist, beauty_generalist, hair_salon, other]
+
+unit_tests:
+  - name: classifies_places_by_name_and_type
+    description: Name keywords win, then service-specific searches (the broad query does not count), then Google types. Matching ignores case and accents.
+    model: int_places__classified
+    given:
+      - input: ref('int_places__latest')
+        rows:
+          - { place_id: a, place_name: "Luna PESTAÑAS & Cejas", primary_type: beauty_salon, place_types: [beauty_salon] }
+          - { place_id: b, place_name: "Studio Microblading", primary_type: hair_salon, place_types: [hair_salon] }
+          - { place_id: c, place_name: "Salón Bella", primary_type: hair_salon, place_types: [hair_salon] }
+          - { place_id: d, place_name: "Spa Serena", primary_type: spa, place_types: [spa] }
+          - { place_id: e, place_name: "Tienda Central", primary_type: store, place_types: [store] }
+          - { place_id: f, place_name: "Ana Studio", primary_type: beauty_salon, place_types: [beauty_salon], matched_queries: [microblading, diseño de cejas, lifting de pestañas, estudio de belleza pestañas y cejas] }
+          - { place_id: g, place_name: "Eva Studio", primary_type: beauty_salon, place_types: [beauty_salon], matched_queries: [microblading, diseño de cejas, estudio de belleza pestañas y cejas] }
+      - input: ref('service_keywords')
+        rows:
+          - { service: lashes, keyword: pestaña }
+          - { service: brows, keyword: ceja }
+          - { service: micropigmentation, keyword: microblading }
+    expect:
+      rows:
+        - { place_id: a, segment: specialist, offers_lashes: true, offers_brows: true, offers_micropigmentation: false }
+        - { place_id: b, segment: specialist, offers_lashes: false, offers_brows: false, offers_micropigmentation: true }
+        - { place_id: c, segment: hair_salon, offers_lashes: false, offers_brows: false, offers_micropigmentation: false }
+        - { place_id: d, segment: beauty_generalist, offers_lashes: false, offers_brows: false, offers_micropigmentation: false }
+        - { place_id: e, segment: other, offers_lashes: false, offers_brows: false, offers_micropigmentation: false }
+        - { place_id: f, segment: likely_specialist, offers_lashes: false, offers_brows: false, offers_micropigmentation: false }
+        - { place_id: g, segment: beauty_generalist, offers_lashes: false, offers_brows: false, offers_micropigmentation: false }

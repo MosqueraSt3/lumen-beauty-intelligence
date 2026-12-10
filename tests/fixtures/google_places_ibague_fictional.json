@@ -1,0 +1,805 @@
+{
+  "_comment": "FICTIONAL data for offline runs and tests. None of these businesses exist.",
+  "places": [
+    {
+      "id": "fixture-place-001",
+      "displayName": {
+        "text": "Aurora Brow Bar (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 72 # 15-18, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.446991,
+        "longitude": -75.268273
+      },
+      "types": [
+        "beauty_salon",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "beauty_salon",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-001",
+      "matches": [
+        "diseño de cejas",
+        "microblading",
+        "estudio de belleza pestañas y cejas"
+      ],
+      "rating": 4.6,
+      "userRatingCount": 27
+    },
+    {
+      "id": "fixture-place-002",
+      "displayName": {
+        "text": "Brisa Micropigmentación (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 18 # 2-12, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.468727,
+        "longitude": -75.259046
+      },
+      "types": [
+        "beauty_salon",
+        "health",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "beauty_salon",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-002",
+      "matches": [
+        "micropigmentación",
+        "microblading",
+        "diseño de cejas"
+      ],
+      "rating": 3.9,
+      "userRatingCount": 90
+    },
+    {
+      "id": "fixture-place-003",
+      "displayName": {
+        "text": "Canela Spa & Belleza (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 117 # 15-58, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.394282,
+        "longitude": -75.242373
+      },
+      "types": [
+        "spa",
+        "beauty_salon",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "spa",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-003",
+      "matches": [
+        "estudio de belleza pestañas y cejas",
+        "lifting de pestañas",
+        "diseño de cejas"
+      ],
+      "rating": 4.4,
+      "userRatingCount": 260
+    },
+    {
+      "id": "fixture-place-004",
+      "displayName": {
+        "text": "Dalia Peluquería (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 97 # 18-20, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.392559,
+        "longitude": -75.151933
+      },
+      "types": [
+        "hair_salon",
+        "hair_care",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "hair_salon",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-004",
+      "matches": [
+        "estudio de belleza pestañas y cejas"
+      ],
+      "rating": 3.9,
+      "userRatingCount": 90
+    },
+    {
+      "id": "fixture-place-005",
+      "displayName": {
+        "text": "Esmeralda Uñas y Pestañas (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 98 # 39-34, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.40079,
+        "longitude": -75.215391
+      },
+      "types": [
+        "nail_salon",
+        "beauty_salon",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "nail_salon",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-005",
+      "matches": [
+        "extensiones de pestañas",
+        "lifting de pestañas"
+      ],
+      "rating": 4.7,
+      "userRatingCount": 46
+    },
+    {
+      "id": "fixture-place-006",
+      "displayName": {
+        "text": "Flor de Lis Lash Studio (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 30 # 36-38, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.438116,
+        "longitude": -75.127006
+      },
+      "types": [
+        "beauty_salon",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "beauty_salon",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-006",
+      "matches": [
+        "extensiones de pestañas",
+        "lifting de pestañas",
+        "estudio de belleza pestañas y cejas"
+      ],
+      "rating": 4.8,
+      "userRatingCount": 90
+    },
+    {
+      "id": "fixture-place-007",
+      "displayName": {
+        "text": "Gardenia Brow Bar (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 21 # 15-99, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.466107,
+        "longitude": -75.185975
+      },
+      "types": [
+        "beauty_salon",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "beauty_salon",
+      "businessStatus": "CLOSED_PERMANENTLY",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-007",
+      "matches": [
+        "diseño de cejas",
+        "microblading",
+        "estudio de belleza pestañas y cejas"
+      ],
+      "rating": 4.0,
+      "userRatingCount": 3,
+      "websiteUri": "https://gardenia.example.invalid"
+    },
+    {
+      "id": "fixture-place-008",
+      "displayName": {
+        "text": "Hortensia Micropigmentación (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 126 # 24-21, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.41202,
+        "longitude": -75.256951
+      },
+      "types": [
+        "beauty_salon",
+        "health",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "beauty_salon",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-008",
+      "matches": [
+        "micropigmentación",
+        "microblading",
+        "diseño de cejas"
+      ],
+      "rating": 4.1,
+      "userRatingCount": 27,
+      "websiteUri": "https://hortensia.example.invalid"
+    },
+    {
+      "id": "fixture-place-009",
+      "displayName": {
+        "text": "Iris Spa & Belleza (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 53 # 35-94, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.41496,
+        "longitude": -75.132438
+      },
+      "types": [
+        "spa",
+        "beauty_salon",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "spa",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-009",
+      "matches": [
+        "estudio de belleza pestañas y cejas",
+        "lifting de pestañas",
+        "diseño de cejas"
+      ],
+      "rating": 3.9,
+      "userRatingCount": 3
+    },
+    {
+      "id": "fixture-place-010",
+      "displayName": {
+        "text": "Jazmín Peluquería (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 66 # 21-99, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.415216,
+        "longitude": -75.134117
+      },
+      "types": [
+        "hair_salon",
+        "hair_care",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "hair_salon",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-010",
+      "matches": [
+        "estudio de belleza pestañas y cejas"
+      ],
+      "rating": 4.7,
+      "userRatingCount": 260,
+      "websiteUri": "https://jazmín.example.invalid"
+    },
+    {
+      "id": "fixture-place-011",
+      "displayName": {
+        "text": "Kala Uñas y Pestañas (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 26 # 14-73, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.394761,
+        "longitude": -75.224997
+      },
+      "types": [
+        "nail_salon",
+        "beauty_salon",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "nail_salon",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-011",
+      "matches": [
+        "extensiones de pestañas",
+        "lifting de pestañas"
+      ],
+      "rating": 4.8,
+      "userRatingCount": 27,
+      "websiteUri": "https://kala.example.invalid"
+    },
+    {
+      "id": "fixture-place-012",
+      "displayName": {
+        "text": "Lirio Lash Studio (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 46 # 17-18, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.448368,
+        "longitude": -75.213051
+      },
+      "types": [
+        "beauty_salon",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "beauty_salon",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-012",
+      "matches": [
+        "extensiones de pestañas",
+        "lifting de pestañas",
+        "estudio de belleza pestañas y cejas"
+      ],
+      "rating": 3.9,
+      "userRatingCount": 140
+    },
+    {
+      "id": "fixture-place-013",
+      "displayName": {
+        "text": "Magnolia Brow Bar (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 102 # 15-18, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.414596,
+        "longitude": -75.184897
+      },
+      "types": [
+        "beauty_salon",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "beauty_salon",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-013",
+      "matches": [
+        "diseño de cejas",
+        "microblading",
+        "estudio de belleza pestañas y cejas"
+      ],
+      "rating": 4.3,
+      "userRatingCount": 90,
+      "websiteUri": "https://magnolia.example.invalid"
+    },
+    {
+      "id": "fixture-place-014",
+      "displayName": {
+        "text": "Nube Micropigmentación (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 118 # 39-9, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.396052,
+        "longitude": -75.255662
+      },
+      "types": [
+        "beauty_salon",
+        "health",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "beauty_salon",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-014",
+      "matches": [
+        "micropigmentación",
+        "microblading",
+        "diseño de cejas"
+      ],
+      "rating": 4.1,
+      "userRatingCount": 8
+    },
+    {
+      "id": "fixture-place-015",
+      "displayName": {
+        "text": "Orquídea Spa & Belleza (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 12 # 8-88, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.432252,
+        "longitude": -75.234539
+      },
+      "types": [
+        "spa",
+        "beauty_salon",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "spa",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-015",
+      "matches": [
+        "estudio de belleza pestañas y cejas",
+        "lifting de pestañas",
+        "diseño de cejas"
+      ],
+      "rating": 4.8,
+      "userRatingCount": 260
+    },
+    {
+      "id": "fixture-place-016",
+      "displayName": {
+        "text": "Perla Peluquería (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 121 # 11-59, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.458099,
+        "longitude": -75.221314
+      },
+      "types": [
+        "hair_salon",
+        "hair_care",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "hair_salon",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-016",
+      "matches": [
+        "estudio de belleza pestañas y cejas"
+      ],
+      "rating": 3.6,
+      "userRatingCount": 27
+    },
+    {
+      "id": "fixture-place-017",
+      "displayName": {
+        "text": "Quimera Uñas y Pestañas (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 139 # 7-81, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.453893,
+        "longitude": -75.127189
+      },
+      "types": [
+        "nail_salon",
+        "beauty_salon",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "nail_salon",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-017",
+      "matches": [
+        "extensiones de pestañas",
+        "lifting de pestañas"
+      ],
+      "rating": 4.0,
+      "userRatingCount": 8
+    },
+    {
+      "id": "fixture-place-018",
+      "displayName": {
+        "text": "Rosa Azul Lash Studio (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 148 # 34-1, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.444371,
+        "longitude": -75.249227
+      },
+      "types": [
+        "beauty_salon",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "beauty_salon",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-018",
+      "matches": [
+        "extensiones de pestañas",
+        "lifting de pestañas",
+        "estudio de belleza pestañas y cejas"
+      ],
+      "rating": 4.4,
+      "userRatingCount": 8
+    },
+    {
+      "id": "fixture-place-019",
+      "displayName": {
+        "text": "Salvia Brow Bar (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 71 # 4-31, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.401621,
+        "longitude": -75.217916
+      },
+      "types": [
+        "beauty_salon",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "beauty_salon",
+      "businessStatus": "CLOSED_PERMANENTLY",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-019",
+      "matches": [
+        "diseño de cejas",
+        "microblading",
+        "estudio de belleza pestañas y cejas"
+      ],
+      "rating": 4.8,
+      "userRatingCount": 27
+    },
+    {
+      "id": "fixture-place-020",
+      "displayName": {
+        "text": "Tulipán Micropigmentación (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 146 # 9-17, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.399366,
+        "longitude": -75.199587
+      },
+      "types": [
+        "beauty_salon",
+        "health",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "beauty_salon",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-020",
+      "matches": [
+        "micropigmentación",
+        "microblading",
+        "diseño de cejas"
+      ],
+      "rating": 4.5,
+      "userRatingCount": 3
+    },
+    {
+      "id": "fixture-place-021",
+      "displayName": {
+        "text": "Umbra Spa & Belleza (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 64 # 35-97, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.406201,
+        "longitude": -75.193377
+      },
+      "types": [
+        "spa",
+        "beauty_salon",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "spa",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-021",
+      "matches": [
+        "estudio de belleza pestañas y cejas",
+        "lifting de pestañas",
+        "diseño de cejas"
+      ],
+      "rating": 4.6,
+      "userRatingCount": 90,
+      "websiteUri": "https://umbra.example.invalid"
+    },
+    {
+      "id": "fixture-place-022",
+      "displayName": {
+        "text": "Violeta Peluquería (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 122 # 34-58, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.418808,
+        "longitude": -75.123723
+      },
+      "types": [
+        "hair_salon",
+        "hair_care",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "hair_salon",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-022",
+      "matches": [
+        "estudio de belleza pestañas y cejas"
+      ],
+      "rating": 3.8,
+      "userRatingCount": 46,
+      "websiteUri": "https://violeta.example.invalid"
+    },
+    {
+      "id": "fixture-place-023",
+      "displayName": {
+        "text": "Wara Uñas y Pestañas (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 66 # 1-10, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.421075,
+        "longitude": -75.184342
+      },
+      "types": [
+        "nail_salon",
+        "beauty_salon",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "nail_salon",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-023",
+      "matches": [
+        "extensiones de pestañas",
+        "lifting de pestañas"
+      ],
+      "rating": 4.6,
+      "userRatingCount": 15,
+      "websiteUri": "https://wara.example.invalid"
+    },
+    {
+      "id": "fixture-place-024",
+      "displayName": {
+        "text": "Xiomara Lash Studio (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 28 # 33-31, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.397796,
+        "longitude": -75.267319
+      },
+      "types": [
+        "beauty_salon",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "beauty_salon",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-024",
+      "matches": [
+        "extensiones de pestañas",
+        "lifting de pestañas",
+        "estudio de belleza pestañas y cejas"
+      ],
+      "rating": 4.0,
+      "userRatingCount": 46
+    },
+    {
+      "id": "fixture-place-025",
+      "displayName": {
+        "text": "Yuca Brow Bar (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 72 # 31-53, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.438374,
+        "longitude": -75.16422
+      },
+      "types": [
+        "beauty_salon",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "beauty_salon",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-025",
+      "matches": [
+        "diseño de cejas",
+        "microblading",
+        "estudio de belleza pestañas y cejas"
+      ],
+      "rating": 3.9,
+      "userRatingCount": 140,
+      "websiteUri": "https://yuca.example.invalid"
+    },
+    {
+      "id": "fixture-place-026",
+      "displayName": {
+        "text": "Zafiro Micropigmentación (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 23 # 7-8, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.42907,
+        "longitude": -75.208887
+      },
+      "types": [
+        "beauty_salon",
+        "health",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "beauty_salon",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-026",
+      "matches": [
+        "micropigmentación",
+        "microblading",
+        "diseño de cejas"
+      ],
+      "rating": 4.2,
+      "userRatingCount": 140,
+      "websiteUri": "https://zafiro.example.invalid"
+    },
+    {
+      "id": "fixture-place-027",
+      "displayName": {
+        "text": "Alba Spa & Belleza (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 147 # 29-18, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.466104,
+        "longitude": -75.23495
+      },
+      "types": [
+        "spa",
+        "beauty_salon",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "spa",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-027",
+      "matches": [
+        "estudio de belleza pestañas y cejas",
+        "lifting de pestañas",
+        "diseño de cejas"
+      ],
+      "rating": 4.2,
+      "userRatingCount": 15,
+      "websiteUri": "https://alba.example.invalid"
+    },
+    {
+      "id": "fixture-place-028",
+      "displayName": {
+        "text": "Bruma Peluquería (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Calle 150 # 7-7, Ibagué, Tolima, Colombia",
+      "location": {
+        "latitude": 4.413483,
+        "longitude": -75.134433
+      },
+      "types": [
+        "hair_salon",
+        "hair_care",
+        "point_of_interest",
+        "establishment"
+      ],
+      "primaryType": "hair_salon",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/fixture-place-028",
+      "matches": [
+        "estudio de belleza pestañas y cejas"
+      ],
+      "rating": 4.5,
+      "userRatingCount": 140
+    },
+    {
+      "id": "fixture-place-outside",
+      "displayName": {
+        "text": "Fuera del Área Lash (ficticio)",
+        "languageCode": "es"
+      },
+      "formattedAddress": "Espinal, Tolima, Colombia",
+      "location": {
+        "latitude": 4.15,
+        "longitude": -74.88
+      },
+      "types": [
+        "beauty_salon"
+      ],
+      "primaryType": "beauty_salon",
+      "businessStatus": "OPERATIONAL",
+      "googleMapsUri": "https://maps.example.invalid/place/outside",
+      "rating": 4.9,
+      "userRatingCount": 12,
+      "matches": [
+        "extensiones de pestañas",
+        "lifting de pestañas",
+        "diseño de cejas",
+        "microblading",
+        "micropigmentación",
+        "estudio de belleza pestañas y cejas"
+      ]
+    }
+  ]
+}

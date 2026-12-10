@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: bookings_db
+    description: >
+      Full snapshots of the studio's booking app (PostgreSQL), extracted by `lumen bookings extract`
+      through the read-only role `lumen_reader`. Client and staff IDs are pseudonymised (HMAC) before
+      storage. Timestamps are UTC without time zone, as Prisma stores them.
+    schema: raw
+    config:
+      loaded_at_field: extracted_at
+      freshness:
+        warn_after: { count: 8, period: day }
+        error_after: { count: 15, period: day }
+    tables:
+      - name: bookings_db__bookings
+      - name: bookings_db__clients
+      - name: bookings_db__staff
+      - name: bookings_db__services
+      - name: bookings_db__service_categories
+      - name: bookings_db__availability_slots
+      - name: bookings_db__reviews
