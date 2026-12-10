@@ -4,7 +4,7 @@ Market intelligence for a lash and brow studio in Ibagué, Colombia. Lumen colle
 
 Most beauty studios decide by intuition. Lumen is the data engineering layer that lets a small studio decide with evidence, on a budget of zero, without storing anyone's personal data and within the terms of every API it uses.
 
-**Live demo** (synthetic data): _link added after deployment_
+**Live demo** (synthetic data): https://lumen-beauty-intelligence.streamlit.app
 
 ![Dashboard summary on synthetic data](docs/img/dashboard-resumen.jpg)
 
