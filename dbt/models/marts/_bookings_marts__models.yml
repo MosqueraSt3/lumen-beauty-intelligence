@@ -19,21 +19,33 @@ models:
 
   - name: dim_clients
     description: >
-      One row per client with bookings: visit history, revenue and where she is in the refill cycle of
-      her main service family, evaluated on the snapshot date. No personal data: `client_key` is a
+      One row per client with bookings: visit history, revenue and where they are in the refill cycle of
+      their main service family, evaluated on the snapshot date. No personal data: `client_key` is a
       pseudonym.
     columns:
       - name: client_key
         data_tests: [unique, not_null]
       - name: cycle_status
         description: >
-          booked (has an upcoming booking), active (inside her cycle), due (1 to 2 cycles since the last
-          visit), at_risk (2 to 4 cycles), lapsed (4+ cycles), add_ons_only, never_completed.
+          booked (has an upcoming booking), active (inside the cycle), due (past the cycle), at_risk
+          (`at_risk_after_due_days` past it), lapsed (`lapsed_after_due_days` past it), add_ons_only,
+          never_completed. Same rule as the booking app's follow-up list.
         data_tests:
           - not_null
           - accepted_values:
               arguments:
                 values: [booked, active, due, at_risk, lapsed, add_ons_only, never_completed]
+      - name: expected_cycle_days
+        description: The client's cycle in days; see `cycle_source`.
+      - name: cycle_source
+        description: >
+          Where the cycle comes from: service (retouch interval set in the booking app for the last visit's
+          services), first_visit (the family's first follow-up, after a single visit), observed or assumed
+          (the family's cycle from int_family_cycles, when the service has no interval).
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [service, first_visit, observed, assumed]
 
   - name: agg_monthly_revenue
     description: Revenue, bookings, clients, new clients and average ticket per month and family.

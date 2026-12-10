@@ -21,6 +21,10 @@ vars:
   likely_specialist_min_service_queries: 3
   # Use the observed median refill cycle of a family once it has at least this many returns.
   min_returns_for_observed_cycle: 20
+  # Client status past the cycle, as in the booking app (Clientes → Actividad): due at the cycle,
+  # at risk this many days later, lapsed this many days later.
+  at_risk_after_due_days: 24
+  lapsed_after_due_days: 69
   # Prior used to shrink ratings with few reviews toward the market average (Bayesian average).
   rating_prior_reviews: 10
 

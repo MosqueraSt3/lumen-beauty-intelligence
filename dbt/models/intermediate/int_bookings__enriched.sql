@@ -24,6 +24,7 @@ joined as (
         services.service_name,
         services.category_name,
         services.duration_minutes,
+        services.retouch_interval_days,
         families.service_family,
         families.family_label_es,
         families.expected_cycle_days,

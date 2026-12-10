@@ -56,6 +56,7 @@ services = [
         "duration_minutes": minutes,
         "price": f"{price:.2f}",
         "retouch_price": f"{refill:.2f}" if refill else None,
+        "retouch_interval_days": cycle or None,
         "requires_patch_test": slug == "micropigmentacion",
         "is_active": True,
         "created_at": "2026-04-01 12:00:00",

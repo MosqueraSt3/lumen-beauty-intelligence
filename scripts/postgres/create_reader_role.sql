@@ -23,8 +23,8 @@ grant select (id, client_id, staff_id, service_id, starts_at, ends_at, status, i
     on bookings to lumen_reader;
 grant select (id, role, created_at) on users to lumen_reader;
 grant select (id, is_active, is_partner, created_at) on staff to lumen_reader;
-grant select (id, category_id, name, duration_minutes, price, retouch_price, requires_patch_test,
-              is_active, created_at)
+grant select (id, category_id, name, duration_minutes, price, retouch_price, retouch_interval_days,
+              requires_patch_test, is_active, created_at)
     on services to lumen_reader;
 grant select (id, name, slug, display_order) on service_categories to lumen_reader;
 grant select (id, staff_id, slot_date, start_time, end_time, is_blocked)

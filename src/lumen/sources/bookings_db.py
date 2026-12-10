@@ -58,7 +58,8 @@ SPECS: tuple[ExtractSpec, ...] = (
         table="services",
         query="""
             select id::text as service_id, category_id::text as category_id, name as service_name,
-                   duration_minutes, price, retouch_price, requires_patch_test, is_active, created_at
+                   duration_minutes, price, retouch_price, retouch_interval_days, requires_patch_test,
+                   is_active, created_at
             from services
         """,
     ),

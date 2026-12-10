@@ -139,12 +139,11 @@ def build_insights(data: ClientsData) -> list[tuple[str, str]]:
     fam = {f["service_family"]: f for f in data.families}
     due = data.statuses.get("due", {"clients": 0, "avg_revenue": 0.0})
     if due["clients"]:
-        lashes = fam.get("lashes")
-        cycle = f" (pestañas cada {lashes['cycle_days_used']} días)" if lashes else ""
         insights.append(
             (
                 f"{int(due['clients'])} clientas ya deberían haber vuelto",
-                f"Según su ciclo{cycle}, están en su ventana de retoque y no tienen cita. En promedio cada "
+                "Según el retoque definido en la app para su último servicio, ya les toca y no tienen cita. "
+                "En promedio cada "
                 f"una ha dejado {money(due['avg_revenue'])}. Un recordatorio por WhatsApp esta semana es "
                 "la acción con mejor retorno.",
             )
@@ -155,7 +154,8 @@ def build_insights(data: ClientsData) -> list[tuple[str, str]]:
         insights.append(
             (
                 f"{risk} en riesgo y {lapsed} que no han vuelto",
-                "Las que están en riesgo pasaron dos ciclos sin venir: un incentivo puntual (por ejemplo, "
+                "Las que están en riesgo llevan más de tres semanas pasadas de su retoque: un incentivo "
+                "puntual (por ejemplo, "
                 "un precio de retoque aunque ya no aplique) puede recuperarlas. A las que no han vuelto vale "
                 "la pena preguntarles por qué: es información que ningún competidor tiene.",
             )
@@ -165,8 +165,8 @@ def build_insights(data: ClientsData) -> list[tuple[str, str]]:
         insights.append(
             (
                 f"Sus clientas de pestañas vuelven cada {lashes['cycle_days_used']} días",
-                f"No cada {lashes['expected_cycle_days']}, como se suponía. Programen el recordatorio de "
-                f"retoque hacia el día {max(lashes['cycle_days_used'] - 2, 1)} después de cada cita.",
+                f"No cada {lashes['expected_cycle_days']}, como suponía Lumen. Revisen que el retoque de los "
+                f"servicios de pestañas en la app esté cerca de {lashes['cycle_days_used']} días.",
             )
         )
     pair = next(

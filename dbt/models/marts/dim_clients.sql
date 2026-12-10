@@ -1,6 +1,8 @@
--- One row per client who has booked, with her visit history and where she is in her refill cycle.
--- Status is evaluated on the snapshot date against the cycle of her main service family
--- (int_family_cycles: observed when there is enough data, otherwise the seed's assumption).
+-- One row per client who has booked, with their visit history and where they are in their refill cycle.
+-- The cycle is the retouch interval the studio set in the booking app for the services of the client's last
+-- visit in their main family (the shortest, if several). Without one, the family's cycle (int_family_cycles:
+-- observed when there is enough data, otherwise the seed's assumption). Status follows the booking app's rule
+-- on the snapshot date: due at the cycle, at risk and lapsed a fixed number of days later.
 with bookings as (
 
     select * from {{ ref('int_bookings__enriched') }}
@@ -38,18 +40,51 @@ main_family_visits as (
 
 ),
 
+last_family_visits as (
+
+    -- The services of the last visit in each family
+    select
+        client_key,
+        service_family,
+        retouch_interval_days
+    from completed
+    where service_family <> 'add_ons'
+    qualify booked_on = max(booked_on) over (partition by client_key, service_family)
+
+),
+
+last_family_visit_services as (
+
+    -- The shortest retouch interval the studio set for those services
+    select
+        client_key,
+        service_family,
+        min(retouch_interval_days) as service_cycle_days
+    from last_family_visits
+    group by client_key, service_family
+
+),
+
 main_family as (
 
     select
         main_family_visits.*,
-        -- After a single visit, families with a first follow-up (micropigmentation touch-up) use it.
         case
+            -- After a single visit, families with a first follow-up (micropigmentation touch-up) use it.
             when main_family_visits.family_visits = 1 and cycles.first_visit_cycle_days is not null
                 then cycles.first_visit_cycle_days
-            else cycles.cycle_days_used
-        end as expected_cycle_days
+            else coalesce(services.service_cycle_days, cycles.cycle_days_used)
+        end as expected_cycle_days,
+        case
+            when main_family_visits.family_visits = 1 and cycles.first_visit_cycle_days is not null
+                then 'first_visit'
+            when services.service_cycle_days is not null then 'service'
+            when cycles.is_cycle_observed then 'observed'
+            else 'assumed'
+        end as cycle_source
     from main_family_visits
     left join {{ ref('int_family_cycles') }} as cycles using (service_family)
+    left join last_family_visit_services as services using (client_key, service_family)
 
 ),
 
@@ -84,6 +119,7 @@ select
     main_family.service_family as main_family,
     main_family.family_label_es as main_family_label_es,
     main_family.expected_cycle_days,
+    main_family.cycle_source,
     main_family.last_family_visit_on,
     main_family.last_family_visit_on + to_days(main_family.expected_cycle_days) as next_visit_due_on,
     date_diff('day', main_family.last_family_visit_on, as_of.as_of_date) as days_since_last_family_visit,
@@ -97,10 +133,10 @@ select
             < main_family.expected_cycle_days then 'active'
         when
             date_diff('day', main_family.last_family_visit_on, as_of.as_of_date)
-            < 2 * main_family.expected_cycle_days then 'due'
+            < main_family.expected_cycle_days + {{ var('at_risk_after_due_days') }} then 'due'
         when
             date_diff('day', main_family.last_family_visit_on, as_of.as_of_date)
-            < 4 * main_family.expected_cycle_days then 'at_risk'
+            < main_family.expected_cycle_days + {{ var('lapsed_after_due_days') }} then 'at_risk'
         else 'lapsed'
     end as cycle_status,
     as_of.as_of_date

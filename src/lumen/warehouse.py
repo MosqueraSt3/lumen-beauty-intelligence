@@ -76,6 +76,7 @@ BOOKINGS_DB = tuple(
             "duration_minutes": "INTEGER",
             "price": "DECIMAL(10,2)",
             "retouch_price": "DECIMAL(10,2)",
+            "retouch_interval_days": "INTEGER",
             "requires_patch_test": "BOOLEAN",
             "is_active": "BOOLEAN",
             "created_at": "TIMESTAMP",

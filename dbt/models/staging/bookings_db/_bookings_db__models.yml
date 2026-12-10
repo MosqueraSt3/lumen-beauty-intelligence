@@ -42,6 +42,13 @@ models:
           - not_null
           - relationships:
               arguments: { to: ref('service_families'), field: category_slug }
+      - name: retouch_interval_days
+        description: >
+          Days after this service until the client is due for a retouch, as set by the studio in the booking
+          app. Null when not tracked (add-ons) and in snapshots taken before the app had the field.
+        data_tests:
+          - is_between:
+              arguments: { min_value: 1, max_value: 730 }
 
   - name: stg_bookings_db__availability_slots
     description: Agenda openings per staff member and day, with open hours.

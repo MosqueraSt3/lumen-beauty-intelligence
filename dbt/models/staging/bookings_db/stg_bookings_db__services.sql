@@ -18,6 +18,7 @@ select
     services.duration_minutes,
     services.price as list_price,
     services.retouch_price as list_retouch_price,
+    services.retouch_interval_days,
     services.requires_patch_test,
     services.is_active
 from services
