@@ -11,6 +11,7 @@ st.title("Clientas")
 status = table("clients_by_status")
 retention = table("retention_by_family")
 cross = table("cross_sell")
+satisfaction = table("satisfaction")
 if status.empty:
     st.info("Aún no hay datos de clientas.")
     st.stop()
@@ -71,6 +72,39 @@ with st.container():
             "Real (días)": st.column_config.NumberColumn(format="%.0f"),
         },
     )
+
+st.subheader("Satisfacción")
+if satisfaction.empty or satisfaction["responses"].sum() == 0:
+    st.caption("Aún no hay respuestas de la encuesta que la app envía después de cada cita.")
+else:
+    answered = satisfaction[satisfaction["responses"] > 0]
+    responses = int(answered["responses"].sum())
+    s1, s2, s3 = st.columns(3)
+    average = (answered["avg_rating"] * answered["responses"]).sum() / responses
+    s1.metric("Calificación promedio", f"{average:.1f} de 5")
+    s2.metric("Respuestas", responses)
+    s3.metric("Respondió", f"{responses / satisfaction['completed_bookings'].sum():.0%}")
+    st.dataframe(
+        answered.rename(
+            columns={
+                "family_label_es": "Familia",
+                "responses": "Respuestas",
+                "response_rate": "Respondió",
+                "avg_rating": "Promedio",
+                "five_star_share": "5 estrellas",
+                "low_rating_share": "3 o menos",
+            }
+        )[["Familia", "Respuestas", "Respondió", "Promedio", "5 estrellas", "3 o menos"]],
+        hide_index=True,
+        width="stretch",
+        column_config={
+            "Respondió": st.column_config.ProgressColumn(format="percent", min_value=0, max_value=1),
+            "Promedio": st.column_config.NumberColumn(format="%.1f ★"),
+            "5 estrellas": st.column_config.NumberColumn(format="percent"),
+            "3 o menos": st.column_config.NumberColumn(format="percent"),
+        },
+    )
+    st.caption("Lumen solo lee la calificación. Los comentarios se leen en la app de reservas.")
 
 st.subheader("Venta cruzada")
 with st.container():

@@ -25,7 +25,7 @@ export PATH := $(DOCKER_BIN):$(PATH)
 endif
 endif
 
-.PHONY: help setup lint format typecheck test test-dashboard dbt-check check demo competition dane bookings load transform report serving pipeline docs dashboard dashboard-demo demo-bundle airflow-up airflow-down clean
+.PHONY: help setup lint format typecheck test test-dashboard dbt-check check demo competition dane bookings load transform report serving content pipeline docs dashboard dashboard-demo demo-bundle airflow-up airflow-down clean
 
 help: ## Show this help
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -60,6 +60,7 @@ dbt-check: ## Full pipeline on fictional data, then every dbt test
 	$(DEMO_ENV) uv run lumen report clients
 	$(DEMO_ENV) uv run lumen export calendar
 	$(DEMO_ENV) uv run lumen export serving
+	$(DEMO_ENV) uv run lumen content ideas --offline
 
 test-dashboard: ## Render every dashboard page on the demo data
 	uv run --group dashboard pytest tests/dashboard --no-cov
@@ -90,6 +91,9 @@ report: ## Clients report (HTML) and campaign calendar (.ics) in data/reports/
 
 serving: ## Export the dashboard's Parquet files (data/serving)
 	uv run lumen export serving
+
+content: ## Weekly video ideas: brief from the serving layer, trends and ideas from `claude -p` (ADR 0009)
+	uv run lumen content ideas --open
 
 pipeline: bookings load transform report serving ## Bookings snapshot, load, transform, reports, serving
 

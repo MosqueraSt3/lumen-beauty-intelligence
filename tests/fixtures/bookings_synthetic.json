@@ -2965,12 +2965,14 @@
     "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
     "is_active": true,
     "is_partner": true,
+    "commission_pct": null,
     "created_at": "2026-04-01 12:00:00"
    },
    {
     "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
     "is_active": true,
     "is_partner": false,
+    "commission_pct": "40.00",
     "created_at": "2026-04-01 12:00:00"
    }
   ],
@@ -6852,6 +6854,1565 @@
     "is_blocked": false
    }
   ],
-  "reviews": []
+  "reviews": [
+   {
+    "review_id": "8ca46b55-e0cf-413a-aed5-b970e20bf505",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "booking_id": "5ea3d3c4-308a-4f48-81eb-a4685730712d",
+    "rating": 4,
+    "is_visible": false,
+    "created_at": "2026-11-01 02:00:00"
+   },
+   {
+    "review_id": "1c28fa87-396b-492f-a1fc-6c56f816923c",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "booking_id": "a1bcb3fb-477c-4031-bf07-fef197f62c8b",
+    "rating": 5,
+    "is_visible": false,
+    "created_at": "2026-12-02 03:00:00"
+   },
+   {
+    "review_id": "77c430f2-6aa4-46cc-b61a-fef63420a6cb",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "booking_id": "5683a5d3-42cd-4bb2-8399-61a0c37c2123",
+    "rating": 3,
+    "is_visible": false,
+    "created_at": "2026-10-03 20:00:00"
+   },
+   {
+    "review_id": "61318d22-8c92-41df-b0a6-6c56eb65dfe1",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "booking_id": "29e655c2-b1ea-46a9-b153-5ed9169a7269",
+    "rating": 4,
+    "is_visible": false,
+    "created_at": "2026-11-21 11:00:00"
+   },
+   {
+    "review_id": "49cff9f9-3069-40e8-806c-7d6f6cdb13a1",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "booking_id": "c4bdf5cf-7d31-471c-b12e-434ad1962287",
+    "rating": 2,
+    "is_visible": false,
+    "created_at": "2026-11-17 21:00:00"
+   },
+   {
+    "review_id": "474051f6-6991-4930-8f0d-7c39bb2e38b3",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "booking_id": "4e9f513c-3948-419c-8cce-fd3a91d8fb6a",
+    "rating": 5,
+    "is_visible": false,
+    "created_at": "2026-10-01 01:00:00"
+   },
+   {
+    "review_id": "6e4cd62f-10fc-49f7-bd8f-7e00fe7e2493",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "booking_id": "7ebd2e24-5984-4bf3-a6ad-b90ccfc2aba1",
+    "rating": 5,
+    "is_visible": false,
+    "created_at": "2026-09-25 18:00:00"
+   },
+   {
+    "review_id": "e149d7de-d57f-44a5-a4f5-33d317799104",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "booking_id": "c70866d2-09a4-466f-8ff2-829b1fd10597",
+    "rating": 5,
+    "is_visible": false,
+    "created_at": "2026-09-08 23:00:00"
+   },
+   {
+    "review_id": "57071a4b-2b0d-43ba-b628-c2971738c7f2",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "booking_id": "f0dd7592-fa93-429e-b04e-a2857a93c2c5",
+    "rating": 5,
+    "is_visible": false,
+    "created_at": "2026-09-21 12:00:00"
+   },
+   {
+    "review_id": "115c56d2-b10f-469c-861c-51ad8e954152",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "booking_id": "53b37d9d-d447-45e7-9adc-97d2ce0dbecf",
+    "rating": 5,
+    "is_visible": false,
+    "created_at": "2026-10-13 01:00:00"
+   },
+   {
+    "review_id": "2b9ca638-6ada-4e77-9720-d86874f3f497",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "booking_id": "ca9f2a0e-bceb-4ab5-af39-d34967bf8952",
+    "rating": 5,
+    "is_visible": false,
+    "created_at": "2026-09-15 07:00:00"
+   },
+   {
+    "review_id": "af69b810-d3d5-4d7f-ba8f-15bcc0190be1",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "booking_id": "6e2b25df-f4a4-404d-a385-47a9b0f8d76e",
+    "rating": 5,
+    "is_visible": false,
+    "created_at": "2026-09-16 07:00:00"
+   },
+   {
+    "review_id": "c86248dd-cab5-4895-9ef2-7cb374cac46b",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "booking_id": "7d477eeb-90a0-4acf-ae9f-c8c193af15da",
+    "rating": 4,
+    "is_visible": false,
+    "created_at": "2026-09-14 23:00:00"
+   },
+   {
+    "review_id": "f76f4b78-6430-45aa-b09d-958831078f68",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "booking_id": "ff63eeaf-21d0-433e-b820-979479901aed",
+    "rating": 5,
+    "is_visible": false,
+    "created_at": "2026-11-12 19:00:00"
+   },
+   {
+    "review_id": "4c3a8222-62c8-4de0-9fb0-1a12840e848b",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "booking_id": "7c80a1a3-4b98-42fc-b419-c707f77ad672",
+    "rating": 4,
+    "is_visible": false,
+    "created_at": "2026-09-11 00:00:00"
+   },
+   {
+    "review_id": "e17a1fa9-2e04-4ab7-9806-3979b87cf4fa",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "booking_id": "bbfc2e0c-47f3-4f49-a41c-28fc0b5c54b9",
+    "rating": 5,
+    "is_visible": false,
+    "created_at": "2026-10-15 00:00:00"
+   },
+   {
+    "review_id": "3dca39bf-ed0b-440a-b820-2fa09b9c9785",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "booking_id": "82bb7cad-7874-4d3e-87a3-6033f5ddcf32",
+    "rating": 5,
+    "is_visible": false,
+    "created_at": "2026-09-07 18:00:00"
+   },
+   {
+    "review_id": "703c9f13-29ba-41b8-99c0-1f1fab1ad062",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "booking_id": "2e2da2c7-135c-4956-a491-4e6074253a81",
+    "rating": 5,
+    "is_visible": false,
+    "created_at": "2026-09-26 17:00:00"
+   },
+   {
+    "review_id": "0b4adcad-25a1-478d-840d-fdee69e58c13",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "booking_id": "6e0325b6-55fa-47ac-84d0-70b63b6ea2ed",
+    "rating": 1,
+    "is_visible": false,
+    "created_at": "2026-12-02 23:00:00"
+   },
+   {
+    "review_id": "276c7357-da4a-4beb-bd03-7316851de819",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "booking_id": "65e48b67-6379-4693-a6aa-cb082390bf87",
+    "rating": 5,
+    "is_visible": false,
+    "created_at": "2026-10-26 11:00:00"
+   },
+   {
+    "review_id": "7cc83b44-53b8-4228-904e-00c278a88f49",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "booking_id": "e61ce70f-0b1e-492c-95b2-7afee9ee9b1d",
+    "rating": 5,
+    "is_visible": false,
+    "created_at": "2026-11-09 08:00:00"
+   },
+   {
+    "review_id": "226357b5-4bf8-4fcf-bb71-32851cb16adf",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "booking_id": "66c448e0-aa7f-450a-8aeb-f5271a9ff08d",
+    "rating": 5,
+    "is_visible": false,
+    "created_at": "2026-10-11 20:00:00"
+   },
+   {
+    "review_id": "17761437-ac8f-4b44-a0b3-1d8d867943f3",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "booking_id": "1326288a-3660-4a33-b30b-da3a94c6965b",
+    "rating": 5,
+    "is_visible": false,
+    "created_at": "2026-10-26 20:00:00"
+   },
+   {
+    "review_id": "f4269317-c612-4dad-8c84-cddbffbb9550",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "booking_id": "178cfc90-1f48-4b38-a356-5afb650d5375",
+    "rating": 5,
+    "is_visible": false,
+    "created_at": "2026-11-17 11:00:00"
+   },
+   {
+    "review_id": "9064c65d-be99-4ea0-8d87-e62d12d17e65",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "booking_id": "f3ed1bdd-c92c-4ad4-9fe5-92ccdf1dee21",
+    "rating": 5,
+    "is_visible": false,
+    "created_at": "2026-11-27 21:00:00"
+   },
+   {
+    "review_id": "0bd6188f-a142-4904-a56e-507f09df774d",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "booking_id": "c46fe5c4-fae9-4f35-878c-28cf15f23236",
+    "rating": 2,
+    "is_visible": false,
+    "created_at": "2026-10-21 05:00:00"
+   },
+   {
+    "review_id": "0ef5aa25-bf3a-4479-a433-89d9d2e16726",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "booking_id": "1cbf852d-324d-459e-a78b-4dec5ba0bde3",
+    "rating": 5,
+    "is_visible": false,
+    "created_at": "2026-10-10 23:00:00"
+   },
+   {
+    "review_id": "331a4acd-2ca3-4802-a7eb-47fc97128708",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "booking_id": "4f4a1751-7db0-4c14-8ce0-8cae8fe7374c",
+    "rating": 5,
+    "is_visible": false,
+    "created_at": "2026-12-02 10:00:00"
+   },
+   {
+    "review_id": "06501d05-2958-4a18-ac87-dd3e9f02d438",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "booking_id": "f23c240c-fb50-4340-ba81-feca5fcb120a",
+    "rating": 5,
+    "is_visible": false,
+    "created_at": "2026-10-10 23:00:00"
+   },
+   {
+    "review_id": "c8e4e2fe-eb66-4380-b9d2-073f1757c002",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "booking_id": "302c52f1-193c-4cdd-a582-a1297e7b4084",
+    "rating": 5,
+    "is_visible": false,
+    "created_at": "2026-09-22 14:00:00"
+   },
+   {
+    "review_id": "3cb4fbb9-66fa-44ea-83eb-fc3f4e609a4b",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "booking_id": "f7d9ad32-f78e-4017-ac1f-85eb185a9abd",
+    "rating": 4,
+    "is_visible": false,
+    "created_at": "2026-11-15 04:00:00"
+   },
+   {
+    "review_id": "1926b9c6-3b48-4411-9278-002bb0409a59",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "booking_id": "9e772fad-1f2a-484e-a695-b0546bd8714e",
+    "rating": 5,
+    "is_visible": false,
+    "created_at": "2026-11-28 20:00:00"
+   },
+   {
+    "review_id": "e2069976-0886-4657-9dc1-4a6a3a08b236",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "booking_id": "a52368e3-d811-462e-af6f-059a5f0cf219",
+    "rating": 5,
+    "is_visible": false,
+    "created_at": "2026-09-05 05:00:00"
+   },
+   {
+    "review_id": "4f3e402b-b2ad-4ffb-9bcf-9a74b78b4032",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "booking_id": "1a7bd1e1-f7f6-4871-93bf-63f187929338",
+    "rating": 4,
+    "is_visible": false,
+    "created_at": "2026-09-15 14:00:00"
+   }
+  ],
+  "financial_reports": [
+   {
+    "report_id": "04f1b9b8-0556-40f0-b6c0-7178b116fac6",
+    "year": 2026,
+    "month": 4,
+    "period": 1
+   },
+   {
+    "report_id": "a250c99f-5419-4d7f-bd77-fccc02488ea0",
+    "year": 2026,
+    "month": 4,
+    "period": 2
+   },
+   {
+    "report_id": "07e9f006-0530-4a36-b8e0-0ee440792e17",
+    "year": 2026,
+    "month": 5,
+    "period": 1
+   },
+   {
+    "report_id": "42a3bf04-c5f2-4393-b8d3-5d0d44ef11b1",
+    "year": 2026,
+    "month": 5,
+    "period": 2
+   },
+   {
+    "report_id": "7d0f8533-ded2-4f4d-8a10-168f3c0c3f12",
+    "year": 2026,
+    "month": 6,
+    "period": 1
+   },
+   {
+    "report_id": "1f10f202-c0ae-454c-b8c6-6e2f735137e6",
+    "year": 2026,
+    "month": 6,
+    "period": 2
+   },
+   {
+    "report_id": "2a743028-4f8d-4c1b-abb2-937abd2d5eff",
+    "year": 2026,
+    "month": 7,
+    "period": 1
+   },
+   {
+    "report_id": "53f5f19a-e8ca-4da7-a06a-14a2ff12cc56",
+    "year": 2026,
+    "month": 7,
+    "period": 2
+   },
+   {
+    "report_id": "c8b160fa-81f3-4991-85c2-bf979f4796ba",
+    "year": 2026,
+    "month": 8,
+    "period": 1
+   },
+   {
+    "report_id": "8b81a617-b3a6-4a14-9cde-d7179dc44011",
+    "year": 2026,
+    "month": 8,
+    "period": 2
+   },
+   {
+    "report_id": "8d4d5e2a-dd9c-4190-b4d5-0687d145f4ec",
+    "year": 2026,
+    "month": 9,
+    "period": 1
+   },
+   {
+    "report_id": "c6d1e948-6c83-4316-92f5-5fb8ab1a2331",
+    "year": 2026,
+    "month": 9,
+    "period": 2
+   },
+   {
+    "report_id": "f9bd16d1-c251-4270-b0d3-fbef7846239f",
+    "year": 2026,
+    "month": 10,
+    "period": 1
+   },
+   {
+    "report_id": "d2520d04-b7aa-4fbb-bc46-0f583e84a21b",
+    "year": 2026,
+    "month": 10,
+    "period": 2
+   },
+   {
+    "report_id": "500b24ad-ec65-4a35-b8e6-42cc16249a5a",
+    "year": 2026,
+    "month": 11,
+    "period": 1
+   },
+   {
+    "report_id": "cb79f0a7-d20d-494d-a2e7-3a3abf2e5c71",
+    "year": 2026,
+    "month": 11,
+    "period": 2
+   },
+   {
+    "report_id": "76296852-dd6c-47b0-8baa-14bf36450bdc",
+    "year": 2026,
+    "month": 12,
+    "period": 1
+   },
+   {
+    "report_id": "f5cf6b3d-6894-4c24-bb0f-b4072e10fabc",
+    "year": 2026,
+    "month": 12,
+    "period": 2
+   }
+  ],
+  "daily_incomes": [
+   {
+    "report_id": "04f1b9b8-0556-40f0-b6c0-7178b116fac6",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-04-13",
+    "amount": "80000.00"
+   },
+   {
+    "report_id": "04f1b9b8-0556-40f0-b6c0-7178b116fac6",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-04-14",
+    "amount": "23000.00"
+   },
+   {
+    "report_id": "04f1b9b8-0556-40f0-b6c0-7178b116fac6",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-04-14",
+    "amount": "65000.00"
+   },
+   {
+    "report_id": "a250c99f-5419-4d7f-bd77-fccc02488ea0",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-04-17",
+    "amount": "105000.00"
+   },
+   {
+    "report_id": "a250c99f-5419-4d7f-bd77-fccc02488ea0",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-04-20",
+    "amount": "15000.00"
+   },
+   {
+    "report_id": "a250c99f-5419-4d7f-bd77-fccc02488ea0",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-04-21",
+    "amount": "8000.00"
+   },
+   {
+    "report_id": "a250c99f-5419-4d7f-bd77-fccc02488ea0",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-04-22",
+    "amount": "30000.00"
+   },
+   {
+    "report_id": "a250c99f-5419-4d7f-bd77-fccc02488ea0",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-04-24",
+    "amount": "80000.00"
+   },
+   {
+    "report_id": "07e9f006-0530-4a36-b8e0-0ee440792e17",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-05-07",
+    "amount": "65000.00"
+   },
+   {
+    "report_id": "07e9f006-0530-4a36-b8e0-0ee440792e17",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-05-08",
+    "amount": "95000.00"
+   },
+   {
+    "report_id": "07e9f006-0530-4a36-b8e0-0ee440792e17",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-05-08",
+    "amount": "80000.00"
+   },
+   {
+    "report_id": "07e9f006-0530-4a36-b8e0-0ee440792e17",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-05-09",
+    "amount": "80000.00"
+   },
+   {
+    "report_id": "07e9f006-0530-4a36-b8e0-0ee440792e17",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-05-12",
+    "amount": "55000.00"
+   },
+   {
+    "report_id": "07e9f006-0530-4a36-b8e0-0ee440792e17",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-05-14",
+    "amount": "95000.00"
+   },
+   {
+    "report_id": "07e9f006-0530-4a36-b8e0-0ee440792e17",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-05-15",
+    "amount": "95000.00"
+   },
+   {
+    "report_id": "42a3bf04-c5f2-4393-b8d3-5d0d44ef11b1",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-05-16",
+    "amount": "135000.00"
+   },
+   {
+    "report_id": "42a3bf04-c5f2-4393-b8d3-5d0d44ef11b1",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-05-18",
+    "amount": "8000.00"
+   },
+   {
+    "report_id": "42a3bf04-c5f2-4393-b8d3-5d0d44ef11b1",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-05-18",
+    "amount": "30000.00"
+   },
+   {
+    "report_id": "42a3bf04-c5f2-4393-b8d3-5d0d44ef11b1",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-05-19",
+    "amount": "8000.00"
+   },
+   {
+    "report_id": "42a3bf04-c5f2-4393-b8d3-5d0d44ef11b1",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-05-19",
+    "amount": "80000.00"
+   },
+   {
+    "report_id": "42a3bf04-c5f2-4393-b8d3-5d0d44ef11b1",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-05-20",
+    "amount": "295000.00"
+   },
+   {
+    "report_id": "42a3bf04-c5f2-4393-b8d3-5d0d44ef11b1",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-05-28",
+    "amount": "65000.00"
+   },
+   {
+    "report_id": "42a3bf04-c5f2-4393-b8d3-5d0d44ef11b1",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-05-28",
+    "amount": "95000.00"
+   },
+   {
+    "report_id": "42a3bf04-c5f2-4393-b8d3-5d0d44ef11b1",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-05-30",
+    "amount": "45000.00"
+   },
+   {
+    "report_id": "7d0f8533-ded2-4f4d-8a10-168f3c0c3f12",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-06-01",
+    "amount": "8000.00"
+   },
+   {
+    "report_id": "7d0f8533-ded2-4f4d-8a10-168f3c0c3f12",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-06-02",
+    "amount": "30000.00"
+   },
+   {
+    "report_id": "7d0f8533-ded2-4f4d-8a10-168f3c0c3f12",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-06-05",
+    "amount": "80000.00"
+   },
+   {
+    "report_id": "7d0f8533-ded2-4f4d-8a10-168f3c0c3f12",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-06-08",
+    "amount": "15000.00"
+   },
+   {
+    "report_id": "7d0f8533-ded2-4f4d-8a10-168f3c0c3f12",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-06-09",
+    "amount": "80000.00"
+   },
+   {
+    "report_id": "7d0f8533-ded2-4f4d-8a10-168f3c0c3f12",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-06-13",
+    "amount": "15000.00"
+   },
+   {
+    "report_id": "7d0f8533-ded2-4f4d-8a10-168f3c0c3f12",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-06-15",
+    "amount": "16000.00"
+   },
+   {
+    "report_id": "1f10f202-c0ae-454c-b8c6-6e2f735137e6",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-06-17",
+    "amount": "80000.00"
+   },
+   {
+    "report_id": "1f10f202-c0ae-454c-b8c6-6e2f735137e6",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-06-18",
+    "amount": "50000.00"
+   },
+   {
+    "report_id": "1f10f202-c0ae-454c-b8c6-6e2f735137e6",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-06-22",
+    "amount": "110000.00"
+   },
+   {
+    "report_id": "1f10f202-c0ae-454c-b8c6-6e2f735137e6",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-06-25",
+    "amount": "80000.00"
+   },
+   {
+    "report_id": "1f10f202-c0ae-454c-b8c6-6e2f735137e6",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-06-26",
+    "amount": "8000.00"
+   },
+   {
+    "report_id": "2a743028-4f8d-4c1b-abb2-937abd2d5eff",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-07-01",
+    "amount": "8000.00"
+   },
+   {
+    "report_id": "2a743028-4f8d-4c1b-abb2-937abd2d5eff",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-07-02",
+    "amount": "8000.00"
+   },
+   {
+    "report_id": "2a743028-4f8d-4c1b-abb2-937abd2d5eff",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-07-02",
+    "amount": "65000.00"
+   },
+   {
+    "report_id": "2a743028-4f8d-4c1b-abb2-937abd2d5eff",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-07-04",
+    "amount": "8000.00"
+   },
+   {
+    "report_id": "2a743028-4f8d-4c1b-abb2-937abd2d5eff",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-07-07",
+    "amount": "8000.00"
+   },
+   {
+    "report_id": "2a743028-4f8d-4c1b-abb2-937abd2d5eff",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-07-07",
+    "amount": "15000.00"
+   },
+   {
+    "report_id": "2a743028-4f8d-4c1b-abb2-937abd2d5eff",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-07-09",
+    "amount": "80000.00"
+   },
+   {
+    "report_id": "2a743028-4f8d-4c1b-abb2-937abd2d5eff",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-07-10",
+    "amount": "65000.00"
+   },
+   {
+    "report_id": "2a743028-4f8d-4c1b-abb2-937abd2d5eff",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-07-11",
+    "amount": "8000.00"
+   },
+   {
+    "report_id": "2a743028-4f8d-4c1b-abb2-937abd2d5eff",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-07-13",
+    "amount": "15000.00"
+   },
+   {
+    "report_id": "53f5f19a-e8ca-4da7-a06a-14a2ff12cc56",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-07-16",
+    "amount": "30000.00"
+   },
+   {
+    "report_id": "53f5f19a-e8ca-4da7-a06a-14a2ff12cc56",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-07-17",
+    "amount": "45000.00"
+   },
+   {
+    "report_id": "53f5f19a-e8ca-4da7-a06a-14a2ff12cc56",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-07-20",
+    "amount": "65000.00"
+   },
+   {
+    "report_id": "53f5f19a-e8ca-4da7-a06a-14a2ff12cc56",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-07-21",
+    "amount": "88000.00"
+   },
+   {
+    "report_id": "53f5f19a-e8ca-4da7-a06a-14a2ff12cc56",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-07-23",
+    "amount": "65000.00"
+   },
+   {
+    "report_id": "53f5f19a-e8ca-4da7-a06a-14a2ff12cc56",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-07-25",
+    "amount": "65000.00"
+   },
+   {
+    "report_id": "53f5f19a-e8ca-4da7-a06a-14a2ff12cc56",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-07-27",
+    "amount": "30000.00"
+   },
+   {
+    "report_id": "53f5f19a-e8ca-4da7-a06a-14a2ff12cc56",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-07-29",
+    "amount": "15000.00"
+   },
+   {
+    "report_id": "53f5f19a-e8ca-4da7-a06a-14a2ff12cc56",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-07-31",
+    "amount": "15000.00"
+   },
+   {
+    "report_id": "c8b160fa-81f3-4991-85c2-bf979f4796ba",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-08-01",
+    "amount": "15000.00"
+   },
+   {
+    "report_id": "c8b160fa-81f3-4991-85c2-bf979f4796ba",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-08-01",
+    "amount": "8000.00"
+   },
+   {
+    "report_id": "c8b160fa-81f3-4991-85c2-bf979f4796ba",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-08-03",
+    "amount": "61000.00"
+   },
+   {
+    "report_id": "c8b160fa-81f3-4991-85c2-bf979f4796ba",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-08-04",
+    "amount": "80000.00"
+   },
+   {
+    "report_id": "c8b160fa-81f3-4991-85c2-bf979f4796ba",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-08-06",
+    "amount": "65000.00"
+   },
+   {
+    "report_id": "c8b160fa-81f3-4991-85c2-bf979f4796ba",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-08-08",
+    "amount": "8000.00"
+   },
+   {
+    "report_id": "c8b160fa-81f3-4991-85c2-bf979f4796ba",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-08-10",
+    "amount": "30000.00"
+   },
+   {
+    "report_id": "c8b160fa-81f3-4991-85c2-bf979f4796ba",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-08-11",
+    "amount": "73000.00"
+   },
+   {
+    "report_id": "c8b160fa-81f3-4991-85c2-bf979f4796ba",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-08-12",
+    "amount": "8000.00"
+   },
+   {
+    "report_id": "c8b160fa-81f3-4991-85c2-bf979f4796ba",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-08-13",
+    "amount": "230000.00"
+   },
+   {
+    "report_id": "8b81a617-b3a6-4a14-9cde-d7179dc44011",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-08-20",
+    "amount": "65000.00"
+   },
+   {
+    "report_id": "8b81a617-b3a6-4a14-9cde-d7179dc44011",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-08-22",
+    "amount": "15000.00"
+   },
+   {
+    "report_id": "8b81a617-b3a6-4a14-9cde-d7179dc44011",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-08-22",
+    "amount": "95000.00"
+   },
+   {
+    "report_id": "8b81a617-b3a6-4a14-9cde-d7179dc44011",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-08-26",
+    "amount": "80000.00"
+   },
+   {
+    "report_id": "8b81a617-b3a6-4a14-9cde-d7179dc44011",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-08-27",
+    "amount": "65000.00"
+   },
+   {
+    "report_id": "8b81a617-b3a6-4a14-9cde-d7179dc44011",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-08-28",
+    "amount": "65000.00"
+   },
+   {
+    "report_id": "8b81a617-b3a6-4a14-9cde-d7179dc44011",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-08-28",
+    "amount": "65000.00"
+   },
+   {
+    "report_id": "8d4d5e2a-dd9c-4190-b4d5-0687d145f4ec",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-09-01",
+    "amount": "15000.00"
+   },
+   {
+    "report_id": "8d4d5e2a-dd9c-4190-b4d5-0687d145f4ec",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-09-02",
+    "amount": "8000.00"
+   },
+   {
+    "report_id": "8d4d5e2a-dd9c-4190-b4d5-0687d145f4ec",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-09-03",
+    "amount": "105000.00"
+   },
+   {
+    "report_id": "8d4d5e2a-dd9c-4190-b4d5-0687d145f4ec",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-09-03",
+    "amount": "15000.00"
+   },
+   {
+    "report_id": "8d4d5e2a-dd9c-4190-b4d5-0687d145f4ec",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-09-04",
+    "amount": "15000.00"
+   },
+   {
+    "report_id": "8d4d5e2a-dd9c-4190-b4d5-0687d145f4ec",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-09-05",
+    "amount": "80000.00"
+   },
+   {
+    "report_id": "8d4d5e2a-dd9c-4190-b4d5-0687d145f4ec",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-09-09",
+    "amount": "15000.00"
+   },
+   {
+    "report_id": "8d4d5e2a-dd9c-4190-b4d5-0687d145f4ec",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-09-10",
+    "amount": "80000.00"
+   },
+   {
+    "report_id": "8d4d5e2a-dd9c-4190-b4d5-0687d145f4ec",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-09-11",
+    "amount": "65000.00"
+   },
+   {
+    "report_id": "8d4d5e2a-dd9c-4190-b4d5-0687d145f4ec",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-09-12",
+    "amount": "80000.00"
+   },
+   {
+    "report_id": "8d4d5e2a-dd9c-4190-b4d5-0687d145f4ec",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-09-14",
+    "amount": "73000.00"
+   },
+   {
+    "report_id": "8d4d5e2a-dd9c-4190-b4d5-0687d145f4ec",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-09-14",
+    "amount": "8000.00"
+   },
+   {
+    "report_id": "c6d1e948-6c83-4316-92f5-5fb8ab1a2331",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-09-18",
+    "amount": "73000.00"
+   },
+   {
+    "report_id": "c6d1e948-6c83-4316-92f5-5fb8ab1a2331",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-09-19",
+    "amount": "15000.00"
+   },
+   {
+    "report_id": "c6d1e948-6c83-4316-92f5-5fb8ab1a2331",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-09-22",
+    "amount": "15000.00"
+   },
+   {
+    "report_id": "c6d1e948-6c83-4316-92f5-5fb8ab1a2331",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-09-24",
+    "amount": "65000.00"
+   },
+   {
+    "report_id": "c6d1e948-6c83-4316-92f5-5fb8ab1a2331",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-09-25",
+    "amount": "60000.00"
+   },
+   {
+    "report_id": "c6d1e948-6c83-4316-92f5-5fb8ab1a2331",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-09-28",
+    "amount": "245000.00"
+   },
+   {
+    "report_id": "f9bd16d1-c251-4270-b0d3-fbef7846239f",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-10-01",
+    "amount": "15000.00"
+   },
+   {
+    "report_id": "f9bd16d1-c251-4270-b0d3-fbef7846239f",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-10-03",
+    "amount": "8000.00"
+   },
+   {
+    "report_id": "f9bd16d1-c251-4270-b0d3-fbef7846239f",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-10-07",
+    "amount": "8000.00"
+   },
+   {
+    "report_id": "f9bd16d1-c251-4270-b0d3-fbef7846239f",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-10-08",
+    "amount": "80000.00"
+   },
+   {
+    "report_id": "f9bd16d1-c251-4270-b0d3-fbef7846239f",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-10-09",
+    "amount": "88000.00"
+   },
+   {
+    "report_id": "f9bd16d1-c251-4270-b0d3-fbef7846239f",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-10-10",
+    "amount": "30000.00"
+   },
+   {
+    "report_id": "f9bd16d1-c251-4270-b0d3-fbef7846239f",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-10-12",
+    "amount": "65000.00"
+   },
+   {
+    "report_id": "f9bd16d1-c251-4270-b0d3-fbef7846239f",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-10-13",
+    "amount": "105000.00"
+   },
+   {
+    "report_id": "f9bd16d1-c251-4270-b0d3-fbef7846239f",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-10-14",
+    "amount": "15000.00"
+   },
+   {
+    "report_id": "d2520d04-b7aa-4fbb-bc46-0f583e84a21b",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-10-17",
+    "amount": "80000.00"
+   },
+   {
+    "report_id": "d2520d04-b7aa-4fbb-bc46-0f583e84a21b",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-10-19",
+    "amount": "8000.00"
+   },
+   {
+    "report_id": "d2520d04-b7aa-4fbb-bc46-0f583e84a21b",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-10-20",
+    "amount": "8000.00"
+   },
+   {
+    "report_id": "d2520d04-b7aa-4fbb-bc46-0f583e84a21b",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-10-22",
+    "amount": "210000.00"
+   },
+   {
+    "report_id": "d2520d04-b7aa-4fbb-bc46-0f583e84a21b",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-10-23",
+    "amount": "80000.00"
+   },
+   {
+    "report_id": "d2520d04-b7aa-4fbb-bc46-0f583e84a21b",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-10-26",
+    "amount": "45000.00"
+   },
+   {
+    "report_id": "d2520d04-b7aa-4fbb-bc46-0f583e84a21b",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-10-27",
+    "amount": "15000.00"
+   },
+   {
+    "report_id": "d2520d04-b7aa-4fbb-bc46-0f583e84a21b",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-10-28",
+    "amount": "65000.00"
+   },
+   {
+    "report_id": "d2520d04-b7aa-4fbb-bc46-0f583e84a21b",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-10-30",
+    "amount": "80000.00"
+   },
+   {
+    "report_id": "500b24ad-ec65-4a35-b8e6-42cc16249a5a",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-11-06",
+    "amount": "80000.00"
+   },
+   {
+    "report_id": "500b24ad-ec65-4a35-b8e6-42cc16249a5a",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-11-09",
+    "amount": "23000.00"
+   },
+   {
+    "report_id": "500b24ad-ec65-4a35-b8e6-42cc16249a5a",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-11-09",
+    "amount": "30000.00"
+   },
+   {
+    "report_id": "500b24ad-ec65-4a35-b8e6-42cc16249a5a",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-11-10",
+    "amount": "105000.00"
+   },
+   {
+    "report_id": "500b24ad-ec65-4a35-b8e6-42cc16249a5a",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-11-10",
+    "amount": "8000.00"
+   },
+   {
+    "report_id": "500b24ad-ec65-4a35-b8e6-42cc16249a5a",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-11-12",
+    "amount": "55000.00"
+   },
+   {
+    "report_id": "500b24ad-ec65-4a35-b8e6-42cc16249a5a",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-11-14",
+    "amount": "75000.00"
+   },
+   {
+    "report_id": "cb79f0a7-d20d-494d-a2e7-3a3abf2e5c71",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-11-16",
+    "amount": "15000.00"
+   },
+   {
+    "report_id": "cb79f0a7-d20d-494d-a2e7-3a3abf2e5c71",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-11-20",
+    "amount": "65000.00"
+   },
+   {
+    "report_id": "cb79f0a7-d20d-494d-a2e7-3a3abf2e5c71",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-11-25",
+    "amount": "80000.00"
+   },
+   {
+    "report_id": "cb79f0a7-d20d-494d-a2e7-3a3abf2e5c71",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-11-26",
+    "amount": "15000.00"
+   },
+   {
+    "report_id": "cb79f0a7-d20d-494d-a2e7-3a3abf2e5c71",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-11-26",
+    "amount": "55000.00"
+   },
+   {
+    "report_id": "cb79f0a7-d20d-494d-a2e7-3a3abf2e5c71",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-11-27",
+    "amount": "55000.00"
+   },
+   {
+    "report_id": "cb79f0a7-d20d-494d-a2e7-3a3abf2e5c71",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-11-30",
+    "amount": "65000.00"
+   },
+   {
+    "report_id": "76296852-dd6c-47b0-8baa-14bf36450bdc",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-12-01",
+    "amount": "8000.00"
+   },
+   {
+    "report_id": "76296852-dd6c-47b0-8baa-14bf36450bdc",
+    "staff_key": "19c08f99-e4dc-4745-9c96-2cf296f89488",
+    "income_date": "2026-12-02",
+    "amount": "65000.00"
+   },
+   {
+    "report_id": "76296852-dd6c-47b0-8baa-14bf36450bdc",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-12-04",
+    "amount": "80000.00"
+   },
+   {
+    "report_id": "76296852-dd6c-47b0-8baa-14bf36450bdc",
+    "staff_key": "4ecab2ff-609f-4e04-b607-b5b6e587df8c",
+    "income_date": "2026-12-05",
+    "amount": "15000.00"
+   }
+  ],
+  "report_expenses": [
+   {
+    "expense_id": "b0c53f07-3bb0-4d00-ac96-21f5c507100f",
+    "report_id": "04f1b9b8-0556-40f0-b6c0-7178b116fac6",
+    "amount": "380000.00"
+   },
+   {
+    "expense_id": "43d4ae4b-d443-418b-99ac-73d25ad22fbe",
+    "report_id": "04f1b9b8-0556-40f0-b6c0-7178b116fac6",
+    "amount": "60000.00"
+   },
+   {
+    "expense_id": "a29afed1-4a2e-490d-8f4b-e749354b9238",
+    "report_id": "04f1b9b8-0556-40f0-b6c0-7178b116fac6",
+    "amount": "45000.00"
+   },
+   {
+    "expense_id": "b119f304-c9b5-4c5d-91e3-2be6248c386c",
+    "report_id": "a250c99f-5419-4d7f-bd77-fccc02488ea0",
+    "amount": "120000.00"
+   },
+   {
+    "expense_id": "84a83f3b-6ed1-4b97-818b-b768e3226958",
+    "report_id": "a250c99f-5419-4d7f-bd77-fccc02488ea0",
+    "amount": "95000.00"
+   },
+   {
+    "expense_id": "14f4041c-13e8-4019-a178-55da7516c860",
+    "report_id": "a250c99f-5419-4d7f-bd77-fccc02488ea0",
+    "amount": "300000.00"
+   },
+   {
+    "expense_id": "1f5e2269-5540-4942-90da-d75678235387",
+    "report_id": "07e9f006-0530-4a36-b8e0-0ee440792e17",
+    "amount": "380000.00"
+   },
+   {
+    "expense_id": "d47f1019-8007-440c-9a99-32fe02da31e3",
+    "report_id": "07e9f006-0530-4a36-b8e0-0ee440792e17",
+    "amount": "60000.00"
+   },
+   {
+    "expense_id": "18fed986-1d6e-44db-afb3-92496b8e0853",
+    "report_id": "07e9f006-0530-4a36-b8e0-0ee440792e17",
+    "amount": "45000.00"
+   },
+   {
+    "expense_id": "6e92deff-e251-4fda-b164-838320245be6",
+    "report_id": "42a3bf04-c5f2-4393-b8d3-5d0d44ef11b1",
+    "amount": "120000.00"
+   },
+   {
+    "expense_id": "9e65c7b7-6d00-4f73-8109-262017d5e30c",
+    "report_id": "42a3bf04-c5f2-4393-b8d3-5d0d44ef11b1",
+    "amount": "95000.00"
+   },
+   {
+    "expense_id": "8fc9cf24-6e6d-4ebd-8e10-45a485fc2d50",
+    "report_id": "42a3bf04-c5f2-4393-b8d3-5d0d44ef11b1",
+    "amount": "300000.00"
+   },
+   {
+    "expense_id": "3aca72bb-b29e-4f96-980f-ba35074539cc",
+    "report_id": "7d0f8533-ded2-4f4d-8a10-168f3c0c3f12",
+    "amount": "380000.00"
+   },
+   {
+    "expense_id": "75cc430f-0fd1-4dc9-bc24-ccf4f8ee9f69",
+    "report_id": "7d0f8533-ded2-4f4d-8a10-168f3c0c3f12",
+    "amount": "60000.00"
+   },
+   {
+    "expense_id": "ad7f34d4-cf60-4986-8685-eb3540ed60c2",
+    "report_id": "7d0f8533-ded2-4f4d-8a10-168f3c0c3f12",
+    "amount": "45000.00"
+   },
+   {
+    "expense_id": "90420242-0a0f-4417-80cc-aa993f2ea908",
+    "report_id": "1f10f202-c0ae-454c-b8c6-6e2f735137e6",
+    "amount": "120000.00"
+   },
+   {
+    "expense_id": "e1460489-0e13-4349-8c0f-e0dce9064253",
+    "report_id": "1f10f202-c0ae-454c-b8c6-6e2f735137e6",
+    "amount": "95000.00"
+   },
+   {
+    "expense_id": "182840ca-b6cd-49ee-8a64-8074c6d7af45",
+    "report_id": "1f10f202-c0ae-454c-b8c6-6e2f735137e6",
+    "amount": "300000.00"
+   },
+   {
+    "expense_id": "61edecbc-e5ba-4ab0-af16-838e860c722c",
+    "report_id": "2a743028-4f8d-4c1b-abb2-937abd2d5eff",
+    "amount": "380000.00"
+   },
+   {
+    "expense_id": "9207a21b-6508-4fa3-ae08-9189ac7ebc7c",
+    "report_id": "2a743028-4f8d-4c1b-abb2-937abd2d5eff",
+    "amount": "60000.00"
+   },
+   {
+    "expense_id": "444ec313-36da-4b08-a8e1-6032e9ed2c15",
+    "report_id": "2a743028-4f8d-4c1b-abb2-937abd2d5eff",
+    "amount": "45000.00"
+   },
+   {
+    "expense_id": "157765e6-2a4e-4121-a2e7-aa14fe3d57b1",
+    "report_id": "53f5f19a-e8ca-4da7-a06a-14a2ff12cc56",
+    "amount": "120000.00"
+   },
+   {
+    "expense_id": "a021ecd0-195e-4846-9377-bbfa78bd9b25",
+    "report_id": "53f5f19a-e8ca-4da7-a06a-14a2ff12cc56",
+    "amount": "95000.00"
+   },
+   {
+    "expense_id": "da5ca70f-5bf9-49c8-98b9-e0203a0fa1a7",
+    "report_id": "53f5f19a-e8ca-4da7-a06a-14a2ff12cc56",
+    "amount": "300000.00"
+   },
+   {
+    "expense_id": "a3117436-1451-4ca9-b300-7f6c7d6b5395",
+    "report_id": "c8b160fa-81f3-4991-85c2-bf979f4796ba",
+    "amount": "380000.00"
+   },
+   {
+    "expense_id": "479207f5-d427-4e41-b4cc-1229cc1abfaf",
+    "report_id": "c8b160fa-81f3-4991-85c2-bf979f4796ba",
+    "amount": "60000.00"
+   },
+   {
+    "expense_id": "0694550b-1f16-4854-bc98-7b198794657a",
+    "report_id": "c8b160fa-81f3-4991-85c2-bf979f4796ba",
+    "amount": "45000.00"
+   },
+   {
+    "expense_id": "c7a7796b-02ca-43e7-8b8c-b308242ad6eb",
+    "report_id": "8b81a617-b3a6-4a14-9cde-d7179dc44011",
+    "amount": "120000.00"
+   },
+   {
+    "expense_id": "2c5ffe8b-811d-4f75-8de6-678fc37b4221",
+    "report_id": "8b81a617-b3a6-4a14-9cde-d7179dc44011",
+    "amount": "95000.00"
+   },
+   {
+    "expense_id": "592e046f-902f-48f9-b914-000ff698ac51",
+    "report_id": "8b81a617-b3a6-4a14-9cde-d7179dc44011",
+    "amount": "300000.00"
+   },
+   {
+    "expense_id": "0da20f00-b3b5-49c8-b757-a6aed8a15f28",
+    "report_id": "8d4d5e2a-dd9c-4190-b4d5-0687d145f4ec",
+    "amount": "380000.00"
+   },
+   {
+    "expense_id": "bcd75d49-adbf-4ec3-820d-1cc9819f0db6",
+    "report_id": "8d4d5e2a-dd9c-4190-b4d5-0687d145f4ec",
+    "amount": "60000.00"
+   },
+   {
+    "expense_id": "cf149e7e-da41-4e8c-8d6f-2ad95b581fc1",
+    "report_id": "8d4d5e2a-dd9c-4190-b4d5-0687d145f4ec",
+    "amount": "45000.00"
+   },
+   {
+    "expense_id": "ef64babd-d33a-4085-b4b0-e6e973cef883",
+    "report_id": "c6d1e948-6c83-4316-92f5-5fb8ab1a2331",
+    "amount": "120000.00"
+   },
+   {
+    "expense_id": "6a5aff02-c6b1-44c1-90f7-419cd133348e",
+    "report_id": "c6d1e948-6c83-4316-92f5-5fb8ab1a2331",
+    "amount": "95000.00"
+   },
+   {
+    "expense_id": "73f54b52-7fd9-4a84-b7d1-a148201b3df0",
+    "report_id": "c6d1e948-6c83-4316-92f5-5fb8ab1a2331",
+    "amount": "300000.00"
+   },
+   {
+    "expense_id": "b2066b55-639f-49b5-83d7-83d4627249fc",
+    "report_id": "f9bd16d1-c251-4270-b0d3-fbef7846239f",
+    "amount": "380000.00"
+   },
+   {
+    "expense_id": "00affa00-294a-4808-8b56-c5c1e58498df",
+    "report_id": "f9bd16d1-c251-4270-b0d3-fbef7846239f",
+    "amount": "60000.00"
+   },
+   {
+    "expense_id": "f2cc1cd0-3670-4be6-ad8c-6a7a2aabb075",
+    "report_id": "f9bd16d1-c251-4270-b0d3-fbef7846239f",
+    "amount": "45000.00"
+   },
+   {
+    "expense_id": "4fe088f4-3a7f-4367-a6e4-621edae285bb",
+    "report_id": "d2520d04-b7aa-4fbb-bc46-0f583e84a21b",
+    "amount": "120000.00"
+   },
+   {
+    "expense_id": "e12904f9-45c6-4236-977a-512ae09e86a9",
+    "report_id": "d2520d04-b7aa-4fbb-bc46-0f583e84a21b",
+    "amount": "95000.00"
+   },
+   {
+    "expense_id": "e85b94f8-7dd5-4bb4-bb5c-cb9edb12f834",
+    "report_id": "d2520d04-b7aa-4fbb-bc46-0f583e84a21b",
+    "amount": "300000.00"
+   },
+   {
+    "expense_id": "4b225491-ffe9-4d85-ae2c-dbcd0ec32786",
+    "report_id": "500b24ad-ec65-4a35-b8e6-42cc16249a5a",
+    "amount": "380000.00"
+   },
+   {
+    "expense_id": "cdb296e3-cd87-43ef-bf13-dd7e03a3bc99",
+    "report_id": "500b24ad-ec65-4a35-b8e6-42cc16249a5a",
+    "amount": "60000.00"
+   },
+   {
+    "expense_id": "5927f11e-524a-469e-86a3-638ca24a5374",
+    "report_id": "500b24ad-ec65-4a35-b8e6-42cc16249a5a",
+    "amount": "45000.00"
+   },
+   {
+    "expense_id": "014c8a8a-6c56-4dcc-8aab-8547b7bbd54f",
+    "report_id": "cb79f0a7-d20d-494d-a2e7-3a3abf2e5c71",
+    "amount": "120000.00"
+   },
+   {
+    "expense_id": "9adbf2d2-1d61-4c32-9f24-7b27055c9a57",
+    "report_id": "cb79f0a7-d20d-494d-a2e7-3a3abf2e5c71",
+    "amount": "95000.00"
+   },
+   {
+    "expense_id": "38e93c00-8782-47a4-b07c-678a35725c4b",
+    "report_id": "cb79f0a7-d20d-494d-a2e7-3a3abf2e5c71",
+    "amount": "300000.00"
+   },
+   {
+    "expense_id": "c2dc59c0-3de9-4462-980c-6ade304235c3",
+    "report_id": "76296852-dd6c-47b0-8baa-14bf36450bdc",
+    "amount": "380000.00"
+   },
+   {
+    "expense_id": "82e9c016-1d4e-4c9c-9207-475749edd952",
+    "report_id": "76296852-dd6c-47b0-8baa-14bf36450bdc",
+    "amount": "60000.00"
+   },
+   {
+    "expense_id": "8d836bac-63d6-43d5-8fcd-6cde3d70a44f",
+    "report_id": "76296852-dd6c-47b0-8baa-14bf36450bdc",
+    "amount": "45000.00"
+   },
+   {
+    "expense_id": "8391073d-30f8-44b8-a584-cfc221cd43bd",
+    "report_id": "f5cf6b3d-6894-4c24-bb0f-b4072e10fabc",
+    "amount": "120000.00"
+   },
+   {
+    "expense_id": "027651db-3a02-40da-aaaa-c646a0542345",
+    "report_id": "f5cf6b3d-6894-4c24-bb0f-b4072e10fabc",
+    "amount": "95000.00"
+   },
+   {
+    "expense_id": "73b3d2eb-60ac-4463-9109-ff7d0a7f774c",
+    "report_id": "f5cf6b3d-6894-4c24-bb0f-b4072e10fabc",
+    "amount": "300000.00"
+   }
+  ],
+  "report_configs": [
+   {
+    "report_id": "04f1b9b8-0556-40f0-b6c0-7178b116fac6",
+    "savings_pct": "10.00",
+    "reinvestment_pct": "10.00",
+    "supplies_pct": "24.00",
+    "supplies_balance": "0.00",
+    "supplies_deductions": "0.00"
+   },
+   {
+    "report_id": "a250c99f-5419-4d7f-bd77-fccc02488ea0",
+    "savings_pct": "10.00",
+    "reinvestment_pct": "10.00",
+    "supplies_pct": "15.00",
+    "supplies_balance": "0.00",
+    "supplies_deductions": "0.00"
+   },
+   {
+    "report_id": "07e9f006-0530-4a36-b8e0-0ee440792e17",
+    "savings_pct": "10.00",
+    "reinvestment_pct": "10.00",
+    "supplies_pct": "24.00",
+    "supplies_balance": "0.00",
+    "supplies_deductions": "0.00"
+   },
+   {
+    "report_id": "42a3bf04-c5f2-4393-b8d3-5d0d44ef11b1",
+    "savings_pct": "10.00",
+    "reinvestment_pct": "10.00",
+    "supplies_pct": "15.00",
+    "supplies_balance": "0.00",
+    "supplies_deductions": "0.00"
+   },
+   {
+    "report_id": "7d0f8533-ded2-4f4d-8a10-168f3c0c3f12",
+    "savings_pct": "10.00",
+    "reinvestment_pct": "10.00",
+    "supplies_pct": "24.00",
+    "supplies_balance": "0.00",
+    "supplies_deductions": "0.00"
+   },
+   {
+    "report_id": "1f10f202-c0ae-454c-b8c6-6e2f735137e6",
+    "savings_pct": "10.00",
+    "reinvestment_pct": "10.00",
+    "supplies_pct": "15.00",
+    "supplies_balance": "0.00",
+    "supplies_deductions": "0.00"
+   },
+   {
+    "report_id": "2a743028-4f8d-4c1b-abb2-937abd2d5eff",
+    "savings_pct": "10.00",
+    "reinvestment_pct": "10.00",
+    "supplies_pct": "24.00",
+    "supplies_balance": "0.00",
+    "supplies_deductions": "0.00"
+   },
+   {
+    "report_id": "53f5f19a-e8ca-4da7-a06a-14a2ff12cc56",
+    "savings_pct": "10.00",
+    "reinvestment_pct": "10.00",
+    "supplies_pct": "15.00",
+    "supplies_balance": "0.00",
+    "supplies_deductions": "0.00"
+   },
+   {
+    "report_id": "c8b160fa-81f3-4991-85c2-bf979f4796ba",
+    "savings_pct": "10.00",
+    "reinvestment_pct": "10.00",
+    "supplies_pct": "24.00",
+    "supplies_balance": "0.00",
+    "supplies_deductions": "0.00"
+   },
+   {
+    "report_id": "8b81a617-b3a6-4a14-9cde-d7179dc44011",
+    "savings_pct": "10.00",
+    "reinvestment_pct": "10.00",
+    "supplies_pct": "15.00",
+    "supplies_balance": "0.00",
+    "supplies_deductions": "0.00"
+   },
+   {
+    "report_id": "8d4d5e2a-dd9c-4190-b4d5-0687d145f4ec",
+    "savings_pct": "10.00",
+    "reinvestment_pct": "10.00",
+    "supplies_pct": "24.00",
+    "supplies_balance": "0.00",
+    "supplies_deductions": "0.00"
+   },
+   {
+    "report_id": "c6d1e948-6c83-4316-92f5-5fb8ab1a2331",
+    "savings_pct": "10.00",
+    "reinvestment_pct": "10.00",
+    "supplies_pct": "15.00",
+    "supplies_balance": "0.00",
+    "supplies_deductions": "0.00"
+   },
+   {
+    "report_id": "f9bd16d1-c251-4270-b0d3-fbef7846239f",
+    "savings_pct": "10.00",
+    "reinvestment_pct": "10.00",
+    "supplies_pct": "24.00",
+    "supplies_balance": "0.00",
+    "supplies_deductions": "0.00"
+   },
+   {
+    "report_id": "d2520d04-b7aa-4fbb-bc46-0f583e84a21b",
+    "savings_pct": "10.00",
+    "reinvestment_pct": "10.00",
+    "supplies_pct": "15.00",
+    "supplies_balance": "0.00",
+    "supplies_deductions": "0.00"
+   },
+   {
+    "report_id": "500b24ad-ec65-4a35-b8e6-42cc16249a5a",
+    "savings_pct": "10.00",
+    "reinvestment_pct": "10.00",
+    "supplies_pct": "24.00",
+    "supplies_balance": "0.00",
+    "supplies_deductions": "0.00"
+   },
+   {
+    "report_id": "cb79f0a7-d20d-494d-a2e7-3a3abf2e5c71",
+    "savings_pct": "10.00",
+    "reinvestment_pct": "10.00",
+    "supplies_pct": "15.00",
+    "supplies_balance": "0.00",
+    "supplies_deductions": "0.00"
+   },
+   {
+    "report_id": "76296852-dd6c-47b0-8baa-14bf36450bdc",
+    "savings_pct": "10.00",
+    "reinvestment_pct": "10.00",
+    "supplies_pct": "24.00",
+    "supplies_balance": "0.00",
+    "supplies_deductions": "0.00"
+   },
+   {
+    "report_id": "f5cf6b3d-6894-4c24-bb0f-b4072e10fabc",
+    "savings_pct": "10.00",
+    "reinvestment_pct": "10.00",
+    "supplies_pct": "15.00",
+    "supplies_balance": "0.00",
+    "supplies_deductions": "0.00"
+   }
+  ]
  }
 }

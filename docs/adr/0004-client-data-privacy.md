@@ -31,4 +31,5 @@ Birth dates were considered for age bands but are not read at all: very few clie
 - Reports show counts and segments, never people. To act on a segment (for example, clients due for a
   refill), the studio looks the clients up in its own app.
 - Re-identifying a key requires the key in `.env` and admin access to the app; neither leaves the studio.
+- ADR 0008 adds the studio's finances (amounts and percentages only) to the grants.
 - Tests, CI and demos use synthetic bookings (`scripts/generate_synthetic_bookings.py`), never real data.
