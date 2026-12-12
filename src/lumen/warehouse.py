@@ -67,6 +67,7 @@ BOOKINGS_DB = tuple(
             "staff_key": "VARCHAR",
             "is_active": "BOOLEAN",
             "is_partner": "BOOLEAN",
+            "commission_pct": "DECIMAL(5,2)",
             "created_at": "TIMESTAMP",
         },
         "services": {
@@ -94,6 +95,27 @@ BOOKINGS_DB = tuple(
             "start_time": "VARCHAR",
             "end_time": "VARCHAR",
             "is_blocked": "BOOLEAN",
+        },
+        "financial_reports": {
+            "report_id": "VARCHAR",
+            "year": "INTEGER",
+            "month": "INTEGER",
+            "period": "INTEGER",
+        },
+        "daily_incomes": {
+            "report_id": "VARCHAR",
+            "staff_key": "VARCHAR",
+            "income_date": "DATE",
+            "amount": "DECIMAL(12,2)",
+        },
+        "report_expenses": {"expense_id": "VARCHAR", "report_id": "VARCHAR", "amount": "DECIMAL(12,2)"},
+        "report_configs": {
+            "report_id": "VARCHAR",
+            "savings_pct": "DECIMAL(5,2)",
+            "reinvestment_pct": "DECIMAL(5,2)",
+            "supplies_pct": "DECIMAL(5,2)",
+            "supplies_balance": "DECIMAL(12,2)",
+            "supplies_deductions": "DECIMAL(12,2)",
         },
         "reviews": {
             "review_id": "VARCHAR",

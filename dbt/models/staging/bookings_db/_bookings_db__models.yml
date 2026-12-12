@@ -31,6 +31,13 @@ models:
     columns:
       - name: staff_key
         data_tests: [unique, not_null]
+      - name: commission_pct
+        description: >
+          Share of what the staff member charges that is paid to them, for non-partners (the app pays partners
+          no commission).
+        data_tests:
+          - is_between:
+              arguments: { min_value: 0, max_value: 100 }
 
   - name: stg_bookings_db__services
     description: Services with their category, from the latest snapshot.
@@ -59,3 +66,64 @@ models:
         data_tests:
           - is_between:
               arguments: { min_value: 0, max_value: 24 }
+
+  - name: stg_bookings_db__reviews
+    description: >
+      Satisfaction survey answers from the booking app (one per completed booking), latest snapshot. Only
+      the rating: comments are free text and `lumen_reader` cannot read them (ADR 0004).
+    columns:
+      - name: review_id
+        data_tests: [unique, not_null]
+      - name: booking_id
+        description: The booking the survey was about. Null only for reviews entered before the survey existed.
+        data_tests:
+          - unique
+          - relationships:
+              arguments: { to: ref('stg_bookings_db__bookings'), field: booking_id }
+      - name: rating
+        description: 1 (very bad) to 5 (excellent).
+        data_tests:
+          - not_null
+          - is_between:
+              arguments: { min_value: 1, max_value: 5 }
+
+  - name: stg_bookings_db__finance_periods
+    description: >
+      Fortnights (quincenas) of the booking app's finances with their percentages: savings, reinvestment
+      and supplies, applied by the app to the net of each fortnight. Amounts and percentages only (ADR 0008).
+    columns:
+      - name: report_id
+        data_tests: [unique, not_null]
+      - name: period
+        description: 1 = days 1 to 15, 2 = day 16 to the end of the month.
+        data_tests:
+          - accepted_values:
+              arguments: { values: [1, 2] }
+      - name: supplies_pct
+        description: Share of the fortnight's net (after commissions and fixed expenses) set aside for supplies.
+        data_tests:
+          - is_between:
+              arguments: { min_value: 0, max_value: 100 }
+      - name: supplies_deductions
+        description: Supply purchases paid from the fund that fortnight, when the studio records them.
+
+  - name: stg_bookings_db__daily_incomes
+    description: Income registered per staff member and day in the app's finances.
+    columns:
+      - name: report_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: { to: ref('stg_bookings_db__finance_periods'), field: report_id }
+      - name: amount
+        data_tests: [not_null]
+
+  - name: stg_bookings_db__report_expenses
+    description: Fixed expenses per fortnight, amounts only; expense names are never read (ADR 0008).
+    columns:
+      - name: expense_id
+        data_tests: [unique, not_null]
+      - name: report_id
+        data_tests:
+          - relationships:
+              arguments: { to: ref('stg_bookings_db__finance_periods'), field: report_id }

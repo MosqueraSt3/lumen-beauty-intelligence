@@ -7,5 +7,6 @@ with snapshot as (
 select
     staff_key,
     is_active,
-    is_partner
+    is_partner,
+    commission_pct
 from snapshot

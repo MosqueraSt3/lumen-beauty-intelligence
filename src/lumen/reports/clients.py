@@ -39,6 +39,10 @@ STATUS_ES = {
     "lapsed": "No han vuelto",
 }
 FAMILY_ORDER = ("lashes", "micropigmentation", "brows", "waxing", "add_ons")
+# Below this many survey answers the average says little, so the report does not comment on it.
+MIN_SURVEY_RESPONSES = 10
+# Services with fewer completed bookings in the finance period are too noisy to rank.
+MIN_BOOKINGS_FOR_PROFITABILITY = 10
 
 
 @dataclass(frozen=True, slots=True)
@@ -48,6 +52,9 @@ class ClientsData:
     statuses: dict[str, dict[str, float]]
     families: list[dict[str, Any]]
     cross_sell: list[dict[str, Any]]
+    satisfaction: list[dict[str, Any]]
+    profitability: list[dict[str, Any]]
+    fortnights: list[dict[str, Any]]
     weekdays: dict[int, int]
     served_clients: int
     returning_share: float
@@ -91,6 +98,17 @@ def load_clients_data(warehouse_path: Path) -> ClientsData:
         }
         families = _rows(con, "select * from marts.agg_retention_by_family")
         cross_sell = _rows(con, "select * from marts.agg_cross_sell")
+        satisfaction = _rows(con, "select * from marts.agg_satisfaction_by_family order by responses desc")
+        profitability = _rows(
+            con, "select * from marts.agg_service_profitability order by margin_per_hour desc"
+        )
+        fortnights = _rows(
+            con,
+            """
+            select * from marts.agg_finance_by_fortnight
+            order by fortnight_year, fortnight_month, fortnight
+            """,
+        )
         weekdays = {
             int(r["iso_weekday"]): int(r["bookings"])
             for r in _rows(
@@ -108,6 +126,9 @@ def load_clients_data(warehouse_path: Path) -> ClientsData:
         statuses=statuses,
         families=families,
         cross_sell=cross_sell,
+        satisfaction=satisfaction,
+        profitability=profitability,
+        fortnights=fortnights,
         weekdays=weekdays,
         served_clients=int(summary[1]),
         returning_share=float(summary[2] or 0),
@@ -207,6 +228,25 @@ def build_insights(data: ClientsData) -> list[tuple[str, str]]:
                 "promociones, workshops o para concentrar el trabajo administrativo.",
             )
         )
+    responses = sum(int(r["responses"]) for r in data.satisfaction)
+    if responses >= MIN_SURVEY_RESPONSES:
+        rated = [r for r in data.satisfaction if r["responses"]]
+        avg = sum(float(r["avg_rating"]) * int(r["responses"]) for r in rated) / responses
+        completed = sum(int(r["completed_bookings"]) for r in data.satisfaction)
+        low = sum(float(r["low_rating_share"]) * int(r["responses"]) for r in rated)
+        worst = min(rated, key=lambda r: float(r["avg_rating"]))
+        body = (
+            f"Respondió el {_pct(responses / completed)} de las citas desde que empezó la encuesta. "
+            f"{round(low)} respuestas fueron de 3 estrellas o menos"
+        )
+        body += (
+            f"; la familia con la nota más baja es {worst['family_label_es'].lower()} "
+            f"({float(worst['avg_rating']):.1f}). Lean sus comentarios en la app."
+            if len(rated) > 1
+            else "."
+        )
+        insights.append((f"Sus clientas les ponen {avg:.1f} de 5", body))
+    insights.extend(_profitability_insights(data))
     months = _months(data)
     full = [m for m in months if (m.year, m.month) < (data.as_of.year, data.as_of.month)]
     if len(full) >= 6:
@@ -222,6 +262,48 @@ def build_insights(data: ClientsData) -> list[tuple[str, str]]:
                     f"{money(before)} en {MONTHS_ES[prev3[0].month - 1]}–{MONTHS_ES[prev3[-1].month - 1]}.",
                 )
             )
+    return insights
+
+
+def _profitability_insights(data: ClientsData) -> list[tuple[str, str]]:
+    """Which services leave the most per hour, which do not cover their fixed cost, and the supplies fund."""
+    insights: list[tuple[str, str]] = []
+    regular = [r for r in data.profitability if int(r["bookings"]) >= MIN_BOOKINGS_FOR_PROFITABILITY]
+    if len(regular) >= 2:
+        best, worst = regular[0], regular[-1]
+        insights.append(
+            (
+                f"Una hora de {best['service_name']} deja {money(float(best['margin_per_hour']))}",
+                "Es el servicio frecuente que más le deja al estudio por hora, después de comisión, "
+                f"insumos y gastos fijos. En el otro extremo, {worst['service_name']} deja "
+                f"{money(float(worst['margin_per_hour']))} por hora. Al llenar la agenda, prioricen "
+                "los primeros.",
+            )
+        )
+        losing = [r["service_name"] for r in regular if float(r["margin"]) < 0]
+        if losing:
+            insights.append(
+                (
+                    f"{len(losing)} servicios no cubren su parte de los gastos fijos",
+                    f"{', '.join(losing)}: con la duración que tienen en la app, el tiempo que ocupan "
+                    "cuesta más de lo que dejan. Si en la práctica duran menos, corrijan la duración en "
+                    "Servicios; si no, vale la pena revisar su precio.",
+                )
+            )
+    if len(data.fortnights) >= 4:
+        income = sum(float(f["registered_income"]) for f in data.fortnights)
+        allocated = sum(float(f["supplies_allocation"]) for f in data.fortnights)
+        shares = [float(f["supplies_share_of_income"]) for f in data.fortnights]
+        insights.append(
+            (
+                f"El fondo de insumos fue el {allocated / income:.1%} de los ingresos, pero muy irregular",
+                f"Por quincena varió entre {min(shares):.1%} y {max(shares):.1%}, porque el porcentaje se "
+                "aplica a lo que queda después de comisiones y gastos fijos: en una quincena floja casi no "
+                "se aparta, aunque se hayan hecho servicios. Apartar un porcentaje fijo de los ingresos "
+                f"(cerca del {allocated / income:.0%}) daría la misma plata, pero pareja y proporcional "
+                "al trabajo.",
+            )
+        )
     return insights
 
 
@@ -299,6 +381,56 @@ def render_html(data: ClientsData) -> str:
             f"{' (' + str(f['observed_returns']) + ')' if f['observed_returns'] else ''}</td></tr>"
         )
 
+    satisfaction_rows = "".join(
+        f"<tr><td>{esc(r['family_label_es'])}</td><td class='num'>{r['responses']}</td>"
+        f"<td class='num'>{_pct(float(r['response_rate']))}</td>"
+        f"<td class='num'>{float(r['avg_rating']):.1f}</td>"
+        f"<td class='num'>{_pct(float(r['five_star_share']))}</td>"
+        f"<td class='num'>{_pct(float(r['low_rating_share']))}</td></tr>"
+        for r in data.satisfaction
+        if r["responses"]
+    )
+    satisfaction_html = (
+        f"""<h2>Satisfacción de las clientas</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Familia</th><th class="num">Respuestas</th><th class="num">Respondió</th>
+  <th class="num">Promedio</th><th class="num">5 estrellas</th><th class="num">3 o menos</th></tr></thead>
+  <tbody>
+{satisfaction_rows}
+  </tbody>
+</table>
+</div>
+"""
+        if satisfaction_rows
+        else ""
+    )
+
+    profitability_rows = "".join(
+        f"<tr><td>{esc(r['service_name'])}</td><td>{esc(r['family_label_es'])}</td>"
+        f"<td class='num'>{r['bookings']}</td><td class='num'>{esc(money(float(r['revenue'])))}</td>"
+        f"<td class='num'>{esc(money(float(r['margin_per_booking'])))}</td>"
+        f"<td class='num'>{esc(money(float(r['margin_per_hour'])))}</td>"
+        f"<td class='num'>{_pct(float(r['margin_rate']))}</td></tr>"
+        for r in data.profitability
+        if int(r["bookings"]) >= MIN_BOOKINGS_FOR_PROFITABILITY
+    )
+    profitability_html = (
+        f"""<h2>Qué deja cada servicio</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Servicio</th><th>Familia</th><th class="num">Citas</th><th class="num">Ingresos</th>
+  <th class="num">Deja por cita</th><th class="num">Deja por hora</th><th class="num">Margen</th></tr></thead>
+  <tbody>
+{profitability_rows}
+  </tbody>
+</table>
+</div>
+"""
+        if profitability_rows
+        else ""
+    )
+
     insights_html = "\n".join(
         f"<article class='insight'><h3>{esc(t)}</h3><p>{esc(b)}</p></article>"
         for t, b in build_insights(data)
@@ -340,13 +472,21 @@ def render_html(data: ClientsData) -> str:
 </table>
 </div>
 
+{satisfaction_html}
+{profitability_html}
 <h2>Cómo leer este reporte</h2>
 <div class="notes">
   <p><b>Ciclo:</b> días entre visitas de la misma familia de servicio. Con 20 o más retornos se usa el ciclo
   real de sus clientas; si no, el supuesto. En micropigmentación, la primera sesión tiene su retoque a los 45
   días y después el ciclo es anual.</p>
-  <p><b>Estado de cada clienta:</b> al día (dentro de su ciclo), le toca retoque (entre 1 y 2 ciclos sin
-  venir), en riesgo (2 a 4 ciclos), no ha vuelto (más de 4 ciclos), o con cita ya agendada.</p>
+  <p><b>Estado de cada clienta:</b> su ciclo es el retoque definido en la app para el servicio de su última
+  visita. Al día (dentro de su ciclo), le toca retoque (pasó su ciclo), en riesgo (más de 24 días pasada),
+  no ha vuelto (más de 69 días pasada), o con cita ya agendada. Son las mismas reglas de la app.</p>
+  <p><b>Satisfacción:</b> la encuesta que la app envía después de cada cita (de 1 a 5 estrellas). Lumen solo
+  lee la calificación; los comentarios se leen en la app.</p>
+  <p><b>Qué deja cada servicio:</b> lo cobrado menos la comisión, los insumos (lo que cada quincena aparta
+  para reabastecer, repartido según lo cobrado) y los gastos fijos (repartidos por las horas de cita, con la
+  duración de cada servicio en la app). Solo servicios con 10 o más citas en las quincenas con Finanzas.</p>
   <p><b>Privacidad:</b> Lumen no guarda nombres ni teléfonos; cada clienta es una clave anónima. Para saber
   quiénes son, la lista se consulta en la app del estudio.</p>
   <p><b>Calidad de los datos:</b> el {esc(_pct(data.logged_after_share))} de las citas se registró después de

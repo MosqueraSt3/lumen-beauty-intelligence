@@ -24,6 +24,7 @@ pages = st.navigation(
     [
         st.Page("views/resumen.py", title="Resumen", icon=":material/insights:", default=True),
         st.Page("views/clientas.py", title="Clientas", icon=":material/favorite:"),
+        st.Page("views/rentabilidad.py", title="Rentabilidad", icon=":material/payments:"),
         st.Page("views/competencia.py", title="Competencia", icon=":material/storefront:"),
         st.Page("views/agenda.py", title="Agenda", icon=":material/calendar_month:"),
         st.Page("views/calendario.py", title="Calendario", icon=":material/campaign:"),

@@ -73,7 +73,15 @@ def test_fixture_covers_every_extracted_table() -> None:
     assert set(tables) == {spec.table for spec in SPECS}
 
 
-def test_offline_extract_writes_pseudonymised_snapshots(isolated_settings: Path) -> None:
+def test_offline_extract_writes_pseudonymised_snapshots(
+    isolated_settings: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # A fixture with one empty table, to check it still loads as an empty snapshot
+    doc = json.loads(BOOKINGS_FIXTURE.read_text(encoding="utf-8"))
+    doc["tables"]["reviews"] = []
+    fixture = tmp_path / "bookings.json"
+    fixture.write_text(json.dumps(doc), encoding="utf-8")
+    monkeypatch.setattr("lumen.cli.BOOKINGS_FIXTURE", fixture)
     runner = CliRunner()
     result = runner.invoke(app, ["bookings", "extract", "--offline"])
     assert result.exit_code == 0, result.output
@@ -147,6 +155,35 @@ def clients_warehouse(tmp_path: Path) -> Path:
         )
         con.execute(
             """
+            create table marts.agg_satisfaction_by_family as select * from (values
+              ('lashes', 'Pestañas', 40, 16, 0.4, 4.6, 0.7, 0.05, date '2026-09-01'),
+              ('micropigmentation', 'Micropigmentación', 10, 4, 0.4, 3.5, 0.25, 0.5, date '2026-09-01')
+            ) t(service_family, family_label_es, completed_bookings, responses, response_rate, avg_rating,
+                five_star_share, low_rating_share, surveys_from)
+            """
+        )
+        con.execute(
+            """
+            create table marts.agg_service_profitability as select * from (values
+              ('s1', 'Micro de cejas', 'Micropigmentación', 20, 2000000.0, 400000.0, 60.0, 20000.0, 6667.0),
+              ('s2', 'Volumen', 'Pestañas', 30, 1500000.0, 150000.0, 60.0, 5000.0, 2500.0),
+              ('s3', 'Depilación de bozo', 'Depilación', 12, 60000.0, -40000.0, 12.0, -3300.0, -3300.0)
+            ) t(service_id, service_name, family_label_es, bookings, revenue, margin, hours,
+                margin_per_booking, margin_per_hour)
+            """
+        )
+        con.execute("alter table marts.agg_service_profitability add column margin_rate double default 0.1")
+        con.execute(
+            """
+            create table marts.agg_finance_by_fortnight as select * from (values
+              (2026, 9, 1, 1000000.0, 80000.0, 0.08), (2026, 9, 2, 1000000.0, 20000.0, 0.02),
+              (2026, 10, 1, 1000000.0, 60000.0, 0.06), (2026, 10, 2, 1000000.0, 40000.0, 0.04)
+            ) t(fortnight_year, fortnight_month, fortnight, registered_income, supplies_allocation,
+                supplies_share_of_income)
+            """
+        )
+        con.execute(
+            """
             create table marts.fct_bookings as select * from (values
               (1, true, -1), (2, true, 2), (3, true, 0), (4, true, 1), (5, true, 3), (6, true, 0)
             ) t(iso_weekday, is_completed, lead_time_days)
@@ -164,3 +201,12 @@ def test_clients_insights_follow_the_data(clients_warehouse: Path) -> None:
     assert any(t.startswith("16 de 20 clientas de pestañas") for t in titles)
     assert any(t.startswith("Solo el 20 %") for t in titles)
     assert any(t.startswith("Ingresos al alza") for t in titles)
+    insights = dict(build_insights(data))
+    satisfaction = insights["Sus clientas les ponen 4.4 de 5"]
+    assert "Respondió el 40 %" in satisfaction
+    assert "micropigmentación (3.5)" in satisfaction
+    assert insights["Una hora de Micro de cejas deja $6.667"].endswith("prioricen los primeros.")
+    assert "Depilación de bozo" in insights["1 servicios no cubren su parte de los gastos fijos"]
+    assert (
+        "entre 2.0% y 8.0%" in insights["El fondo de insumos fue el 5.0% de los ingresos, pero muy irregular"]
+    )

@@ -51,7 +51,7 @@ SPECS: tuple[ExtractSpec, ...] = (
     ),
     ExtractSpec(
         table="staff",
-        query="select id::text as staff_key, is_active, is_partner, created_at from staff",
+        query="select id::text as staff_key, is_active, is_partner, commission_pct, created_at from staff",
         pseudonymise=("staff_key",),
     ),
     ExtractSpec(
@@ -78,6 +78,31 @@ SPECS: tuple[ExtractSpec, ...] = (
             from availability_slots
         """,
         pseudonymise=("staff_key",),
+    ),
+    # Finances (ADR 0008): amounts, dates and percentages; never expense names or notes.
+    ExtractSpec(
+        table="financial_reports",
+        query="select id::text as report_id, year, month, period from financial_reports",
+    ),
+    ExtractSpec(
+        table="daily_incomes",
+        query="""
+            select report_id::text as report_id, staff_id::text as staff_key, date as income_date, amount
+            from daily_incomes
+        """,
+        pseudonymise=("staff_key",),
+    ),
+    ExtractSpec(
+        table="report_expenses",
+        query="select id::text as expense_id, report_id::text as report_id, amount from report_expenses",
+    ),
+    ExtractSpec(
+        table="report_configs",
+        query="""
+            select report_id::text as report_id, savings_pct, reinvestment_pct, supplies_pct,
+                   supplies_balance, supplies_deductions
+            from report_configs
+        """,
     ),
     ExtractSpec(
         table="reviews",

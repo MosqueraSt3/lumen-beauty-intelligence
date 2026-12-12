@@ -1,0 +1,161 @@
+{
+  "_note": "Fictional trends and ideas for --offline runs and tests; never real output.",
+  "trends": {
+    "trends": [
+      {
+        "name": "Tendencia ficticia 1",
+        "format": "Reel vertical",
+        "why_now": "Texto de ejemplo.",
+        "example_hook": "Gancho de ejemplo",
+        "audio_hint": "Biblioteca comercial",
+        "sources": [
+          "https://example.com/tendencia"
+        ]
+      },
+      {
+        "name": "Tendencia ficticia 2",
+        "format": "Reel vertical",
+        "why_now": "Texto de ejemplo.",
+        "example_hook": "Gancho de ejemplo",
+        "audio_hint": "Biblioteca comercial",
+        "sources": [
+          "https://example.com/tendencia"
+        ]
+      },
+      {
+        "name": "Tendencia ficticia 3",
+        "format": "Reel vertical",
+        "why_now": "Texto de ejemplo.",
+        "example_hook": "Gancho de ejemplo",
+        "audio_hint": "Biblioteca comercial",
+        "sources": [
+          "https://example.com/tendencia"
+        ]
+      }
+    ]
+  },
+  "ideas": {
+    "ideas": [
+      {
+        "title": "Idea de ejemplo 1",
+        "trend": "Antes y después con transición",
+        "format": "Reel vertical de 20 s",
+        "hook": "Primer plano del ojo cerrado y la pregunta en pantalla",
+        "scenes": [
+          {
+            "shot": "Primer plano del antes",
+            "on_screen_text": "¿Así empiezas el día?",
+            "voiceover": "Ejemplo de voz"
+          },
+          {
+            "shot": "Transición al después",
+            "on_screen_text": "Así lo empiezas con nosotras",
+            "voiceover": "Ejemplo de voz"
+          }
+        ],
+        "audio": "Sonido de la biblioteca comercial",
+        "cta": "Agenda por WhatsApp",
+        "service": "Pestañas",
+        "audience": "Mujeres de 25 a 44 años",
+        "publish_day": "domingo",
+        "why": "Dato ficticio del brief de demostración."
+      },
+      {
+        "title": "Idea de ejemplo 2",
+        "trend": "Antes y después con transición",
+        "format": "Reel vertical de 20 s",
+        "hook": "Primer plano del ojo cerrado y la pregunta en pantalla",
+        "scenes": [
+          {
+            "shot": "Primer plano del antes",
+            "on_screen_text": "¿Así empiezas el día?",
+            "voiceover": "Ejemplo de voz"
+          },
+          {
+            "shot": "Transición al después",
+            "on_screen_text": "Así lo empiezas con nosotras",
+            "voiceover": "Ejemplo de voz"
+          }
+        ],
+        "audio": "Sonido de la biblioteca comercial",
+        "cta": "Agenda por WhatsApp",
+        "service": "Micropigmentación",
+        "audience": "Mujeres de 25 a 44 años",
+        "publish_day": "lunes",
+        "why": "Dato ficticio del brief de demostración."
+      },
+      {
+        "title": "Idea de ejemplo 3",
+        "trend": "Antes y después con transición",
+        "format": "Reel vertical de 20 s",
+        "hook": "Primer plano del ojo cerrado y la pregunta en pantalla",
+        "scenes": [
+          {
+            "shot": "Primer plano del antes",
+            "on_screen_text": "¿Así empiezas el día?",
+            "voiceover": "Ejemplo de voz"
+          },
+          {
+            "shot": "Transición al después",
+            "on_screen_text": "Así lo empiezas con nosotras",
+            "voiceover": "Ejemplo de voz"
+          }
+        ],
+        "audio": "Sonido de la biblioteca comercial",
+        "cta": "Agenda por WhatsApp",
+        "service": "Cejas",
+        "audience": "Mujeres de 25 a 44 años",
+        "publish_day": "miércoles",
+        "why": "Dato ficticio del brief de demostración."
+      },
+      {
+        "title": "Idea de ejemplo 4",
+        "trend": "Antes y después con transición",
+        "format": "Reel vertical de 20 s",
+        "hook": "Primer plano del ojo cerrado y la pregunta en pantalla",
+        "scenes": [
+          {
+            "shot": "Primer plano del antes",
+            "on_screen_text": "¿Así empiezas el día?",
+            "voiceover": "Ejemplo de voz"
+          },
+          {
+            "shot": "Transición al después",
+            "on_screen_text": "Así lo empiezas con nosotras",
+            "voiceover": "Ejemplo de voz"
+          }
+        ],
+        "audio": "Sonido de la biblioteca comercial",
+        "cta": "Agenda por WhatsApp",
+        "service": "Pestañas",
+        "audience": "Mujeres de 25 a 44 años",
+        "publish_day": "viernes",
+        "why": "Dato ficticio del brief de demostración."
+      },
+      {
+        "title": "Idea de ejemplo 5",
+        "trend": "Antes y después con transición",
+        "format": "Reel vertical de 20 s",
+        "hook": "Primer plano del ojo cerrado y la pregunta en pantalla",
+        "scenes": [
+          {
+            "shot": "Primer plano del antes",
+            "on_screen_text": "¿Así empiezas el día?",
+            "voiceover": "Ejemplo de voz"
+          },
+          {
+            "shot": "Transición al después",
+            "on_screen_text": "Así lo empiezas con nosotras",
+            "voiceover": "Ejemplo de voz"
+          }
+        ],
+        "audio": "Sonido de la biblioteca comercial",
+        "cta": "Agenda por WhatsApp",
+        "service": "Depilación",
+        "audience": "Mujeres de 25 a 44 años",
+        "publish_day": "sábado",
+        "why": "Dato ficticio del brief de demostración."
+      }
+    ]
+  }
+}

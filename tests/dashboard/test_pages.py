@@ -36,6 +36,7 @@ def app(monkeypatch: pytest.MonkeyPatch) -> AppTest:
     [
         ("views/resumen.py", "Resumen"),
         ("views/clientas.py", "Clientas"),
+        ("views/rentabilidad.py", "Rentabilidad"),
         ("views/competencia.py", "Competencia"),
         ("views/agenda.py", "Agenda"),
         ("views/calendario.py", "Calendario de campañas"),

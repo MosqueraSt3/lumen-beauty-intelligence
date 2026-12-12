@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import tempfile
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Annotated
 
@@ -17,9 +17,12 @@ import typer
 from lumen.census_config import CensusConfig
 from lumen.competition import CompetitionError, run_competition
 from lumen.config import PROJECT_ROOT, get_settings
+from lumen.content.brief import build_brief
+from lumen.content.ideas import ClaudeError, Runner, claude_cli_runner, generate
 from lumen.reports.calendar_ics import write_calendar
 from lumen.reports.clients import write_clients_report
 from lumen.reports.competition import write_report_file
+from lumen.reports.content import write_content_report
 from lumen.serving import export_serving
 from lumen.sources import dane, google_static_map
 from lumen.sources.bookings_db import Fetcher, extract, fixture_fetcher, postgres_fetcher
@@ -35,16 +38,19 @@ report_app = typer.Typer(help="Reports for the business.", no_args_is_help=True)
 bookings_app = typer.Typer(help="Studio booking app (PostgreSQL).", no_args_is_help=True)
 export_app = typer.Typer(help="Exports for downstream tools.", no_args_is_help=True)
 dane_app = typer.Typer(help="DANE population projections (yearly).", no_args_is_help=True)
+content_app = typer.Typer(help="Weekly content ideas (trends + studio data, ADR 0009).", no_args_is_help=True)
 app.add_typer(competition_app, name="competition")
 app.add_typer(warehouse_app, name="warehouse")
 app.add_typer(report_app, name="report")
 app.add_typer(bookings_app, name="bookings")
 app.add_typer(export_app, name="export")
 app.add_typer(dane_app, name="dane")
+app.add_typer(content_app, name="content")
 
 DEFAULT_FIXTURE = PROJECT_ROOT / "tests" / "fixtures" / "google_places_ibague_fictional.json"
 BOOKINGS_FIXTURE = PROJECT_ROOT / "tests" / "fixtures" / "bookings_synthetic.json"
 DANE_FIXTURE = PROJECT_ROOT / "tests" / "fixtures" / "dane_population_ibague_2025_2027.json"
+CONTENT_FIXTURE = PROJECT_ROOT / "tests" / "fixtures" / "content_ideas_fictional.json"
 OFFLINE_PSEUDONYM_KEY = b"offline-fixture-key-not-secret"
 
 
@@ -257,6 +263,53 @@ def export_serving_cmd() -> None:
     for name, rows in counts.items():
         typer.echo(f"{name}: {rows} rows")
     typer.echo(f"Serving layer -> {settings.serving_dir}")
+
+
+def _fixture_runner() -> Runner:
+    fixture = json.loads(CONTENT_FIXTURE.read_text(encoding="utf-8"))
+
+    def run(_prompt: str, schema: dict[str, object], _tools: tuple[str, ...]) -> dict[str, object]:
+        key = next(iter(schema["properties"]))  # type: ignore[call-overload]
+        answer: dict[str, object] = fixture[key]
+        return answer
+
+    return run
+
+
+@content_app.command("ideas")
+def content_ideas(
+    offline: Annotated[bool, typer.Option(help="Fictional trends and ideas; Claude is not called.")] = False,
+    model: Annotated[str, typer.Option(help="Claude model alias for `claude -p`.")] = "sonnet",
+    week_of: Annotated[str | None, typer.Option(help="Week start, YYYY-MM-DD (default: today).")] = None,
+    open_report: Annotated[bool, typer.Option("--open/--no-open", help="Open it in the browser.")] = False,
+) -> None:
+    """Brief from the serving layer -> trends (web) -> 5 video ideas -> Spanish HTML report."""
+    _guard_offline(offline)
+    settings = get_settings()
+    today = date.fromisoformat(week_of) if week_of else datetime.now(UTC).astimezone().date()
+    try:
+        brief = build_brief(settings.serving_dir, today)
+    except (FileNotFoundError, duckdb.Error) as exc:
+        typer.echo(f"Cannot build the brief: {exc}. Run `lumen export serving` first.", err=True)
+        raise typer.Exit(code=1) from None
+    try:
+        run = _fixture_runner() if offline else claude_cli_runner(model)
+        typer.echo("Searching this week's trends and writing the ideas (a few minutes)...")
+        trends, ideas = generate(brief, run)
+    except ClaudeError as exc:
+        typer.echo(f"Content ideas failed: {exc}", err=True)
+        raise typer.Exit(code=1) from None
+    # Kept for the monthly review: what was proposed, from which data and trends.
+    run_dir = settings.data_dir / "content" / brief["week_of"]
+    run_dir.mkdir(parents=True, exist_ok=True)
+    for name, value in (("brief", brief), ("trends", trends), ("ideas", ideas)):
+        (run_dir / f"{name}.json").write_text(
+            json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+    path = write_content_report(brief, trends, ideas, settings.reports_dir)
+    typer.echo(f"{len(ideas['ideas'])} ideas, {len(trends['trends'])} trends. Report -> {path}")
+    if open_report:
+        typer.launch(str(path))
 
 
 if __name__ == "__main__":

@@ -13,3 +13,24 @@ models:
           - not_null
           - is_between:
               arguments: { min_value: 1, max_value: 730 }
+
+  - name: int_finance__fortnights
+    description: >
+      Each fortnight with registered income, computed as the booking app's finance screen does: income, non-
+      partner commissions, fixed expenses, net, and the savings, reinvestment, supplies and owner shares of
+      the net (ADR 0008).
+    columns:
+      - name: report_id
+        data_tests: [unique, not_null]
+      - name: supplies_allocation
+        description: Money set aside to restock supplies that fortnight; negative when the fortnight lost money.
+
+  - name: int_bookings__costed
+    description: >
+      Completed bookings in fortnights with finances, with commission, supplies cost (the fortnight's
+      allocation spread by revenue) and fixed cost (the fortnight's fixed expenses spread by hours).
+    columns:
+      - name: booking_id
+        data_tests: [unique, not_null]
+      - name: hours
+        description: The service's listed duration, because booking times are not reliable.

@@ -16,8 +16,8 @@ Most beauty studios decide by intuition. Lumen is the data engineering layer tha
 |---|---|---|---|
 | 1 | How many lash and brow studios are there in Ibagué, where, and how well rated? | Where to advertise, competitive positioning | Built: live, on-demand analysis (Google content is never stored) |
 | 2 | When should each campaign start, which dates move demand, and how big is the market? | Campaign calendar (.ics), market size | Built from own bookings, the Colombian calendar and DANE; Google Trends pending API access |
-| 3 | What do our clients praise and ask us to improve? | Service quality, campaign messaging | Planned (own client feedback; competitors' Google reviews cannot be stored or mined) |
-| 4 | Which of our clients are due for a refill or have stopped coming? | Retention campaigns, cross-selling | Built: daily snapshot, refill cycle status per client, clients report |
+| 3 | What do our clients praise and ask us to improve? | Service quality, campaign messaging | In progress: post-visit survey ratings per service family (built); comment themes with an LLM (planned). Competitors' Google reviews cannot be stored or mined |
+| 4 | Which of our clients are due for a refill or have stopped coming? | Retention campaigns, cross-selling | Built: daily snapshot, refill cycle status per client, clients report, margin per service and per hour from the app's fortnightly finances |
 
 ## Engineering highlights
 
@@ -64,6 +64,8 @@ The dashboard and reports are in Spanish, for the studio; code and documentation
 | [0005](docs/adr/0005-dashboard-streamlit-on-a-serving-layer.md) | Dashboard: Streamlit on a Parquet serving layer |
 | [0006](docs/adr/0006-google-maps-platform-terms.md) | Comply with Google Maps Platform terms: live analysis, no stored Places content |
 | [0007](docs/adr/0007-public-and-private-deployments.md) | One codebase, a public and a private deployment |
+| [0008](docs/adr/0008-studio-finances.md) | Studio finances: amounts and percentages only |
+| [0009](docs/adr/0009-content-ideas-with-an-llm.md) | Weekly content ideas with an LLM, from aggregates only |
 
 ## Quick start
 
@@ -83,9 +85,10 @@ make pipeline      # booking snapshot → warehouse → dbt build → reports �
 make competition   # live competitor analysis from Google; keeps only place IDs (ADR 0006)
 make dashboard     # dashboard on real data
 make airflow-up    # scheduled runs at http://localhost:8080
+make content       # weekly video ideas: studio data + this week's trends, via Claude (ADR 0009)
 ```
 
-Reports are written to `data/reports/`: `clientes_<YYYY-MM>.html` (daily) and `campanas_<YYYY>.ics`, the campaign calendar to import into Google Calendar. The competition report is generated live and never saved.
+Reports are written to `data/reports/`: `clientes_<YYYY-MM>.html` (daily) and `campanas_<YYYY>.ics`, the campaign calendar to import into Google Calendar. The competition report is generated live and never saved. `make content` writes `contenido_<date>.html`, five short-video ideas with hook and shot list; how it works is in [docs/content-workflow.md](docs/content-workflow.md).
 
 The public demo reads the synthetic serving layer bundled in `dashboard/demo` (refresh it with `make demo-bundle`) and installs from `dashboard/requirements.txt` on Streamlit Community Cloud.
 

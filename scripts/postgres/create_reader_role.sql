@@ -22,7 +22,7 @@ grant select (id, client_id, staff_id, service_id, starts_at, ends_at, status, i
               price_charged, deposit_amount, fine_amount, created_at, updated_at)
     on bookings to lumen_reader;
 grant select (id, role, created_at) on users to lumen_reader;
-grant select (id, is_active, is_partner, created_at) on staff to lumen_reader;
+grant select (id, is_active, is_partner, commission_pct, created_at) on staff to lumen_reader;
 grant select (id, category_id, name, duration_minutes, price, retouch_price, retouch_interval_days,
               requires_patch_test, is_active, created_at)
     on services to lumen_reader;
@@ -30,3 +30,11 @@ grant select (id, name, slug, display_order) on service_categories to lumen_read
 grant select (id, staff_id, slot_date, start_time, end_time, is_blocked)
     on availability_slots to lumen_reader;
 grant select (id, staff_id, booking_id, rating, is_visible, created_at) on reviews to lumen_reader;
+
+-- Finances (ADR 0008): amounts, dates and percentages only. Not granted: expense names (they can name a
+-- person), report notes, and anything about the owner's personal withdrawals.
+grant select (id, year, month, period) on financial_reports to lumen_reader;
+grant select (id, report_id, staff_id, date, amount) on daily_incomes to lumen_reader;
+grant select (id, report_id, amount) on report_expenses to lumen_reader;
+grant select (report_id, savings_pct, reinvestment_pct, supplies_pct, supplies_balance, supplies_deductions)
+    on report_configs to lumen_reader;

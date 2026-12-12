@@ -20,3 +20,7 @@ sources:
       - name: bookings_db__service_categories
       - name: bookings_db__availability_slots
       - name: bookings_db__reviews
+      - name: bookings_db__financial_reports
+      - name: bookings_db__daily_incomes
+      - name: bookings_db__report_expenses
+      - name: bookings_db__report_configs

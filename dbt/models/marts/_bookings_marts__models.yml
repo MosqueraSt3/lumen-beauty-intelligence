@@ -90,6 +90,91 @@ models:
       - unique_combination:
           arguments: { columns: [cycle_status, main_family] }
 
+  - name: agg_satisfaction_by_family
+    description: >
+      Satisfaction per service family from the post-appointment survey (rating 1 to 5): responses, response
+      rate since the survey started, average rating and the share of 5-star and of 3-or-less answers. Empty
+      until the first answer.
+    config:
+      contract: { enforced: true }
+    columns:
+      - { name: service_family, data_type: varchar, constraints: [{ type: not_null }], data_tests: [unique] }
+      - { name: family_label_es, data_type: varchar }
+      - name: completed_bookings
+        data_type: bigint
+        description: Completed bookings since the first surveyed booking.
+      - { name: responses, data_type: bigint, description: Survey answers for those bookings. }
+      - name: response_rate
+        data_type: double
+        data_tests:
+          - is_between:
+              arguments: { min_value: 0, max_value: 1 }
+      - name: avg_rating
+        data_type: double
+        description: Null for a family without answers yet.
+        data_tests:
+          - is_between:
+              arguments: { min_value: 1, max_value: 5 }
+      - { name: five_star_share, data_type: double, description: Share of answers with 5 stars. }
+      - { name: low_rating_share, data_type: double, description: Share of answers with 3 stars or less. }
+      - { name: surveys_from, data_type: date, description: Day of the first surveyed booking. }
+
+  - name: agg_service_profitability
+    description: >
+      Per service, over the fortnights with finances: revenue, commission, supplies cost (each fortnight's
+      supplies allocation spread by revenue), fixed cost (fixed expenses spread by hours) and what is left,
+      per booking and per hour of work (ADR 0008).
+    config:
+      contract: { enforced: true }
+    columns:
+      - { name: service_id, data_type: varchar, constraints: [{ type: not_null }], data_tests: [unique] }
+      - { name: service_name, data_type: varchar }
+      - { name: service_family, data_type: varchar }
+      - { name: family_label_es, data_type: varchar }
+      - { name: bookings, data_type: bigint, description: Completed bookings. }
+      - { name: hours, data_type: double, description: Listed service duration times bookings. }
+      - { name: revenue, data_type: double }
+      - { name: commission, data_type: double, description: Paid to non-partner staff. }
+      - { name: supplies_cost, data_type: double }
+      - { name: fixed_cost, data_type: double }
+      - { name: margin, data_type: double, description: Revenue minus commission, supplies and fixed cost. }
+      - { name: margin_per_booking, data_type: double }
+      - { name: margin_per_hour, data_type: double, description: What one hour of this service leaves. }
+      - { name: margin_rate, data_type: double, description: Margin over revenue. }
+      - { name: first_booking_on, data_type: date }
+      - { name: last_booking_on, data_type: date }
+
+  - name: agg_finance_by_fortnight
+    description: >
+      Each fortnight with registered income: the app's computation (income, commissions, fixed expenses, net
+      and the savings, reinvestment, supplies and owner shares) next to the completed bookings of those days,
+      to follow the supplies fund and check that every booking was registered as income (ADR 0008).
+    config:
+      contract: { enforced: true }
+    data_tests:
+      - unique_combination:
+          arguments: { columns: [fortnight_year, fortnight_month, fortnight] }
+    columns:
+      - { name: fortnight_year, data_type: integer }
+      - { name: fortnight_month, data_type: integer }
+      - { name: fortnight, data_type: integer, description: 1 = days 1 to 15, 2 = day 16 to month end. }
+      - { name: period_start, data_type: date }
+      - { name: registered_income, data_type: double, description: Income registered in the app's finances. }
+      - { name: booked_revenue, data_type: double, description: Revenue of the completed bookings those days. }
+      - { name: completed_bookings, data_type: bigint }
+      - { name: commissions, data_type: double }
+      - { name: fixed_expenses, data_type: double }
+      - { name: net, data_type: double }
+      - { name: supplies_pct, data_type: double, description: Percentage of the net set aside for supplies. }
+      - { name: supplies_allocation, data_type: double }
+      - name: supplies_share_of_income
+        data_type: double
+        description: The supplies allocation as a share of the fortnight's income.
+      - { name: supplies_deductions, data_type: double, description: Supply purchases recorded in the app. }
+      - { name: savings, data_type: double }
+      - { name: reinvestment, data_type: double }
+      - { name: owner_share, data_type: double }
+
 unit_tests:
   - name: client_cycle_status_covers_every_case
     description: >
