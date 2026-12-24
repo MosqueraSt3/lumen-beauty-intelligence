@@ -25,7 +25,7 @@ export PATH := $(DOCKER_BIN):$(PATH)
 endif
 endif
 
-.PHONY: help setup lint format typecheck test test-dashboard dbt-check check demo competition dane bookings load transform report serving content pipeline docs dashboard dashboard-demo demo-bundle airflow-up airflow-down clean
+.PHONY: help setup tunnel tunnel-close tunnel-autostart tunnel-autostart-off umami search-console google-business instagram lint format typecheck test test-dashboard dbt-check check demo competition dane bookings load transform report serving content pipeline docs dashboard dashboard-demo demo-bundle airflow-up airflow-down clean
 
 help: ## Show this help
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -54,6 +54,10 @@ dbt-check: ## Full pipeline on fictional data, then every dbt test
 	rm -rf data/demo
 	$(DEMO_ENV) uv run lumen bookings extract --offline
 	$(DEMO_ENV) uv run lumen dane extract --offline
+	$(DEMO_ENV) uv run lumen umami extract --offline
+	$(DEMO_ENV) uv run lumen search-console extract --offline
+	$(DEMO_ENV) uv run lumen google-business extract --offline
+	$(DEMO_ENV) uv run lumen instagram extract --offline
 	$(DEMO_ENV) uv run lumen warehouse load
 	$(DEMO_ENV) $(DBT) build $(DBT_ARGS) $(PERSISTENT)
 	$(DEMO_ENV) uv run lumen competition report --offline --no-open
@@ -76,8 +80,32 @@ dane: ## Yearly: download DANE population projections (~130 MB) and extract the 
 	uv run lumen dane download
 	uv run lumen dane extract
 
+tunnel: ## Open the SSH tunnel to the published booking app's database (scripts/tunnel.sh)
+	scripts/tunnel.sh
+
+tunnel-close: ## Close that tunnel
+	scripts/tunnel.sh close
+
+tunnel-autostart: ## Keep the tunnel open on this Mac (LaunchAgent: at login and every 30 min), for Airflow; rerun after changing tunnel.sh
+	scripts/tunnel-autostart.sh
+
+tunnel-autostart-off: ## Remove that LaunchAgent
+	scripts/tunnel-autostart.sh remove
+
 bookings: ## Snapshot the booking app (read-only, pseudonymised)
 	uv run lumen bookings extract
+
+umami: ## Landing page visits from Umami (share link; daily aggregates only)
+	uv run lumen umami extract
+
+search-console: ## Google searches that show the studio (OAuth files in secrets/)
+	uv run lumen search-console extract
+
+google-business: ## Google Business Profile: Maps/Search views, actions, search terms, review stars
+	uv run lumen google-business extract
+
+instagram: ## Instagram: account reach, posts with their counts, followers and demographics
+	uv run lumen instagram extract
 
 load: ## Rebuild the raw schema from raw files
 	uv run lumen warehouse load
@@ -95,7 +123,7 @@ serving: ## Export the dashboard's Parquet files (data/serving)
 content: ## Weekly video ideas: brief from the serving layer, trends and ideas from `claude -p` (ADR 0009)
 	uv run lumen content ideas --open
 
-pipeline: bookings load transform report serving ## Bookings snapshot, load, transform, reports, serving
+pipeline: bookings umami search-console google-business instagram load transform report serving ## Bookings snapshot, load, transform, reports, serving
 
 docs: ## Generate and serve dbt docs
 	$(DBT) docs generate $(DBT_ARGS) && $(DBT) docs serve $(DBT_ARGS) --port 8081

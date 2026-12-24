@@ -1,0 +1,495 @@
+{
+ "_comment": "FICTIONAL Umami stats for tests and the demo. Nothing is real.",
+ "first_day": "2026-12-01",
+ "days": {
+  "2026-12-01": {
+   "stats": {
+    "pageviews": 6,
+    "visitors": 4,
+    "visits": 4,
+    "bounces": 4,
+    "totaltime": 172
+   },
+   "path": {
+    "/": 4
+   },
+   "referrer": {
+    "l.instagram.com": 2,
+    "www.google.com": 3
+   },
+   "event": {
+    "WhatsApp": 1,
+    "Pestaña de servicios": 1
+   },
+   "query": {}
+  },
+  "2026-12-02": {
+   "stats": {
+    "pageviews": 14,
+    "visitors": 9,
+    "visits": 9,
+    "bounces": 1,
+    "totaltime": 189
+   },
+   "path": {
+    "/": 9
+   },
+   "referrer": {
+    "l.instagram.com": 4,
+    "www.google.com": 1,
+    "linktr.ee": 3
+   },
+   "event": {
+    "Linktree": 2,
+    "Pestaña de servicios": 3
+   },
+   "query": {
+    "utm_source=instagram": 2,
+    "fbclid=FICTIONAL123&utm_source=instagram": 1
+   }
+  },
+  "2026-12-03": {
+   "stats": {
+    "pageviews": 20,
+    "visitors": 16,
+    "visits": 16,
+    "bounces": 1,
+    "totaltime": 464
+   },
+   "path": {
+    "/": 16
+   },
+   "referrer": {
+    "l.instagram.com": 2,
+    "m.facebook.com": 3,
+    "www.google.com": 4,
+    "linktr.ee": 1
+   },
+   "event": {
+    "WhatsApp": 4,
+    "Linktree": 2,
+    "Pestaña de servicios": 1
+   },
+   "query": {
+    "utm_source=instagram": 1
+   }
+  },
+  "2026-12-04": {
+   "stats": {
+    "pageviews": 24,
+    "visitors": 24,
+    "visits": 24,
+    "bounces": 2,
+    "totaltime": 984
+   },
+   "path": {
+    "/": 24
+   },
+   "referrer": {
+    "l.instagram.com": 11,
+    "m.facebook.com": 1,
+    "linktr.ee": 1
+   },
+   "event": {
+    "WhatsApp": 2,
+    "Linktree": 2,
+    "Pestaña de servicios": 1
+   },
+   "query": {
+    "utm_source=instagram": 2
+   }
+  },
+  "2026-12-05": {
+   "stats": {
+    "pageviews": 21,
+    "visitors": 17,
+    "visits": 17,
+    "bounces": 15,
+    "totaltime": 816
+   },
+   "path": {
+    "/": 17
+   },
+   "referrer": {
+    "l.instagram.com": 4,
+    "m.facebook.com": 2,
+    "www.google.com": 2,
+    "linktr.ee": 2
+   },
+   "event": {
+    "WhatsApp": 1,
+    "Linktree": 2,
+    "Pestaña de servicios": 2
+   },
+   "query": {
+    "utm_source=instagram": 3,
+    "utm_source=tiktok": 1
+   }
+  },
+  "2026-12-06": {
+   "stats": {
+    "pageviews": 12,
+    "visitors": 8,
+    "visits": 8,
+    "bounces": 8,
+    "totaltime": 400
+   },
+   "path": {
+    "/": 8
+   },
+   "referrer": {
+    "l.instagram.com": 1,
+    "m.facebook.com": 3,
+    "www.google.com": 3
+   },
+   "event": {
+    "Pestaña de servicios": 3
+   },
+   "query": {
+    "utm_source=instagram": 2
+   }
+  },
+  "2026-12-07": {
+   "stats": {
+    "pageviews": 10,
+    "visitors": 5,
+    "visits": 5,
+    "bounces": 5,
+    "totaltime": 120
+   },
+   "path": {
+    "/": 5
+   },
+   "referrer": {
+    "l.instagram.com": 2,
+    "m.facebook.com": 3,
+    "www.google.com": 1,
+    "linktr.ee": 3
+   },
+   "event": {
+    "WhatsApp": 1
+   },
+   "query": {
+    "utm_source=instagram": 2
+   }
+  },
+  "2026-12-08": {
+   "stats": {
+    "pageviews": 8,
+    "visitors": 4,
+    "visits": 4,
+    "bounces": 4,
+    "totaltime": 220
+   },
+   "path": {
+    "/": 4
+   },
+   "referrer": {
+    "l.instagram.com": 2,
+    "m.facebook.com": 3,
+    "www.google.com": 1,
+    "linktr.ee": 2
+   },
+   "event": {
+    "WhatsApp": 2,
+    "Linktree": 1
+   },
+   "query": {
+    "utm_source=instagram": 1
+   }
+  },
+  "2026-12-09": {
+   "stats": {
+    "pageviews": 26,
+    "visitors": 23,
+    "visits": 23,
+    "bounces": 3,
+    "totaltime": 322
+   },
+   "path": {
+    "/": 23
+   },
+   "referrer": {
+    "l.instagram.com": 2,
+    "www.google.com": 2
+   },
+   "event": {
+    "WhatsApp": 1
+   },
+   "query": {
+    "utm_source=tiktok": 1
+   }
+  },
+  "2026-12-10": {
+   "stats": {
+    "pageviews": 22,
+    "visitors": 21,
+    "visits": 21,
+    "bounces": 12,
+    "totaltime": 777
+   },
+   "path": {
+    "/": 21
+   },
+   "referrer": {
+    "l.instagram.com": 1,
+    "m.facebook.com": 2,
+    "www.google.com": 1
+   },
+   "event": {
+    "WhatsApp": 1,
+    "Linktree": 2,
+    "Pestaña de servicios": 1
+   },
+   "query": {
+    "utm_source=instagram": 2
+   }
+  },
+  "2026-12-11": {
+   "stats": {
+    "pageviews": 25,
+    "visitors": 23,
+    "visits": 23,
+    "bounces": 13,
+    "totaltime": 1357
+   },
+   "path": {
+    "/": 23
+   },
+   "referrer": {
+    "l.instagram.com": 8,
+    "m.facebook.com": 2,
+    "linktr.ee": 1
+   },
+   "event": {
+    "WhatsApp": 4,
+    "Pestaña de servicios": 3
+   },
+   "query": {
+    "utm_source=instagram": 3,
+    "utm_source=tiktok": 1
+   }
+  },
+  "2026-12-12": {
+   "stats": {
+    "pageviews": 4,
+    "visitors": 4,
+    "visits": 4,
+    "bounces": 3,
+    "totaltime": 136
+   },
+   "path": {
+    "/": 4
+   },
+   "referrer": {
+    "l.instagram.com": 1,
+    "m.facebook.com": 1,
+    "www.google.com": 1
+   },
+   "event": {},
+   "query": {
+    "utm_source=tiktok": 2
+   }
+  },
+  "2026-12-13": {
+   "stats": {
+    "pageviews": 16,
+    "visitors": 15,
+    "visits": 15,
+    "bounces": 2,
+    "totaltime": 645
+   },
+   "path": {
+    "/": 15
+   },
+   "referrer": {
+    "l.instagram.com": 4,
+    "m.facebook.com": 3,
+    "www.google.com": 3
+   },
+   "event": {
+    "WhatsApp": 3,
+    "Linktree": 2,
+    "Pestaña de servicios": 3
+   },
+   "query": {
+    "utm_source=instagram": 1,
+    "utm_source=tiktok": 2
+   }
+  },
+  "2026-12-14": {
+   "stats": {
+    "pageviews": 5,
+    "visitors": 3,
+    "visits": 3,
+    "bounces": 0,
+    "totaltime": 132
+   },
+   "path": {
+    "/": 3
+   },
+   "referrer": {
+    "m.facebook.com": 1,
+    "linktr.ee": 1
+   },
+   "event": {
+    "WhatsApp": 2,
+    "Pestaña de servicios": 2
+   },
+   "query": {
+    "utm_source=instagram": 3,
+    "utm_source=tiktok": 2
+   }
+  },
+  "2026-12-15": {
+   "stats": {
+    "pageviews": 25,
+    "visitors": 21,
+    "visits": 21,
+    "bounces": 16,
+    "totaltime": 273
+   },
+   "path": {
+    "/": 21
+   },
+   "referrer": {
+    "l.instagram.com": 10,
+    "m.facebook.com": 3,
+    "www.google.com": 4,
+    "linktr.ee": 3
+   },
+   "event": {
+    "WhatsApp": 4,
+    "Pestaña de servicios": 3
+   },
+   "query": {
+    "utm_source=instagram": 2,
+    "utm_source=tiktok": 1
+   }
+  },
+  "2026-12-16": {
+   "stats": {
+    "pageviews": 25,
+    "visitors": 24,
+    "visits": 24,
+    "bounces": 13,
+    "totaltime": 888
+   },
+   "path": {
+    "/": 24
+   },
+   "referrer": {
+    "l.instagram.com": 11,
+    "m.facebook.com": 1,
+    "www.google.com": 3
+   },
+   "event": {
+    "WhatsApp": 1,
+    "Linktree": 2,
+    "Pestaña de servicios": 2
+   },
+   "query": {
+    "utm_source=instagram": 2
+   }
+  },
+  "2026-12-17": {
+   "stats": {
+    "pageviews": 17,
+    "visitors": 16,
+    "visits": 16,
+    "bounces": 3,
+    "totaltime": 784
+   },
+   "path": {
+    "/": 16
+   },
+   "referrer": {
+    "l.instagram.com": 5,
+    "m.facebook.com": 3,
+    "www.google.com": 1,
+    "linktr.ee": 2
+   },
+   "event": {
+    "WhatsApp": 2,
+    "Linktree": 1,
+    "Pestaña de servicios": 2
+   },
+   "query": {
+    "utm_source=instagram": 2,
+    "utm_source=tiktok": 1
+   }
+  },
+  "2026-12-18": {
+   "stats": {
+    "pageviews": 23,
+    "visitors": 18,
+    "visits": 18,
+    "bounces": 6,
+    "totaltime": 702
+   },
+   "path": {
+    "/": 18
+   },
+   "referrer": {
+    "l.instagram.com": 2,
+    "www.google.com": 2,
+    "linktr.ee": 3
+   },
+   "event": {
+    "Pestaña de servicios": 1
+   },
+   "query": {
+    "utm_source=instagram": 3,
+    "utm_source=tiktok": 2
+   }
+  },
+  "2026-12-19": {
+   "stats": {
+    "pageviews": 19,
+    "visitors": 15,
+    "visits": 15,
+    "bounces": 1,
+    "totaltime": 315
+   },
+   "path": {
+    "/": 15
+   },
+   "referrer": {
+    "l.instagram.com": 3,
+    "m.facebook.com": 3,
+    "www.google.com": 3,
+    "linktr.ee": 2
+   },
+   "event": {
+    "WhatsApp": 2,
+    "Linktree": 1,
+    "Pestaña de servicios": 3
+   },
+   "query": {
+    "utm_source=instagram": 3,
+    "utm_source=tiktok": 1
+   }
+  },
+  "2026-12-20": {
+   "stats": {
+    "pageviews": 6,
+    "visitors": 4,
+    "visits": 4,
+    "bounces": 2,
+    "totaltime": 184
+   },
+   "path": {
+    "/": 4
+   },
+   "referrer": {
+    "l.instagram.com": 1,
+    "m.facebook.com": 3,
+    "linktr.ee": 2
+   },
+   "event": {
+    "Pestaña de servicios": 3
+   },
+   "query": {}
+  }
+ }
+}

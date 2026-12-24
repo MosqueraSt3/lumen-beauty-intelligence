@@ -124,7 +124,10 @@ select
     main_family.last_family_visit_on + to_days(main_family.expected_cycle_days) as next_visit_due_on,
     date_diff('day', main_family.last_family_visit_on, as_of.as_of_date) as days_since_last_family_visit,
     history.has_upcoming_booking,
+    coalesce(clients.is_erased, false) as is_erased,
     case
+        -- Her data was erased: her bookings still count, but she is never contacted again
+        when clients.is_erased then 'erased'
         when history.completed_visits = 0 then 'never_completed'
         when history.has_upcoming_booking then 'booked'
         when main_family.service_family is null then 'add_ons_only'
@@ -143,3 +146,4 @@ select
 from history
 cross join as_of
 left join main_family using (client_key)
+left join {{ ref('stg_bookings_db__clients') }} as clients using (client_key)

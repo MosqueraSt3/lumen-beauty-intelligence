@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: instagram
+    description: >
+      The studio's Instagram professional account, read by `lumen instagram extract` (ADR 0010). Each run
+      rereads the recent days, every post's lifetime counts, the profile and the follower demographics; the
+      newest run wins. Only counts: never who follows, likes, comments or writes, and no captions.
+    schema: raw
+    config:
+      loaded_at_field: extracted_at
+      freshness:
+        warn_after: { count: 8, period: day }
+        error_after: { count: 15, period: day }
+    tables:
+      - name: instagram__account_daily
+      - name: instagram__profile
+      - name: instagram__posts
+      - name: instagram__follower_demographics

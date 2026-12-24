@@ -27,6 +27,7 @@ STATUS_ES = {
     "lapsed": "No han vuelto",
     "add_ons_only": "Solo adicionales",
     "never_completed": "Sin citas completadas",
+    "erased": "Datos borrados",
 }
 SEGMENT_ES = {
     "specialist": "Especialista",

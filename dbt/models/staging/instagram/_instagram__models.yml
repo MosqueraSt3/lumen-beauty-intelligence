@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: stg_instagram__account_daily
+    description: >
+      Daily counts of the whole account for one Bogotá day: reach (unique accounts, so days do not add up to a
+      month), views, profile visits, website clicks, accounts engaged, interactions, likes, comments, saves,
+      shares, new follows and unfollows.
+    data_tests:
+      - unique_combination:
+          arguments: { columns: [account_id, day, metric] }
+    columns:
+      - name: metric
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - reach
+                  - views
+                  - profile_views
+                  - website_clicks
+                  - accounts_engaged
+                  - total_interactions
+                  - likes
+                  - comments
+                  - saves
+                  - shares
+                  - follows
+                  - unfollows
+      - name: value
+        data_tests:
+          - not_null
+
+  - name: stg_instagram__profile
+    description: Followers, accounts followed and number of posts, one row per day a run read them.
+    data_tests:
+      - unique_combination:
+          arguments: { columns: [account_id, snapshot_day] }
+    columns:
+      - name: followers
+        data_tests:
+          - not_null
+
+  - name: stg_instagram__posts
+    description: >
+      One row per post, reel or story with its lifetime counts. Counts are empty when Meta has no insights
+      for a post (for example, one older than the professional account). Replies exist only for stories;
+      likes, comments and saves only for posts and reels.
+    columns:
+      - name: media_id
+        data_tests:
+          - unique
+          - not_null
+      - name: product_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [feed, reels, story, ad]
+      - name: posted_day
+        data_tests:
+          - not_null
+
+  - name: stg_instagram__follower_demographics
+    description: >
+      How many followers fall in each age range, gender, city and country. Meta gives these only to accounts
+      with 100 followers or more and leaves out small segments.
+    data_tests:
+      - unique_combination:
+          arguments: { columns: [account_id, breakdown, segment] }
+    columns:
+      - name: breakdown
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [age, gender, city, country]
+      - name: followers
+        data_tests:
+          - not_null

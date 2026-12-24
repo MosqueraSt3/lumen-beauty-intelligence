@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_search_console__daily
+    description: >
+      How often each property showed up in Google per day (impressions), how often it was clicked and its
+      average position, in total and per search query and page. Rare queries are left out by Google.
+    data_tests:
+      - unique_combination:
+          arguments: { columns: [site, day, dimension, dimension_value] }
+    columns:
+      - name: property
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [website, instagram, tiktok, other]
+      - name: dimension
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [total, query, page]
+      - name: average_position
+        description: 1 is the top of Google's results. Averaged over the day's impressions.

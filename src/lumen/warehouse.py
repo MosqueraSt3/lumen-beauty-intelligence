@@ -59,10 +59,11 @@ BOOKINGS_DB = tuple(
             "price_charged": "DECIMAL(10,2)",
             "deposit_amount": "DECIMAL(10,2)",
             "fine_amount": "DECIMAL(10,2)",
+            "source": "VARCHAR",
             "created_at": "TIMESTAMP",
             "updated_at": "TIMESTAMP",
         },
-        "clients": {"client_key": "VARCHAR", "created_at": "TIMESTAMP"},
+        "clients": {"client_key": "VARCHAR", "created_at": "TIMESTAMP", "is_erased": "BOOLEAN"},
         "staff": {
             "staff_key": "VARCHAR",
             "is_active": "BOOLEAN",
@@ -144,9 +145,120 @@ DANE_POPULATION = RawDataset(
         "population": "INTEGER",
     },
 )
+UMAMI = (
+    RawDataset(
+        source="umami",
+        dataset="daily_stats",
+        columns=_SNAPSHOT
+        | {
+            "day": "DATE",
+            "pageviews": "INTEGER",
+            "visitors": "INTEGER",
+            "visits": "INTEGER",
+            "bounces": "INTEGER",
+            "totaltime": "INTEGER",
+        },
+    ),
+    RawDataset(
+        source="umami",
+        dataset="daily_metrics",
+        columns=_SNAPSHOT | {"day": "DATE", "metric": "VARCHAR", "name": "VARCHAR", "count": "INTEGER"},
+    ),
+)
+SEARCH_CONSOLE = RawDataset(
+    source="search_console",
+    dataset="daily",
+    columns=_SNAPSHOT
+    | {
+        "site": "VARCHAR",
+        "day": "DATE",
+        "dimension": "VARCHAR",
+        "value": "VARCHAR",
+        "clicks": "INTEGER",
+        "impressions": "INTEGER",
+        "position": "DOUBLE",
+    },
+)
+GOOGLE_BUSINESS = (
+    RawDataset(
+        source="google_business",
+        dataset="daily_metrics",
+        columns=_SNAPSHOT | {"location": "VARCHAR", "day": "DATE", "metric": "VARCHAR", "value": "INTEGER"},
+    ),
+    RawDataset(
+        source="google_business",
+        dataset="search_keywords",
+        columns=_SNAPSHOT
+        | {
+            "location": "VARCHAR",
+            "month": "DATE",
+            "keyword": "VARCHAR",
+            "impressions": "INTEGER",
+            "below_threshold": "BOOLEAN",
+        },
+    ),
+    RawDataset(
+        source="google_business",
+        dataset="reviews",
+        columns=_SNAPSHOT
+        | {
+            "location": "VARCHAR",
+            "review_id": "VARCHAR",
+            "stars": "INTEGER",
+            "created_at": "TIMESTAMP",
+            "updated_at": "TIMESTAMP",
+        },
+    ),
+)
+INSTAGRAM = (
+    RawDataset(
+        source="instagram",
+        dataset="account_daily",
+        columns=_SNAPSHOT | {"account_id": "VARCHAR", "day": "DATE", "metric": "VARCHAR", "value": "INTEGER"},
+    ),
+    RawDataset(
+        source="instagram",
+        dataset="profile",
+        columns=_SNAPSHOT
+        | {
+            "account_id": "VARCHAR",
+            "username": "VARCHAR",
+            "followers": "INTEGER",
+            "follows": "INTEGER",
+            "posts": "INTEGER",
+        },
+    ),
+    RawDataset(
+        source="instagram",
+        dataset="posts",
+        columns=_SNAPSHOT
+        | {
+            "account_id": "VARCHAR",
+            "media_id": "VARCHAR",
+            "media_type": "VARCHAR",
+            "product_type": "VARCHAR",
+            "posted_at": "TIMESTAMP",
+            "permalink": "VARCHAR",
+            "reach": "INTEGER",
+            "views": "INTEGER",
+            "likes": "INTEGER",
+            "comments": "INTEGER",
+            "saved": "INTEGER",
+            "shares": "INTEGER",
+            "total_interactions": "INTEGER",
+            "replies": "INTEGER",
+        },
+    ),
+    RawDataset(
+        source="instagram",
+        dataset="follower_demographics",
+        columns=_SNAPSHOT
+        | {"account_id": "VARCHAR", "breakdown": "VARCHAR", "segment": "VARCHAR", "followers": "INTEGER"},
+    ),
+)
 # Google Places content is never loaded into the persistent warehouse; lumen.competition loads it into a
 # temporary one (ADR 0006).
-DATASETS = (*BOOKINGS_DB, DANE_POPULATION)
+DATASETS = (*BOOKINGS_DB, DANE_POPULATION, *UMAMI, SEARCH_CONSOLE, *GOOGLE_BUSINESS, *INSTAGRAM)
 
 
 def load_raw(

@@ -22,10 +22,13 @@ models:
         description: Days between creating the booking and the appointment.
 
   - name: stg_bookings_db__clients
-    description: Latest snapshot of clients (pseudonymised key and sign-up date only).
+    description: Latest snapshot of clients (pseudonymised key, sign-up date and whether her data was erased).
     columns:
       - name: client_key
         data_tests: [unique, not_null]
+      - name: is_erased
+        description: Her data was erased in the app (`anonymized_at`). Her bookings still count; she is never contacted.
+        data_tests: [not_null]
 
   - name: stg_bookings_db__staff
     columns:

@@ -20,7 +20,7 @@ git-ignored `CLAUDE.local.md`; never copy it into tracked files (ADR 0003).
 - `make content` — weekly video ideas: brief from `data/serving` (aggregates, no money) → `claude -p` trends with
   web search → 5 ideas → `data/reports/contenido_<date>.html` (ADR 0009, `docs/content-workflow.md`). Tests use
   `--offline`; never call Claude in tests.
-- `make airflow-up` — Airflow at http://localhost:8080 (DAG `competitor_census`, monthly).
+- `make airflow-up` — Airflow at http://localhost:8080. DAG `studio_daily` at 21:00: bookings, Umami, Search Console, Google Business and Instagram in parallel → load → dbt → clients report → serving. Bookings need the tunnel: `make tunnel-autostart` keeps it open on the Mac. The container restarts with Docker Desktop (`restart: unless-stopped`).
 - On macOS the Makefile sets `SSL_CERT_FILE` (python.org Python lacks CA certs; dbt downloads a wheel at install)
   and adds Docker Desktop's bin to PATH.
 
@@ -43,7 +43,7 @@ git-ignored `CLAUDE.local.md`; never copy it into tracked files (ADR 0003).
 ## Roadmap
 
 Phase 1 competitors (built: live on-demand analysis, ADR 0006) → 2 demand and calendar (Google Trends, DANE) → 3 client feedback (built: survey ratings per family; comment themes with an LLM pending) →
-4 the studio's own bookings (built: daily DAG `studio_bookings`, cycle status per client, clients report,
+4 the studio's own bookings (built: daily DAG `studio_daily`, cycle status per client, clients report,
 margin per service from the fortnightly finances, ADR 0008: amounts and percentages only, never expense names).
 Phase 4 privacy rules are in ADR 0004: never widen `lumen_reader`'s grants or select personal columns.
 Booking times are unreliable (most bookings are logged after the fact); analyse days, not hours.

@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: google_business
+    description: >
+      Google Business Profile of every location the studio's account manages, read by
+      `lumen google-business extract` (ADR 0010). Each run rereads recent days, the chosen months and all
+      reviews; the newest run wins. Reviews keep only id, stars and dates: never the reviewer or the text.
+    schema: raw
+    config:
+      loaded_at_field: extracted_at
+      freshness:
+        warn_after: { count: 8, period: day }
+        error_after: { count: 15, period: day }
+    tables:
+      - name: google_business__daily_metrics
+      - name: google_business__search_keywords
+      - name: google_business__reviews

@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_umami__daily_stats
+    description: Landing page visits per day (Bogotá), from Umami. Latest reading of each day.
+    columns:
+      - name: day
+        data_tests: [unique, not_null]
+      - name: visits
+        description: Sessions that day. A visitor who came twice counts twice.
+        data_tests: [not_null]
+      - name: visitors
+        description: Distinct visitors that day, as Umami counts them (no identity is ever read).
+      - name: total_seconds
+        description: Time on the page, summed over the day's visits.
+
+  - name: stg_umami__daily_metrics
+    description: >
+      Per day, how many visits came from each referrer, query string (UTMs) and page, and how many times
+      each tracked button was clicked (event). Up to 100 values per breakdown and day.
+    data_tests:
+      - unique_combination:
+          arguments: { columns: [day, metric, metric_value] }
+    columns:
+      - name: metric
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [path, referrer, event, query]
+      - name: total
+        data_tests: [not_null]

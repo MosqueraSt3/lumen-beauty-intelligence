@@ -44,6 +44,27 @@ class Settings(BaseSettings):
     bookings_db_name: str = "lashes_studio"
     bookings_db_user: str = "lumen_reader"
     bookings_db_password: SecretStr | None = None
+    umami_share_url: SecretStr | None = Field(
+        default=None,
+        description="Umami share link of the landing page (read-only stats). Anyone with it sees the stats.",
+    )
+    umami_api_url: str = "https://gateway-us.umami.is"
+    google_oauth_client_file: Path = Field(
+        default=PROJECT_ROOT / "secrets" / "google-oauth-client.json",
+        description="OAuth desktop client of the Lumen Google Cloud project (git-ignored).",
+    )
+    google_oauth_token_file: Path = Field(
+        default=PROJECT_ROOT / "secrets" / "google-oauth-token.json",
+        description="Refresh token of the account that reads Search Console (git-ignored).",
+    )
+    google_business_token_file: Path = Field(
+        default=PROJECT_ROOT / "secrets" / "google-business-token.json",
+        description="Refresh token of the studio account that manages its Business Profile (git-ignored).",
+    )
+    instagram_token_file: Path = Field(
+        default=PROJECT_ROOT / "secrets" / "instagram-token.txt",
+        description="System-user token of the Meta app that reads the studio's Instagram (git-ignored).",
+    )
     pseudonym_key: SecretStr | None = Field(
         default=None,
         description="HMAC secret used to pseudonymise client and staff IDs. Never commit it.",
