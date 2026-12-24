@@ -39,14 +39,17 @@ SPECS: tuple[ExtractSpec, ...] = (
         query="""
             select id::text as booking_id, client_id::text as client_key, staff_id::text as staff_key,
                    service_id::text as service_id, starts_at, ends_at, status::text as status, is_retouch,
-                   price_charged, deposit_amount, fine_amount, created_at, updated_at
+                   price_charged, deposit_amount, fine_amount, source::text as source, created_at, updated_at
             from bookings
         """,
         pseudonymise=("client_key", "staff_key"),
     ),
     ExtractSpec(
         table="clients",
-        query="select id::text as client_key, created_at from users where role = 'CLIENT'",
+        query="""
+            select id::text as client_key, created_at, anonymized_at is not null as is_erased
+            from users where role = 'CLIENT'
+        """,
         pseudonymise=("client_key",),
     ),
     ExtractSpec(

@@ -32,3 +32,9 @@ airflow/logs/
 .DS_Store
 .idea/
 .vscode/
+
+# Credentials (Google OAuth client and token, ADR 0010). Never commit.
+secrets/
+
+# Claude Code worktrees
+.claude/worktrees/

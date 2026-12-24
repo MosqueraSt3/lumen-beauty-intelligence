@@ -6,5 +6,6 @@ with snapshot as (
 
 select
     client_key,
-    cast({{ to_bogota('created_at') }} as date) as signed_up_on
+    cast({{ to_bogota('created_at') }} as date) as signed_up_on,
+    coalesce(is_erased, false) as is_erased
 from snapshot

@@ -19,9 +19,10 @@ grant connect on database lashes_studio to lumen_reader;
 grant usage on schema public to lumen_reader;
 
 grant select (id, client_id, staff_id, service_id, starts_at, ends_at, status, is_retouch,
-              price_charged, deposit_amount, fine_amount, created_at, updated_at)
+              price_charged, deposit_amount, fine_amount, source, created_at, updated_at)
     on bookings to lumen_reader;
-grant select (id, role, created_at) on users to lumen_reader;
+-- anonymized_at only says that the client's data was erased (a date, nothing about her).
+grant select (id, role, created_at, anonymized_at) on users to lumen_reader;
 grant select (id, is_active, is_partner, commission_pct, created_at) on staff to lumen_reader;
 grant select (id, category_id, name, duration_minutes, price, retouch_price, retouch_interval_days,
               requires_patch_test, is_active, created_at)

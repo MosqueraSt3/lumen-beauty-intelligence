@@ -17,6 +17,7 @@ select
     price_charged,
     deposit_amount,
     fine_amount,
+    lower(source) as booking_source,
     {{ to_bogota('created_at') }} as created_at_local,
     date_diff('day', cast({{ to_bogota('created_at') }} as date), cast({{ to_bogota('starts_at') }} as date))
         as lead_time_days,

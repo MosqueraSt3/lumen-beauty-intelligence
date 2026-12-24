@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: umami
+    description: >
+      Daily aggregates of the landing page from Umami Cloud, read through its share link by
+      `lumen umami extract` (ADR 0010). Each run rereads recent days, so the newest run wins per day.
+    schema: raw
+    config:
+      loaded_at_field: extracted_at
+      freshness:
+        warn_after: { count: 8, period: day }
+        error_after: { count: 15, period: day }
+    tables:
+      - name: umami__daily_stats
+      - name: umami__daily_metrics

@@ -42,7 +42,7 @@ Most beauty studios decide by intuition. Lumen is the data engineering layer tha
  Google Places API (New) ─► lumen competition: census → load → dbt (tag google_places) → report, all in a temp dir,
                             budget-capped; only place IDs are kept.
 
- Orchestration: Airflow (Docker) runs the daily bookings DAG: snapshot → load → dbt build → clients report.
+ Orchestration: Airflow (Docker) runs the nightly DAG `studio_daily`: bookings, Umami, Search Console, Google Business and Instagram → load → dbt build → clients report → serving. `make tunnel-autostart` keeps the tunnel to the booking app open on the Mac.
 ```
 
 ## Screenshots (synthetic data)
@@ -81,7 +81,12 @@ make check           # lint, types, tests and dbt tests
 Real data: copy `.env.example` to `.env` and fill it in (see `docs/google-places-setup.md`), then:
 
 ```bash
-make pipeline      # booking snapshot → warehouse → dbt build → reports → dashboard data
+make tunnel        # SSH tunnel to the published booking app's database (nothing opened on the server)
+make umami         # landing page visits from Umami (share link in .env)
+make search-console  # Google searches that show the studio (OAuth files in secrets/)
+make google-business # Google Business Profile: views, actions, search terms, review stars
+make instagram       # Instagram: account reach, posts, followers and their demographics
+make pipeline      # booking snapshot → Umami → warehouse → dbt build → reports → dashboard data
 make competition   # live competitor analysis from Google; keeps only place IDs (ADR 0006)
 make dashboard     # dashboard on real data
 make airflow-up    # scheduled runs at http://localhost:8080

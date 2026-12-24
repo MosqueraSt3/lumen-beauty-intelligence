@@ -15,7 +15,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-04-10 22:00:00",
-    "updated_at": "2026-04-13 22:00:00"
+    "updated_at": "2026-04-13 22:00:00",
+    "source": "REFERRAL"
    },
    {
     "booking_id": "f1f7f5fd-237f-44b8-b23e-7ff38bf9bebd",
@@ -30,7 +31,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-04-13 14:00:00",
-    "updated_at": "2026-04-14 14:00:00"
+    "updated_at": "2026-04-14 14:00:00",
+    "source": "INSTAGRAM_OTHER"
    },
    {
     "booking_id": "bdd103cf-f55d-4c03-aadd-bf3625e420af",
@@ -45,7 +47,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-04-09 19:00:00",
-    "updated_at": "2026-04-14 19:00:00"
+    "updated_at": "2026-04-14 19:00:00",
+    "source": "FACEBOOK"
    },
    {
     "booking_id": "b7954574-30cc-4df9-9405-425045481d2f",
@@ -60,7 +63,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-04-13 19:00:00",
-    "updated_at": "2026-04-14 19:00:00"
+    "updated_at": "2026-04-14 19:00:00",
+    "source": "REFERRAL"
    },
    {
     "booking_id": "22a7ae21-daa1-4794-bcc0-5d0e2d9d054e",
@@ -75,7 +79,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-04-11 22:00:00",
-    "updated_at": "2026-04-17 22:00:00"
+    "updated_at": "2026-04-17 22:00:00",
+    "source": "TIKTOK"
    },
    {
     "booking_id": "db131fea-45d8-4450-8731-20daa8a6c902",
@@ -90,7 +95,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-04-14 20:00:00",
-    "updated_at": "2026-04-20 20:00:00"
+    "updated_at": "2026-04-20 20:00:00",
+    "source": "INSTAGRAM_OTHER"
    },
    {
     "booking_id": "b879c88d-d537-42a3-8d22-8140ee3d73ee",
@@ -105,7 +111,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-04-14 21:00:00",
-    "updated_at": "2026-04-21 21:00:00"
+    "updated_at": "2026-04-21 21:00:00",
+    "source": "REFERRAL"
    },
    {
     "booking_id": "d0ff47d7-13ee-4854-8bc7-90cf42b69781",
@@ -120,7 +127,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-04-20 19:00:00",
-    "updated_at": "2026-04-22 19:00:00"
+    "updated_at": "2026-04-22 19:00:00",
+    "source": "GOOGLE"
    },
    {
     "booking_id": "b508b558-7bc3-4f29-93de-1a49002702be",
@@ -135,7 +143,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-04-20 14:00:00",
-    "updated_at": "2026-04-24 14:00:00"
+    "updated_at": "2026-04-24 14:00:00",
+    "source": "INSTAGRAM_VIDEO"
    },
    {
     "booking_id": "f2ee7d24-092f-4ecf-96c9-cc79e2deb971",
@@ -150,7 +159,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-05 16:00:00",
-    "updated_at": "2026-05-07 16:00:00"
+    "updated_at": "2026-05-07 16:00:00",
+    "source": "OTHER"
    },
    {
     "booking_id": "1060ae44-59f4-4341-8bfa-e0cd79773266",
@@ -165,7 +175,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-03 20:00:00",
-    "updated_at": "2026-05-07 20:00:00"
+    "updated_at": "2026-05-07 20:00:00",
+    "source": "REFERRAL"
    },
    {
     "booking_id": "509f4273-d5fa-4472-bc17-1f74ccd1eb28",
@@ -180,7 +191,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-01 14:00:00",
-    "updated_at": "2026-05-08 14:00:00"
+    "updated_at": "2026-05-08 14:00:00",
+    "source": "INSTAGRAM_VIDEO"
    },
    {
     "booking_id": "0adc4fb7-e3b9-42dc-a06e-4dd163a76ca4",
@@ -195,7 +207,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-02 15:00:00",
-    "updated_at": "2026-05-08 15:00:00"
+    "updated_at": "2026-05-08 15:00:00",
+    "source": "GOOGLE"
    },
    {
     "booking_id": "bb28cb07-9722-4748-b0d0-7fbfccf7f79e",
@@ -210,7 +223,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-04 20:00:00",
-    "updated_at": "2026-05-08 20:00:00"
+    "updated_at": "2026-05-08 20:00:00",
+    "source": "GOOGLE"
    },
    {
     "booking_id": "fe600aec-5d98-4e54-bbaa-8a21e48ffc58",
@@ -225,7 +239,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-04 14:00:00",
-    "updated_at": "2026-05-09 14:00:00"
+    "updated_at": "2026-05-09 14:00:00",
+    "source": "WEBSITE"
    },
    {
     "booking_id": "c35d027b-b386-4d02-955b-d308c417a31f",
@@ -240,7 +255,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-06 15:00:00",
-    "updated_at": "2026-05-09 15:00:00"
+    "updated_at": "2026-05-09 15:00:00",
+    "source": "WHATSAPP_STATUS"
    },
    {
     "booking_id": "a3927198-3d30-463d-a28e-0ff28553b19b",
@@ -255,7 +271,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-08 15:00:00",
-    "updated_at": "2026-05-09 15:00:00"
+    "updated_at": "2026-05-09 15:00:00",
+    "source": "GOOGLE"
    },
    {
     "booking_id": "782e31dd-144a-4ab2-9722-82d2081de8b0",
@@ -270,7 +287,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-09 16:00:00",
-    "updated_at": "2026-05-11 16:00:00"
+    "updated_at": "2026-05-11 16:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "3f96a7ba-9f0e-470f-99fa-de1ff5866b85",
@@ -285,7 +303,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-05 22:00:00",
-    "updated_at": "2026-05-11 22:00:00"
+    "updated_at": "2026-05-11 22:00:00",
+    "source": "FACEBOOK"
    },
    {
     "booking_id": "9343217f-1ab1-4341-8314-9ee6d2d1e5f0",
@@ -300,7 +319,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-09 16:00:00",
-    "updated_at": "2026-05-12 16:00:00"
+    "updated_at": "2026-05-12 16:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "1f25ed66-f15f-42c1-81f7-e1ade1835675",
@@ -315,7 +335,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-13 19:00:00",
-    "updated_at": "2026-05-14 19:00:00"
+    "updated_at": "2026-05-14 19:00:00",
+    "source": "FACEBOOK"
    },
    {
     "booking_id": "6eeb6744-deee-47c2-8c63-f038cff3da14",
@@ -330,7 +351,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-09 21:00:00",
-    "updated_at": "2026-05-14 21:00:00"
+    "updated_at": "2026-05-14 21:00:00",
+    "source": "INSTAGRAM_VIDEO"
    },
    {
     "booking_id": "37ddfa3a-2fe3-4d9d-b5ee-16470190d957",
@@ -345,7 +367,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-10 16:00:00",
-    "updated_at": "2026-05-15 16:00:00"
+    "updated_at": "2026-05-15 16:00:00",
+    "source": "GOOGLE"
    },
    {
     "booking_id": "92bdc6d4-29b1-4371-a856-4a83bded72cb",
@@ -360,7 +383,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-10 16:00:00",
-    "updated_at": "2026-05-16 16:00:00"
+    "updated_at": "2026-05-16 16:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "9a8d08a0-8abe-47a1-9abb-225153d32850",
@@ -375,7 +399,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-13 20:00:00",
-    "updated_at": "2026-05-16 20:00:00"
+    "updated_at": "2026-05-16 20:00:00",
+    "source": "INSTAGRAM_OTHER"
    },
    {
     "booking_id": "b13dec40-96a2-4f28-bd5f-d2a40ac80ea4",
@@ -390,7 +415,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-17 19:00:00",
-    "updated_at": "2026-05-18 19:00:00"
+    "updated_at": "2026-05-18 19:00:00",
+    "source": "TIKTOK"
    },
    {
     "booking_id": "1fb59325-98cd-4c29-b6d5-c6e7dcd055e1",
@@ -405,7 +431,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-11 19:00:00",
-    "updated_at": "2026-05-18 19:00:00"
+    "updated_at": "2026-05-18 19:00:00",
+    "source": "TIKTOK"
    },
    {
     "booking_id": "67866be5-150b-4ad9-b849-56f5463997d8",
@@ -420,7 +447,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-14 14:00:00",
-    "updated_at": "2026-05-19 14:00:00"
+    "updated_at": "2026-05-19 14:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "26798bd2-ccb0-4da6-99de-a234af600150",
@@ -435,7 +463,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-16 16:00:00",
-    "updated_at": "2026-05-19 16:00:00"
+    "updated_at": "2026-05-19 16:00:00",
+    "source": "REFERRAL"
    },
    {
     "booking_id": "112fcefb-0aa8-447a-9014-224524fff0ab",
@@ -450,7 +479,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-15 20:00:00",
-    "updated_at": "2026-05-20 20:00:00"
+    "updated_at": "2026-05-20 20:00:00",
+    "source": "GOOGLE"
    },
    {
     "booking_id": "9b498f7b-b54a-4f75-9117-9617ffc0d8ac",
@@ -465,7 +495,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-14 22:00:00",
-    "updated_at": "2026-05-20 22:00:00"
+    "updated_at": "2026-05-20 22:00:00",
+    "source": "INSTAGRAM_OTHER"
    },
    {
     "booking_id": "8a05509d-1d52-4cd2-a4ee-0505bff4caea",
@@ -480,7 +511,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-27 19:00:00",
-    "updated_at": "2026-05-28 19:00:00"
+    "updated_at": "2026-05-28 19:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "20413092-2f57-43c0-b927-d80b9dc71f81",
@@ -495,7 +527,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-24 20:00:00",
-    "updated_at": "2026-05-28 20:00:00"
+    "updated_at": "2026-05-28 20:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "197e395b-875f-4952-a36b-c05f6ffefe5d",
@@ -510,7 +543,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-27 20:00:00",
-    "updated_at": "2026-05-28 20:00:00"
+    "updated_at": "2026-05-28 20:00:00",
+    "source": "INSTAGRAM_OTHER"
    },
    {
     "booking_id": "104dd500-0256-4f90-8ff5-b25bd6c2e2a2",
@@ -525,7 +559,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-27 20:00:00",
-    "updated_at": "2026-05-30 20:00:00"
+    "updated_at": "2026-05-30 20:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "c1f3ca35-e954-443c-b43c-032402093964",
@@ -540,7 +575,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-25 16:00:00",
-    "updated_at": "2026-06-01 16:00:00"
+    "updated_at": "2026-06-01 16:00:00",
+    "source": "INSTAGRAM_OTHER"
    },
    {
     "booking_id": "b468c2c6-62b1-4391-8c5a-2b0c2637071a",
@@ -555,7 +591,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-27 19:00:00",
-    "updated_at": "2026-06-02 19:00:00"
+    "updated_at": "2026-06-02 19:00:00",
+    "source": "WHATSAPP_STATUS"
    },
    {
     "booking_id": "d09647f6-6fe3-49ee-bba4-5b1d214bb3c4",
@@ -570,7 +607,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-31 20:00:00",
-    "updated_at": "2026-06-02 20:00:00"
+    "updated_at": "2026-06-02 20:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "14abfb74-42d0-4adb-9df9-20460257bb4a",
@@ -585,7 +623,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-05-29 14:00:00",
-    "updated_at": "2026-06-05 14:00:00"
+    "updated_at": "2026-06-05 14:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "b1b80b6a-96ab-4ebe-8c49-e4b9f2f1c7a8",
@@ -600,7 +639,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-06-03 14:00:00",
-    "updated_at": "2026-06-08 14:00:00"
+    "updated_at": "2026-06-08 14:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "59cc5a59-a550-46ac-9b73-c90fbcfe283b",
@@ -615,7 +655,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-06-04 15:00:00",
-    "updated_at": "2026-06-09 15:00:00"
+    "updated_at": "2026-06-09 15:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "8cb50143-4eef-4458-989f-87a0f9379773",
@@ -630,7 +671,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-06-11 22:00:00",
-    "updated_at": "2026-06-13 22:00:00"
+    "updated_at": "2026-06-13 22:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "3311d826-09fc-48bc-99cf-1b124b72c650",
@@ -645,7 +687,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "10000.00",
     "created_at": "2026-06-12 19:00:00",
-    "updated_at": "2026-06-15 19:00:00"
+    "updated_at": "2026-06-15 19:00:00",
+    "source": null
    },
    {
     "booking_id": "add95bac-2b76-47eb-811a-158b3f0436fa",
@@ -660,7 +703,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-06-08 20:00:00",
-    "updated_at": "2026-06-15 20:00:00"
+    "updated_at": "2026-06-15 20:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "a095f750-bc74-4c37-8b66-353ea0abf0e0",
@@ -675,7 +719,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-06-10 21:00:00",
-    "updated_at": "2026-06-15 21:00:00"
+    "updated_at": "2026-06-15 21:00:00",
+    "source": "INSTAGRAM_VIDEO"
    },
    {
     "booking_id": "e7eba981-a46a-4cba-9e63-6be24b6cc706",
@@ -690,7 +735,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-06-16 14:00:00",
-    "updated_at": "2026-06-17 14:00:00"
+    "updated_at": "2026-06-17 14:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "8e8b5c05-72c5-4978-ab06-ea73ab262b2a",
@@ -705,7 +751,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-06-11 21:00:00",
-    "updated_at": "2026-06-18 21:00:00"
+    "updated_at": "2026-06-18 21:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "6bc4fd02-5177-475a-989a-d25dd16d0a3c",
@@ -720,7 +767,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-06-17 16:00:00",
-    "updated_at": "2026-06-22 16:00:00"
+    "updated_at": "2026-06-22 16:00:00",
+    "source": null
    },
    {
     "booking_id": "f743ed2a-922e-4c4a-bb38-cd849414a458",
@@ -735,7 +783,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-06-18 19:00:00",
-    "updated_at": "2026-06-22 19:00:00"
+    "updated_at": "2026-06-22 19:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "f08399ed-07de-4fa0-9ff4-d162eecad7a3",
@@ -750,7 +799,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-06-22 15:00:00",
-    "updated_at": "2026-06-25 15:00:00"
+    "updated_at": "2026-06-25 15:00:00",
+    "source": null
    },
    {
     "booking_id": "f84812c0-c10c-43d7-8263-bf0269376e6f",
@@ -765,7 +815,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-06-19 20:00:00",
-    "updated_at": "2026-06-26 20:00:00"
+    "updated_at": "2026-06-26 20:00:00",
+    "source": null
    },
    {
     "booking_id": "35cd361c-b399-4e80-9736-c809b0b51f60",
@@ -780,7 +831,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-06-27 16:00:00",
-    "updated_at": "2026-07-01 16:00:00"
+    "updated_at": "2026-07-01 16:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "78fa85f1-9c92-4c41-8434-6d0a314eca84",
@@ -795,7 +847,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-06-25 21:00:00",
-    "updated_at": "2026-07-02 21:00:00"
+    "updated_at": "2026-07-02 21:00:00",
+    "source": "GOOGLE"
    },
    {
     "booking_id": "b7d7720a-6856-4799-861c-c448803713ec",
@@ -810,7 +863,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-06-29 22:00:00",
-    "updated_at": "2026-07-02 22:00:00"
+    "updated_at": "2026-07-02 22:00:00",
+    "source": "REFERRAL"
    },
    {
     "booking_id": "8f3bd5e0-9e31-4ab8-8b74-c9a5ee5016b9",
@@ -825,7 +879,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-02 16:00:00",
-    "updated_at": "2026-07-03 16:00:00"
+    "updated_at": "2026-07-03 16:00:00",
+    "source": "WALK_IN"
    },
    {
     "booking_id": "952db36e-e46f-4806-898a-8e306924470f",
@@ -840,7 +895,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-06-28 15:00:00",
-    "updated_at": "2026-07-04 15:00:00"
+    "updated_at": "2026-07-04 15:00:00",
+    "source": null
    },
    {
     "booking_id": "6a91cf17-12cb-45d3-be67-052e35cdc40a",
@@ -855,7 +911,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-06-28 21:00:00",
-    "updated_at": "2026-07-04 21:00:00"
+    "updated_at": "2026-07-04 21:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "da870844-e7e4-4596-abf1-c698de986196",
@@ -870,7 +927,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-06-30 22:00:00",
-    "updated_at": "2026-07-04 22:00:00"
+    "updated_at": "2026-07-04 22:00:00",
+    "source": "INSTAGRAM_OTHER"
    },
    {
     "booking_id": "96ab9cb4-2344-4acb-a874-1a0d1435db64",
@@ -885,7 +943,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-05 15:00:00",
-    "updated_at": "2026-07-07 15:00:00"
+    "updated_at": "2026-07-07 15:00:00",
+    "source": "REFERRAL"
    },
    {
     "booking_id": "deb3f9e9-da9e-4bfa-916f-e6e9449fb47c",
@@ -900,7 +959,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-05 19:00:00",
-    "updated_at": "2026-07-07 19:00:00"
+    "updated_at": "2026-07-07 19:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "e2318291-8298-4880-93bd-02bd2b0f0afd",
@@ -915,7 +975,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-05 21:00:00",
-    "updated_at": "2026-07-09 21:00:00"
+    "updated_at": "2026-07-09 21:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "97a309bf-a186-401f-8e32-affb834b595b",
@@ -930,7 +991,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-04 15:00:00",
-    "updated_at": "2026-07-10 15:00:00"
+    "updated_at": "2026-07-10 15:00:00",
+    "source": "GOOGLE"
    },
    {
     "booking_id": "ed1970b9-81d3-4f17-bacd-c8264e30bb20",
@@ -945,7 +1007,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-04 20:00:00",
-    "updated_at": "2026-07-11 20:00:00"
+    "updated_at": "2026-07-11 20:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "cd964f1c-51d8-4753-97b9-b437948bd9cd",
@@ -960,7 +1023,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-09 22:00:00",
-    "updated_at": "2026-07-13 22:00:00"
+    "updated_at": "2026-07-13 22:00:00",
+    "source": null
    },
    {
     "booking_id": "f3480f6c-9525-4231-9da4-bc181ffec8ed",
@@ -975,7 +1039,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-14 21:00:00",
-    "updated_at": "2026-07-15 21:00:00"
+    "updated_at": "2026-07-15 21:00:00",
+    "source": "INSTAGRAM_VIDEO"
    },
    {
     "booking_id": "7b1f5fbf-50ba-4b44-b50c-f517be6b7954",
@@ -990,7 +1055,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-10 15:00:00",
-    "updated_at": "2026-07-16 15:00:00"
+    "updated_at": "2026-07-16 15:00:00",
+    "source": "INSTAGRAM_OTHER"
    },
    {
     "booking_id": "271169c7-c17b-4615-8638-d0f739a608da",
@@ -1005,7 +1071,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-10 21:00:00",
-    "updated_at": "2026-07-17 21:00:00"
+    "updated_at": "2026-07-17 21:00:00",
+    "source": null
    },
    {
     "booking_id": "be2277f1-ffc0-46c1-80d9-86d68680fa41",
@@ -1020,7 +1087,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-17 14:00:00",
-    "updated_at": "2026-07-20 14:00:00"
+    "updated_at": "2026-07-20 14:00:00",
+    "source": null
    },
    {
     "booking_id": "c0d39ae0-546f-4b67-b17a-0b93ba3cc94c",
@@ -1035,7 +1103,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-13 16:00:00",
-    "updated_at": "2026-07-20 16:00:00"
+    "updated_at": "2026-07-20 16:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "4b93336c-d0d4-44e5-89fe-ae3303d2669d",
@@ -1050,7 +1119,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-14 21:00:00",
-    "updated_at": "2026-07-20 21:00:00"
+    "updated_at": "2026-07-20 21:00:00",
+    "source": "TIKTOK"
    },
    {
     "booking_id": "5b440129-c1d3-4d3a-b402-ae3f024d239a",
@@ -1065,7 +1135,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-17 21:00:00",
-    "updated_at": "2026-07-21 21:00:00"
+    "updated_at": "2026-07-21 21:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "8f8aadfb-5db7-4a45-af91-b54e0bed721c",
@@ -1080,7 +1151,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-14 22:00:00",
-    "updated_at": "2026-07-21 22:00:00"
+    "updated_at": "2026-07-21 22:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "620f6c42-21e9-48ec-88cb-a728e2bcf2bb",
@@ -1095,7 +1167,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-20 22:00:00",
-    "updated_at": "2026-07-21 22:00:00"
+    "updated_at": "2026-07-21 22:00:00",
+    "source": null
    },
    {
     "booking_id": "7096bb22-ce92-4873-ac95-b168ab6475bb",
@@ -1110,7 +1183,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-20 21:00:00",
-    "updated_at": "2026-07-23 21:00:00"
+    "updated_at": "2026-07-23 21:00:00",
+    "source": "INSTAGRAM_OTHER"
    },
    {
     "booking_id": "4677a4a6-b59f-4ad3-8e8b-adc3026e01c7",
@@ -1125,7 +1199,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-22 14:00:00",
-    "updated_at": "2026-07-25 14:00:00"
+    "updated_at": "2026-07-25 14:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "0869680b-1610-480e-b4bc-ad0e1739efa6",
@@ -1140,7 +1215,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-21 14:00:00",
-    "updated_at": "2026-07-27 14:00:00"
+    "updated_at": "2026-07-27 14:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "7058cf24-31cf-4138-bb28-870207505968",
@@ -1155,7 +1231,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-28 21:00:00",
-    "updated_at": "2026-07-29 21:00:00"
+    "updated_at": "2026-07-29 21:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "7f9e0cd9-7cd4-4aff-9c57-8166ac2b3693",
@@ -1170,7 +1247,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-25 22:00:00",
-    "updated_at": "2026-07-30 22:00:00"
+    "updated_at": "2026-07-30 22:00:00",
+    "source": "INSTAGRAM_VIDEO"
    },
    {
     "booking_id": "261d36c8-2f58-4849-a955-f2085dcc11c4",
@@ -1185,7 +1263,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-28 20:00:00",
-    "updated_at": "2026-07-31 20:00:00"
+    "updated_at": "2026-07-31 20:00:00",
+    "source": "INSTAGRAM_VIDEO"
    },
    {
     "booking_id": "3339ed92-2f52-400a-a94e-f98dfa875b29",
@@ -1200,7 +1279,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-31 19:00:00",
-    "updated_at": "2026-08-01 19:00:00"
+    "updated_at": "2026-08-01 19:00:00",
+    "source": null
    },
    {
     "booking_id": "f3861fa9-b130-4bcd-a64d-4c53ed9cfd03",
@@ -1215,7 +1295,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-31 22:00:00",
-    "updated_at": "2026-08-01 22:00:00"
+    "updated_at": "2026-08-01 22:00:00",
+    "source": null
    },
    {
     "booking_id": "a18502d0-974f-4343-bcf1-e2b7cd95cdc8",
@@ -1230,7 +1311,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-28 14:00:00",
-    "updated_at": "2026-08-03 14:00:00"
+    "updated_at": "2026-08-03 14:00:00",
+    "source": "REFERRAL"
    },
    {
     "booking_id": "06a8506d-7c61-43c9-b7a8-c609d05cddfe",
@@ -1245,7 +1327,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-27 20:00:00",
-    "updated_at": "2026-08-03 20:00:00"
+    "updated_at": "2026-08-03 20:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "776b9158-e3ea-4039-944a-8d128288450d",
@@ -1260,7 +1343,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-08-02 22:00:00",
-    "updated_at": "2026-08-03 22:00:00"
+    "updated_at": "2026-08-03 22:00:00",
+    "source": null
    },
    {
     "booking_id": "32c68f86-8ac6-4cab-9bf2-e97eb7f92732",
@@ -1275,7 +1359,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-31 21:00:00",
-    "updated_at": "2026-08-04 21:00:00"
+    "updated_at": "2026-08-04 21:00:00",
+    "source": "TIKTOK"
    },
    {
     "booking_id": "b1590e11-3d24-47fe-a477-7073585c10b0",
@@ -1290,7 +1375,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-08-02 19:00:00",
-    "updated_at": "2026-08-05 19:00:00"
+    "updated_at": "2026-08-05 19:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "277ec92a-5754-4e15-9f33-0983d009c597",
@@ -1305,7 +1391,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-07-31 19:00:00",
-    "updated_at": "2026-08-06 19:00:00"
+    "updated_at": "2026-08-06 19:00:00",
+    "source": "GOOGLE"
    },
    {
     "booking_id": "60e38dd4-fe9d-444e-a32d-56c9aa2bedf6",
@@ -1320,7 +1407,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-08-03 16:00:00",
-    "updated_at": "2026-08-07 16:00:00"
+    "updated_at": "2026-08-07 16:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "bf433b28-acb3-4a88-a57a-fffdaaeed1d8",
@@ -1335,7 +1423,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-08-06 20:00:00",
-    "updated_at": "2026-08-07 20:00:00"
+    "updated_at": "2026-08-07 20:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "2ee993d4-72f1-4fb7-b3df-4c905f6ed3dc",
@@ -1350,7 +1439,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-08-01 19:00:00",
-    "updated_at": "2026-08-08 19:00:00"
+    "updated_at": "2026-08-08 19:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "10d0c4c1-ea2a-48fc-b771-6cfa42ef76c9",
@@ -1365,7 +1455,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-08-04 14:00:00",
-    "updated_at": "2026-08-10 14:00:00"
+    "updated_at": "2026-08-10 14:00:00",
+    "source": null
    },
    {
     "booking_id": "70649965-219b-4e85-9820-fa672ea09892",
@@ -1380,7 +1471,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-08-04 20:00:00",
-    "updated_at": "2026-08-11 20:00:00"
+    "updated_at": "2026-08-11 20:00:00",
+    "source": null
    },
    {
     "booking_id": "b801a4a4-13e2-48f6-8da7-bb2955c6276f",
@@ -1395,7 +1487,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-08-06 21:00:00",
-    "updated_at": "2026-08-11 21:00:00"
+    "updated_at": "2026-08-11 21:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "07c7c9c9-da59-4f08-b8da-e04feca193ea",
@@ -1410,7 +1503,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-08-05 20:00:00",
-    "updated_at": "2026-08-12 20:00:00"
+    "updated_at": "2026-08-12 20:00:00",
+    "source": "INSTAGRAM_OTHER"
    },
    {
     "booking_id": "b454e165-4ae0-450c-8c3c-159f42362cc0",
@@ -1425,7 +1519,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-08-10 22:00:00",
-    "updated_at": "2026-08-12 22:00:00"
+    "updated_at": "2026-08-12 22:00:00",
+    "source": null
    },
    {
     "booking_id": "e5b54d9e-b143-4ebd-a14f-056a7d43eb17",
@@ -1440,7 +1535,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-08-11 22:00:00",
-    "updated_at": "2026-08-13 22:00:00"
+    "updated_at": "2026-08-13 22:00:00",
+    "source": "INSTAGRAM_VIDEO"
    },
    {
     "booking_id": "488e6c4c-9cc0-4a53-9b23-f4082b6f6617",
@@ -1455,7 +1551,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-08-16 16:00:00",
-    "updated_at": "2026-08-20 16:00:00"
+    "updated_at": "2026-08-20 16:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "edd19859-9fc6-4abf-887b-111455d1a296",
@@ -1470,7 +1567,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-08-16 15:00:00",
-    "updated_at": "2026-08-22 15:00:00"
+    "updated_at": "2026-08-22 15:00:00",
+    "source": null
    },
    {
     "booking_id": "a2ce0d65-8631-41ff-8513-7632f8da64c8",
@@ -1485,7 +1583,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-08-21 15:00:00",
-    "updated_at": "2026-08-22 15:00:00"
+    "updated_at": "2026-08-22 15:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "454eb6c9-302a-44d1-84c9-234850e09398",
@@ -1500,7 +1599,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-08-15 19:00:00",
-    "updated_at": "2026-08-22 19:00:00"
+    "updated_at": "2026-08-22 19:00:00",
+    "source": null
    },
    {
     "booking_id": "8caf9971-97e3-425d-b83f-780b540474a2",
@@ -1515,7 +1615,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-08-22 19:00:00",
-    "updated_at": "2026-08-26 19:00:00"
+    "updated_at": "2026-08-26 19:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "53cfcb64-865d-44f5-928d-09dc165386d2",
@@ -1530,7 +1631,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-08-20 19:00:00",
-    "updated_at": "2026-08-27 19:00:00"
+    "updated_at": "2026-08-27 19:00:00",
+    "source": null
    },
    {
     "booking_id": "40d1fde1-27b1-496c-bbb2-a7332f5acb10",
@@ -1545,7 +1647,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-08-21 14:00:00",
-    "updated_at": "2026-08-28 14:00:00"
+    "updated_at": "2026-08-28 14:00:00",
+    "source": null
    },
    {
     "booking_id": "e2c1be81-e49f-42dc-8927-29fb4a4252b8",
@@ -1560,7 +1663,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-08-25 19:00:00",
-    "updated_at": "2026-08-28 19:00:00"
+    "updated_at": "2026-08-28 19:00:00",
+    "source": null
    },
    {
     "booking_id": "eec1ac34-c054-41be-bf99-8b0f94a97617",
@@ -1575,7 +1679,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-08-25 20:00:00",
-    "updated_at": "2026-09-01 20:00:00"
+    "updated_at": "2026-09-01 20:00:00",
+    "source": "INSTAGRAM_VIDEO"
    },
    {
     "booking_id": "83f26ac5-86e5-451b-8877-8483607d71b3",
@@ -1590,7 +1695,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-08-26 21:00:00",
-    "updated_at": "2026-09-02 21:00:00"
+    "updated_at": "2026-09-02 21:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "b4427448-c9b6-4061-8ca2-00b3ffb16722",
@@ -1605,7 +1711,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-09-02 16:00:00",
-    "updated_at": "2026-09-03 16:00:00"
+    "updated_at": "2026-09-03 16:00:00",
+    "source": "GOOGLE"
    },
    {
     "booking_id": "a52368e3-d811-462e-af6f-059a5f0cf219",
@@ -1620,7 +1727,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-09-01 16:00:00",
-    "updated_at": "2026-09-03 16:00:00"
+    "updated_at": "2026-09-03 16:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "b265e748-91df-4ee2-bac0-2493cd9114a2",
@@ -1635,7 +1743,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-08-29 15:00:00",
-    "updated_at": "2026-09-04 15:00:00"
+    "updated_at": "2026-09-04 15:00:00",
+    "source": "INSTAGRAM_VIDEO"
    },
    {
     "booking_id": "82bb7cad-7874-4d3e-87a3-6033f5ddcf32",
@@ -1650,7 +1759,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-09-01 14:00:00",
-    "updated_at": "2026-09-05 14:00:00"
+    "updated_at": "2026-09-05 14:00:00",
+    "source": "INSTAGRAM_VIDEO"
    },
    {
     "booking_id": "c70866d2-09a4-466f-8ff2-829b1fd10597",
@@ -1665,7 +1775,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-09-01 21:00:00",
-    "updated_at": "2026-09-07 21:00:00"
+    "updated_at": "2026-09-07 21:00:00",
+    "source": "INSTAGRAM_VIDEO"
    },
    {
     "booking_id": "e949de49-61c3-454b-8d33-32b22c6961b3",
@@ -1680,7 +1791,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-09-02 22:00:00",
-    "updated_at": "2026-09-07 22:00:00"
+    "updated_at": "2026-09-07 22:00:00",
+    "source": "INSTAGRAM_OTHER"
    },
    {
     "booking_id": "7c80a1a3-4b98-42fc-b419-c707f77ad672",
@@ -1695,7 +1807,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-09-06 15:00:00",
-    "updated_at": "2026-09-09 15:00:00"
+    "updated_at": "2026-09-09 15:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "986b53ea-9280-4e2d-9c83-458e78f579c2",
@@ -1710,7 +1823,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-09-09 15:00:00",
-    "updated_at": "2026-09-10 15:00:00"
+    "updated_at": "2026-09-10 15:00:00",
+    "source": "FACEBOOK"
    },
    {
     "booking_id": "1d11faa5-3d09-4a7d-9084-f9a59583b7a8",
@@ -1725,7 +1839,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-09-06 19:00:00",
-    "updated_at": "2026-09-11 19:00:00"
+    "updated_at": "2026-09-11 19:00:00",
+    "source": "REFERRAL"
    },
    {
     "booking_id": "ca9f2a0e-bceb-4ab5-af39-d34967bf8952",
@@ -1740,7 +1855,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-09-07 22:00:00",
-    "updated_at": "2026-09-12 22:00:00"
+    "updated_at": "2026-09-12 22:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "1a7bd1e1-f7f6-4871-93bf-63f187929338",
@@ -1755,7 +1871,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-09-10 14:00:00",
-    "updated_at": "2026-09-14 14:00:00"
+    "updated_at": "2026-09-14 14:00:00",
+    "source": null
    },
    {
     "booking_id": "7d477eeb-90a0-4acf-ae9f-c8c193af15da",
@@ -1770,7 +1887,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-09-12 15:00:00",
-    "updated_at": "2026-09-14 15:00:00"
+    "updated_at": "2026-09-14 15:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "6e2b25df-f4a4-404d-a385-47a9b0f8d76e",
@@ -1785,7 +1903,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-09-08 16:00:00",
-    "updated_at": "2026-09-14 16:00:00"
+    "updated_at": "2026-09-14 16:00:00",
+    "source": null
    },
    {
     "booking_id": "344b0c72-ae00-4c2c-bba3-db0067bdee87",
@@ -1800,7 +1919,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "10000.00",
     "created_at": "2026-09-11 20:00:00",
-    "updated_at": "2026-09-16 20:00:00"
+    "updated_at": "2026-09-16 20:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "f0dd7592-fa93-429e-b04e-a2857a93c2c5",
@@ -1815,7 +1935,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-09-12 14:00:00",
-    "updated_at": "2026-09-18 14:00:00"
+    "updated_at": "2026-09-18 14:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "dc4327bd-b945-4737-94ce-55f6a9252fab",
@@ -1830,7 +1951,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-09-12 15:00:00",
-    "updated_at": "2026-09-18 15:00:00"
+    "updated_at": "2026-09-18 15:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "302c52f1-193c-4cdd-a582-a1297e7b4084",
@@ -1845,7 +1967,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-09-15 14:00:00",
-    "updated_at": "2026-09-19 14:00:00"
+    "updated_at": "2026-09-19 14:00:00",
+    "source": "GOOGLE"
    },
    {
     "booking_id": "3f07f6ed-4a29-4e52-8ffa-59a6ae0a93a0",
@@ -1860,7 +1983,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-09-15 15:00:00",
-    "updated_at": "2026-09-22 15:00:00"
+    "updated_at": "2026-09-22 15:00:00",
+    "source": "WALK_IN"
    },
    {
     "booking_id": "7ebd2e24-5984-4bf3-a6ad-b90ccfc2aba1",
@@ -1875,7 +1999,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-09-18 15:00:00",
-    "updated_at": "2026-09-24 15:00:00"
+    "updated_at": "2026-09-24 15:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "2e2da2c7-135c-4956-a491-4e6074253a81",
@@ -1890,7 +2015,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-09-22 14:00:00",
-    "updated_at": "2026-09-25 14:00:00"
+    "updated_at": "2026-09-25 14:00:00",
+    "source": null
    },
    {
     "booking_id": "d9a69453-1a77-4564-8e56-02f57fbb2e5b",
@@ -1905,7 +2031,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-09-22 16:00:00",
-    "updated_at": "2026-09-25 16:00:00"
+    "updated_at": "2026-09-25 16:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "8d53e27a-66d4-400a-8bc3-3bc0a2391dde",
@@ -1920,7 +2047,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-09-25 16:00:00",
-    "updated_at": "2026-09-28 16:00:00"
+    "updated_at": "2026-09-28 16:00:00",
+    "source": null
    },
    {
     "booking_id": "4e9f513c-3948-419c-8cce-fd3a91d8fb6a",
@@ -1935,7 +2063,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-09-27 20:00:00",
-    "updated_at": "2026-09-28 20:00:00"
+    "updated_at": "2026-09-28 20:00:00",
+    "source": "GOOGLE"
    },
    {
     "booking_id": "2c8c7f7f-3969-4b62-b845-7df40b475fce",
@@ -1950,7 +2079,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-09-29 19:00:00",
-    "updated_at": "2026-10-01 19:00:00"
+    "updated_at": "2026-10-01 19:00:00",
+    "source": null
    },
    {
     "booking_id": "5683a5d3-42cd-4bb2-8399-61a0c37c2123",
@@ -1965,7 +2095,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-09-27 15:00:00",
-    "updated_at": "2026-10-03 15:00:00"
+    "updated_at": "2026-10-03 15:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "8602d34c-70c7-446c-ae85-63a6fd08f8c4",
@@ -1980,7 +2111,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-10-03 15:00:00",
-    "updated_at": "2026-10-07 15:00:00"
+    "updated_at": "2026-10-07 15:00:00",
+    "source": null
    },
    {
     "booking_id": "b25877ff-e0de-46a5-b373-bca18daa4887",
@@ -1995,7 +2127,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-10-06 14:00:00",
-    "updated_at": "2026-10-08 14:00:00"
+    "updated_at": "2026-10-08 14:00:00",
+    "source": null
    },
    {
     "booking_id": "f23c240c-fb50-4340-ba81-feca5fcb120a",
@@ -2010,7 +2143,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-10-05 14:00:00",
-    "updated_at": "2026-10-08 14:00:00"
+    "updated_at": "2026-10-08 14:00:00",
+    "source": null
    },
    {
     "booking_id": "1cbf852d-324d-459e-a78b-4dec5ba0bde3",
@@ -2025,7 +2159,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-10-07 15:00:00",
-    "updated_at": "2026-10-09 15:00:00"
+    "updated_at": "2026-10-09 15:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "66c448e0-aa7f-450a-8aeb-f5271a9ff08d",
@@ -2040,7 +2175,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-10-02 19:00:00",
-    "updated_at": "2026-10-09 19:00:00"
+    "updated_at": "2026-10-09 19:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "fa705dd2-a167-42c8-a7d4-d8a738d0b42d",
@@ -2055,7 +2191,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-10-07 21:00:00",
-    "updated_at": "2026-10-10 21:00:00"
+    "updated_at": "2026-10-10 21:00:00",
+    "source": "WEBSITE"
    },
    {
     "booking_id": "53b37d9d-d447-45e7-9adc-97d2ce0dbecf",
@@ -2070,7 +2207,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-10-08 20:00:00",
-    "updated_at": "2026-10-12 20:00:00"
+    "updated_at": "2026-10-12 20:00:00",
+    "source": "INSTAGRAM_OTHER"
    },
    {
     "booking_id": "f387a309-f4dd-4faf-942d-d8e90f7f4ac8",
@@ -2085,7 +2223,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-10-06 16:00:00",
-    "updated_at": "2026-10-13 16:00:00"
+    "updated_at": "2026-10-13 16:00:00",
+    "source": "INSTAGRAM_OTHER"
    },
    {
     "booking_id": "bbfc2e0c-47f3-4f49-a41c-28fc0b5c54b9",
@@ -2100,7 +2239,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-10-12 21:00:00",
-    "updated_at": "2026-10-14 21:00:00"
+    "updated_at": "2026-10-14 21:00:00",
+    "source": null
    },
    {
     "booking_id": "ff7ab182-a5f3-47ff-a767-25f4ab794f30",
@@ -2115,7 +2255,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-10-16 15:00:00",
-    "updated_at": "2026-10-17 15:00:00"
+    "updated_at": "2026-10-17 15:00:00",
+    "source": null
    },
    {
     "booking_id": "3b803da0-4f2c-41ff-ab85-52737f2ff9f9",
@@ -2130,7 +2271,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-10-14 20:00:00",
-    "updated_at": "2026-10-17 20:00:00"
+    "updated_at": "2026-10-17 20:00:00",
+    "source": null
    },
    {
     "booking_id": "c46fe5c4-fae9-4f35-878c-28cf15f23236",
@@ -2145,7 +2287,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-10-17 22:00:00",
-    "updated_at": "2026-10-19 22:00:00"
+    "updated_at": "2026-10-19 22:00:00",
+    "source": "REFERRAL"
    },
    {
     "booking_id": "a5e612ea-e671-4719-bcf8-117cb70474a7",
@@ -2160,7 +2303,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-10-19 21:00:00",
-    "updated_at": "2026-10-20 21:00:00"
+    "updated_at": "2026-10-20 21:00:00",
+    "source": "OTHER"
    },
    {
     "booking_id": "4ce6b3b2-c076-4c3e-9b99-3e865cd620d8",
@@ -2175,7 +2319,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-10-19 21:00:00",
-    "updated_at": "2026-10-20 21:00:00"
+    "updated_at": "2026-10-20 21:00:00",
+    "source": "REFERRAL"
    },
    {
     "booking_id": "c09b9de4-ba1a-4288-8c2b-5cd820a419f8",
@@ -2190,7 +2335,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-10-16 20:00:00",
-    "updated_at": "2026-10-22 20:00:00"
+    "updated_at": "2026-10-22 20:00:00",
+    "source": "TIKTOK"
    },
    {
     "booking_id": "e6237b60-4794-4a72-ab07-4f376462da15",
@@ -2205,7 +2351,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-10-20 22:00:00",
-    "updated_at": "2026-10-22 22:00:00"
+    "updated_at": "2026-10-22 22:00:00",
+    "source": null
    },
    {
     "booking_id": "65e48b67-6379-4693-a6aa-cb082390bf87",
@@ -2220,7 +2367,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-10-18 21:00:00",
-    "updated_at": "2026-10-23 21:00:00"
+    "updated_at": "2026-10-23 21:00:00",
+    "source": "INSTAGRAM_OTHER"
    },
    {
     "booking_id": "1326288a-3660-4a33-b30b-da3a94c6965b",
@@ -2235,7 +2383,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-10-19 14:00:00",
-    "updated_at": "2026-10-26 14:00:00"
+    "updated_at": "2026-10-26 14:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "6cc47807-5625-4e1e-9752-15e2f73558bf",
@@ -2250,7 +2399,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-10-24 15:00:00",
-    "updated_at": "2026-10-27 15:00:00"
+    "updated_at": "2026-10-27 15:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "861b9878-e533-4616-835b-02ab4fa79ee4",
@@ -2265,7 +2415,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-10-23 15:00:00",
-    "updated_at": "2026-10-28 15:00:00"
+    "updated_at": "2026-10-28 15:00:00",
+    "source": null
    },
    {
     "booking_id": "5ea3d3c4-308a-4f48-81eb-a4685730712d",
@@ -2280,7 +2431,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-10-25 21:00:00",
-    "updated_at": "2026-10-30 21:00:00"
+    "updated_at": "2026-10-30 21:00:00",
+    "source": null
    },
    {
     "booking_id": "4816069f-0363-4bd9-97d2-c06d853a6a4e",
@@ -2295,7 +2447,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-01 19:00:00",
-    "updated_at": "2026-11-05 19:00:00"
+    "updated_at": "2026-11-05 19:00:00",
+    "source": "INSTAGRAM_VIDEO"
    },
    {
     "booking_id": "e61ce70f-0b1e-492c-95b2-7afee9ee9b1d",
@@ -2310,7 +2463,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-03 21:00:00",
-    "updated_at": "2026-11-06 21:00:00"
+    "updated_at": "2026-11-06 21:00:00",
+    "source": null
    },
    {
     "booking_id": "3053276c-0923-4280-be82-a60e8bbb4cfa",
@@ -2325,7 +2479,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-08 14:00:00",
-    "updated_at": "2026-11-09 14:00:00"
+    "updated_at": "2026-11-09 14:00:00",
+    "source": null
    },
    {
     "booking_id": "0eb94192-5af5-429e-9cd7-70dbb8fa862f",
@@ -2340,7 +2495,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-04 16:00:00",
-    "updated_at": "2026-11-09 16:00:00"
+    "updated_at": "2026-11-09 16:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "7c9be5ea-74bf-41ba-9b0e-19cbe4a06858",
@@ -2355,7 +2511,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-07 21:00:00",
-    "updated_at": "2026-11-09 21:00:00"
+    "updated_at": "2026-11-09 21:00:00",
+    "source": "REFERRAL"
    },
    {
     "booking_id": "d3d69eca-2fd3-4404-959a-be4672720a06",
@@ -2370,7 +2527,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-06 21:00:00",
-    "updated_at": "2026-11-09 21:00:00"
+    "updated_at": "2026-11-09 21:00:00",
+    "source": null
    },
    {
     "booking_id": "29758762-db62-4b29-a02a-4e031ecd29b7",
@@ -2385,7 +2543,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-06 14:00:00",
-    "updated_at": "2026-11-10 14:00:00"
+    "updated_at": "2026-11-10 14:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "1c363631-816e-481d-ac34-39efa02bba3e",
@@ -2400,7 +2559,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-06 19:00:00",
-    "updated_at": "2026-11-10 19:00:00"
+    "updated_at": "2026-11-10 19:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "ff63eeaf-21d0-433e-b820-979479901aed",
@@ -2415,7 +2575,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-05 21:00:00",
-    "updated_at": "2026-11-11 21:00:00"
+    "updated_at": "2026-11-11 21:00:00",
+    "source": "INSTAGRAM_VIDEO"
    },
    {
     "booking_id": "f7d9ad32-f78e-4017-ac1f-85eb185a9abd",
@@ -2430,7 +2591,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-05 14:00:00",
-    "updated_at": "2026-11-12 14:00:00"
+    "updated_at": "2026-11-12 14:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "f6db1ccd-07d4-4b4d-8af3-44bae691509f",
@@ -2445,7 +2607,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-09 16:00:00",
-    "updated_at": "2026-11-12 16:00:00"
+    "updated_at": "2026-11-12 16:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "178cfc90-1f48-4b38-a356-5afb650d5375",
@@ -2460,7 +2623,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-10 19:00:00",
-    "updated_at": "2026-11-14 19:00:00"
+    "updated_at": "2026-11-14 19:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "c4bdf5cf-7d31-471c-b12e-434ad1962287",
@@ -2475,7 +2639,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-11 22:00:00",
-    "updated_at": "2026-11-14 22:00:00"
+    "updated_at": "2026-11-14 22:00:00",
+    "source": "GOOGLE"
    },
    {
     "booking_id": "bddc3772-0e93-482f-8ec5-748539e96dfd",
@@ -2490,7 +2655,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-11 20:00:00",
-    "updated_at": "2026-11-16 20:00:00"
+    "updated_at": "2026-11-16 20:00:00",
+    "source": null
    },
    {
     "booking_id": "29e655c2-b1ea-46a9-b153-5ed9169a7269",
@@ -2505,7 +2671,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-15 19:00:00",
-    "updated_at": "2026-11-20 19:00:00"
+    "updated_at": "2026-11-20 19:00:00",
+    "source": "GOOGLE"
    },
    {
     "booking_id": "4c734a75-a51e-4d14-a4b7-c8831e34a34d",
@@ -2520,7 +2687,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-20 14:00:00",
-    "updated_at": "2026-11-25 14:00:00"
+    "updated_at": "2026-11-25 14:00:00",
+    "source": null
    },
    {
     "booking_id": "f3ed1bdd-c92c-4ad4-9fe5-92ccdf1dee21",
@@ -2535,7 +2703,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-25 15:00:00",
-    "updated_at": "2026-11-26 15:00:00"
+    "updated_at": "2026-11-26 15:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "9e772fad-1f2a-484e-a695-b0546bd8714e",
@@ -2550,7 +2719,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-21 15:00:00",
-    "updated_at": "2026-11-26 15:00:00"
+    "updated_at": "2026-11-26 15:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "14887479-359e-48cb-a3c7-d0d963f9c738",
@@ -2565,7 +2735,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-21 21:00:00",
-    "updated_at": "2026-11-27 21:00:00"
+    "updated_at": "2026-11-27 21:00:00",
+    "source": null
    },
    {
     "booking_id": "a1bcb3fb-477c-4031-bf07-fef197f62c8b",
@@ -2580,7 +2751,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-27 15:00:00",
-    "updated_at": "2026-11-30 15:00:00"
+    "updated_at": "2026-11-30 15:00:00",
+    "source": null
    },
    {
     "booking_id": "6e0325b6-55fa-47ac-84d0-70b63b6ea2ed",
@@ -2595,7 +2767,8 @@
     "deposit_amount": "20000.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-28 15:00:00",
-    "updated_at": "2026-11-30 15:00:00"
+    "updated_at": "2026-11-30 15:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "4f4a1751-7db0-4c14-8ce0-8cae8fe7374c",
@@ -2610,7 +2783,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-30 22:00:00",
-    "updated_at": "2026-12-01 22:00:00"
+    "updated_at": "2026-12-01 22:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "6079aa5f-3ead-4988-9687-5571c8c74746",
@@ -2625,7 +2799,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-29 15:00:00",
-    "updated_at": "2026-12-02 15:00:00"
+    "updated_at": "2026-12-02 15:00:00",
+    "source": null
    },
    {
     "booking_id": "01e19210-e924-44d2-92f5-ae7025bccfd3",
@@ -2640,7 +2815,8 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-28 20:00:00",
-    "updated_at": "2026-12-04 20:00:00"
+    "updated_at": "2026-12-04 20:00:00",
+    "source": "RETURNING"
    },
    {
     "booking_id": "bdbaad2f-0263-4d8e-a12b-f048aa6ace31",
@@ -2655,309 +2831,385 @@
     "deposit_amount": "0.00",
     "fine_amount": "0.00",
     "created_at": "2026-11-30 22:00:00",
-    "updated_at": "2026-12-05 22:00:00"
+    "updated_at": "2026-12-05 22:00:00",
+    "source": "RETURNING"
    }
   ],
   "clients": [
    {
     "client_key": "2c4b3a60-93c9-47e8-8eec-cc850951866c",
-    "created_at": "2026-10-26 15:00:00"
+    "created_at": "2026-10-26 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "c665a4f7-0a13-453a-a372-a1bbc6bd1efa",
-    "created_at": "2026-10-20 15:00:00"
+    "created_at": "2026-10-20 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "c9e82233-6894-4e8e-b91e-e3a0428b3e38",
-    "created_at": "2026-08-01 15:00:00"
+    "created_at": "2026-08-01 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "8d844a27-0368-488d-a07e-31ef3594b220",
-    "created_at": "2026-07-26 15:00:00"
+    "created_at": "2026-07-26 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "ed9c0106-27b0-40f9-bab1-6c8828991d73",
-    "created_at": "2026-05-06 15:00:00"
+    "created_at": "2026-05-06 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "8a76050f-d1ea-417a-90b1-a97f00a15c2e",
-    "created_at": "2026-05-08 15:00:00"
+    "created_at": "2026-05-08 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "dce657b7-6250-40bd-9bb6-726decf59eb9",
-    "created_at": "2026-11-15 15:00:00"
+    "created_at": "2026-11-15 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "1bfd5d33-19ea-4fd9-8e87-2617b7e9640a",
-    "created_at": "2026-11-09 15:00:00"
+    "created_at": "2026-11-09 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "87b00047-4019-4cd7-9675-f2d1001d4bf2",
-    "created_at": "2026-09-26 15:00:00"
+    "created_at": "2026-09-26 15:00:00",
+    "is_erased": true
    },
    {
     "client_key": "40eb12ce-8313-4205-b219-f0bc55e6b2ce",
-    "created_at": "2026-04-22 15:00:00"
+    "created_at": "2026-04-22 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "a7c312c8-85ec-4f98-9c08-e4a99f136f70",
-    "created_at": "2026-05-27 15:00:00"
+    "created_at": "2026-05-27 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "ab80168a-88fe-4a74-a5a8-eccd7a5be2b8",
-    "created_at": "2026-04-09 15:00:00"
+    "created_at": "2026-04-09 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "2e1dee57-aa12-49e5-8fbd-af265c59d6e6",
-    "created_at": "2026-05-02 15:00:00"
+    "created_at": "2026-05-02 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "227c2a68-ddd2-488a-bc14-c5e1a08afab1",
-    "created_at": "2026-05-14 15:00:00"
+    "created_at": "2026-05-14 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "f2f3c09f-4f01-4dd0-8e65-738f22b8d6be",
-    "created_at": "2026-09-05 15:00:00"
+    "created_at": "2026-09-05 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "42480f19-9a7b-4f1e-8127-e1d5e350e9af",
-    "created_at": "2026-07-01 15:00:00"
+    "created_at": "2026-07-01 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "b6529bac-a4b4-48e0-9428-3da62754aecd",
-    "created_at": "2026-10-11 15:00:00"
+    "created_at": "2026-10-11 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "05463b77-79c4-48f3-8cff-54196bcb58df",
-    "created_at": "2026-05-12 15:00:00"
+    "created_at": "2026-05-12 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "c7748cd7-aaab-4a67-a996-36969973c8b3",
-    "created_at": "2026-09-07 15:00:00"
+    "created_at": "2026-09-07 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "fab9c5a6-6173-467e-ba70-85c2723419e1",
-    "created_at": "2026-05-12 15:00:00"
+    "created_at": "2026-05-12 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "74f201ee-cdec-4170-b0db-510a64fc70d6",
-    "created_at": "2026-09-02 15:00:00"
+    "created_at": "2026-09-02 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "c9e50cab-e11a-40f7-817e-c3a7d5987184",
-    "created_at": "2026-05-14 15:00:00"
+    "created_at": "2026-05-14 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "fc174f64-6c08-4b78-98a6-df362c8e3b2b",
-    "created_at": "2026-05-07 15:00:00"
+    "created_at": "2026-05-07 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "8dbbb7dd-2752-4927-8195-4112b3fed209",
-    "created_at": "2026-08-29 15:00:00"
+    "created_at": "2026-08-29 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "7127529b-9ef0-40f2-a6ab-d8fe21fad99a",
-    "created_at": "2026-04-13 15:00:00"
+    "created_at": "2026-04-13 15:00:00",
+    "is_erased": true
    },
    {
     "client_key": "af88691c-2b1a-42b4-a25d-9f7702fe9890",
-    "created_at": "2026-07-03 15:00:00"
+    "created_at": "2026-07-03 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "0c809da8-f663-4927-98f7-d18d5c2e4d03",
-    "created_at": "2026-09-09 15:00:00"
+    "created_at": "2026-09-09 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "a50f689e-3bc9-49fa-ab19-0c3647d34679",
-    "created_at": "2026-04-18 15:00:00"
+    "created_at": "2026-04-18 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "8b2ca7cb-3fe6-4a49-8c82-60f63d019763",
-    "created_at": "2026-06-01 15:00:00"
+    "created_at": "2026-06-01 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "fa72f362-fbeb-4916-868f-a764d1528ec9",
-    "created_at": "2026-08-06 15:00:00"
+    "created_at": "2026-08-06 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "1eea745a-72f2-45cb-95b5-8cbcd027e456",
-    "created_at": "2026-07-02 15:00:00"
+    "created_at": "2026-07-02 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "50a70dd5-40ba-4372-9d13-e51e9fcf6f9f",
-    "created_at": "2026-07-17 15:00:00"
+    "created_at": "2026-07-17 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "485235fb-adf6-4a97-95fc-1bbfad52ea6f",
-    "created_at": "2026-11-07 15:00:00"
+    "created_at": "2026-11-07 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "660b54c6-ae26-47fa-b8dc-70d07a39bc74",
-    "created_at": "2026-05-04 15:00:00"
+    "created_at": "2026-05-04 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "107f3daf-45f9-4f14-ab77-971f1f0ef3d7",
-    "created_at": "2026-05-15 15:00:00"
+    "created_at": "2026-05-15 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "018a6205-6175-440e-9790-c97e1ad89daa",
-    "created_at": "2026-08-08 15:00:00"
+    "created_at": "2026-08-08 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "64237c4e-9835-480b-abbd-d59f622c3730",
-    "created_at": "2026-04-11 15:00:00"
+    "created_at": "2026-04-11 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "178ed200-2971-4ff9-87fc-438499d8b17d",
-    "created_at": "2026-10-20 15:00:00"
+    "created_at": "2026-10-20 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "d00b3b4f-0e1f-4ef3-ad73-5bac5a0e9232",
-    "created_at": "2026-09-02 15:00:00"
+    "created_at": "2026-09-02 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "86a0d00d-03c4-4955-a651-507e845bdfb4",
-    "created_at": "2026-05-07 15:00:00"
+    "created_at": "2026-05-07 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "a736281e-36e3-4602-a99e-33ee58de84c4",
-    "created_at": "2026-04-10 15:00:00"
+    "created_at": "2026-04-10 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "d56e2a9a-1e5b-4aea-a131-44537c42505f",
-    "created_at": "2026-07-10 15:00:00"
+    "created_at": "2026-07-10 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "158529f1-35c3-40a6-a857-8f959227270d",
-    "created_at": "2026-10-09 15:00:00"
+    "created_at": "2026-10-09 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "7bf87631-bad3-445f-b160-86deaa6693f3",
-    "created_at": "2026-07-23 15:00:00"
+    "created_at": "2026-07-23 15:00:00",
+    "is_erased": true
    },
    {
     "client_key": "635e5715-dd46-4d05-824c-4ac284c3baa8",
-    "created_at": "2026-11-09 15:00:00"
+    "created_at": "2026-11-09 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "6d471429-cda0-46d0-9952-6c5a872f7e35",
-    "created_at": "2026-07-01 15:00:00"
+    "created_at": "2026-07-01 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "46d50f54-203c-4464-ba76-bf8654cbbbe7",
-    "created_at": "2026-05-25 15:00:00"
+    "created_at": "2026-05-25 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "0ab22c81-1af7-417c-81af-9d651c60a3de",
-    "created_at": "2026-10-23 15:00:00"
+    "created_at": "2026-10-23 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "697c392a-3204-4fe0-b6cd-3a79dbdebc6f",
-    "created_at": "2026-08-02 15:00:00"
+    "created_at": "2026-08-02 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "9dc392b7-53ca-40ec-b6ee-f8223bf1a393",
-    "created_at": "2026-04-22 15:00:00"
+    "created_at": "2026-04-22 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "ec70e19f-068e-45cf-a557-b221365e2bb2",
-    "created_at": "2026-08-31 15:00:00"
+    "created_at": "2026-08-31 15:00:00",
+    "is_erased": true
    },
    {
     "client_key": "58b3af6d-3c7b-46fc-b367-0fb4d5d5ce7e",
-    "created_at": "2026-10-15 15:00:00"
+    "created_at": "2026-10-15 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "170c0061-7fd3-48ce-8b3d-0867e3e65809",
-    "created_at": "2026-10-16 15:00:00"
+    "created_at": "2026-10-16 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "64a22488-7bf7-47ca-86fd-f1b7329ed00f",
-    "created_at": "2026-11-04 15:00:00"
+    "created_at": "2026-11-04 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "76e5b639-51ff-47c4-ad9c-971d96b2eb66",
-    "created_at": "2026-05-04 15:00:00"
+    "created_at": "2026-05-04 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "de93e348-c1de-42de-b4c5-fc677d51c15f",
-    "created_at": "2026-06-10 15:00:00"
+    "created_at": "2026-06-10 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "dc93d543-92ff-4c57-a662-3a40ddbd65d5",
-    "created_at": "2026-04-18 15:00:00"
+    "created_at": "2026-04-18 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "8e0670a4-a979-4ede-8f0a-9a4bb443e4d9",
-    "created_at": "2026-08-29 15:00:00"
+    "created_at": "2026-08-29 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "2b4598e4-59b2-4ada-b897-1e7511802098",
-    "created_at": "2026-05-20 15:00:00"
+    "created_at": "2026-05-20 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "012243f1-76de-49d9-8258-50de9c6582c9",
-    "created_at": "2026-09-19 15:00:00"
+    "created_at": "2026-09-19 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "f80bbaa2-eb8f-484b-835b-fc15ee640035",
-    "created_at": "2026-10-08 15:00:00"
+    "created_at": "2026-10-08 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "eb58141c-f7af-4977-84c7-f79c8dc8e720",
-    "created_at": "2026-05-06 15:00:00"
+    "created_at": "2026-05-06 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "8994991d-765c-4de2-8c32-667b3a368a5d",
-    "created_at": "2026-07-31 15:00:00"
+    "created_at": "2026-07-31 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "95da3c49-6dac-4566-ba86-3ffc8139eae6",
-    "created_at": "2026-06-29 15:00:00"
+    "created_at": "2026-06-29 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "6f5ea445-e453-49e2-8a7e-2b3bed22b015",
-    "created_at": "2026-09-22 15:00:00"
+    "created_at": "2026-09-22 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "313e30a3-8f41-4ca9-b350-21f50674bfb5",
-    "created_at": "2026-04-11 15:00:00"
+    "created_at": "2026-04-11 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "a5d11d8e-3fdd-4de1-a459-fc4e3d58b43c",
-    "created_at": "2026-05-10 15:00:00"
+    "created_at": "2026-05-10 15:00:00",
+    "is_erased": true
    },
    {
     "client_key": "f1a8d9c6-262c-4349-ac86-589324b7ff05",
-    "created_at": "2026-05-03 15:00:00"
+    "created_at": "2026-05-03 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "2fc37c10-e0d1-41e3-b7ba-5485e08b0ae1",
-    "created_at": "2026-05-11 15:00:00"
+    "created_at": "2026-05-11 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "e21fee15-8982-4adc-b047-7e638d3b1f8e",
-    "created_at": "2026-08-11 15:00:00"
+    "created_at": "2026-08-11 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "19d1dbc0-8b0c-4961-a787-a5c26ade5137",
-    "created_at": "2026-07-30 15:00:00"
+    "created_at": "2026-07-30 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "cede547a-3f86-4c85-8762-7765f095cf45",
-    "created_at": "2026-07-16 15:00:00"
+    "created_at": "2026-07-16 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "2a8f4111-ce84-4d48-b9d5-301868952401",
-    "created_at": "2026-05-19 15:00:00"
+    "created_at": "2026-05-19 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "c7f3d67d-873c-4988-b389-123dd02fde35",
-    "created_at": "2026-07-17 15:00:00"
+    "created_at": "2026-07-17 15:00:00",
+    "is_erased": false
    },
    {
     "client_key": "b161753d-9afc-42b5-be57-03e26d8444a9",
-    "created_at": "2026-07-13 15:00:00"
+    "created_at": "2026-07-13 15:00:00",
+    "is_erased": true
    }
   ],
   "staff": [

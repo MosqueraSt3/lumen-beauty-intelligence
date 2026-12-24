@@ -22,6 +22,7 @@ select
     deposit_amount,
     fine_amount,
     lead_time_days,
+    booking_source,
     family_visit_number,
     days_since_previous_family_visit,
     snapshot_on

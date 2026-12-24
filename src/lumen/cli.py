@@ -5,9 +5,10 @@ from __future__ import annotations
 import json
 import logging
 import tempfile
-from datetime import UTC, date, datetime
+from collections.abc import Iterable
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any
 
 import duckdb
 import httpx
@@ -24,7 +25,7 @@ from lumen.reports.clients import write_clients_report
 from lumen.reports.competition import write_report_file
 from lumen.reports.content import write_content_report
 from lumen.serving import export_serving
-from lumen.sources import dane, google_static_map
+from lumen.sources import dane, google_business, google_static_map, instagram, search_console, umami
 from lumen.sources.bookings_db import Fetcher, extract, fixture_fetcher, postgres_fetcher
 from lumen.storage import new_run_id, write_jsonl
 from lumen.warehouse import load_raw
@@ -38,6 +39,17 @@ report_app = typer.Typer(help="Reports for the business.", no_args_is_help=True)
 bookings_app = typer.Typer(help="Studio booking app (PostgreSQL).", no_args_is_help=True)
 export_app = typer.Typer(help="Exports for downstream tools.", no_args_is_help=True)
 dane_app = typer.Typer(help="DANE population projections (yearly).", no_args_is_help=True)
+umami_app = typer.Typer(help="Landing page visits (Umami share link, ADR 0010).", no_args_is_help=True)
+search_console_app = typer.Typer(
+    help="Google Search Console: searches that show the studio (ADR 0010).", no_args_is_help=True
+)
+google_business_app = typer.Typer(
+    help="Google Business Profile: Maps and Search views, actions, searches, review stars (ADR 0010).",
+    no_args_is_help=True,
+)
+instagram_app = typer.Typer(
+    help="Instagram: account reach, posts, followers and their demographics (ADR 0010).", no_args_is_help=True
+)
 content_app = typer.Typer(help="Weekly content ideas (trends + studio data, ADR 0009).", no_args_is_help=True)
 app.add_typer(competition_app, name="competition")
 app.add_typer(warehouse_app, name="warehouse")
@@ -46,10 +58,18 @@ app.add_typer(bookings_app, name="bookings")
 app.add_typer(export_app, name="export")
 app.add_typer(dane_app, name="dane")
 app.add_typer(content_app, name="content")
+app.add_typer(umami_app, name="umami")
+app.add_typer(search_console_app, name="search-console")
+app.add_typer(google_business_app, name="google-business")
+app.add_typer(instagram_app, name="instagram")
 
 DEFAULT_FIXTURE = PROJECT_ROOT / "tests" / "fixtures" / "google_places_ibague_fictional.json"
 BOOKINGS_FIXTURE = PROJECT_ROOT / "tests" / "fixtures" / "bookings_synthetic.json"
 DANE_FIXTURE = PROJECT_ROOT / "tests" / "fixtures" / "dane_population_ibague_2025_2027.json"
+UMAMI_FIXTURE = PROJECT_ROOT / "tests" / "fixtures" / "umami_fictional.json"
+SEARCH_CONSOLE_FIXTURE = PROJECT_ROOT / "tests" / "fixtures" / "search_console_fictional.json"
+GOOGLE_BUSINESS_FIXTURE = PROJECT_ROOT / "tests" / "fixtures" / "google_business_fictional.json"
+INSTAGRAM_FIXTURE = PROJECT_ROOT / "tests" / "fixtures" / "instagram_fictional.json"
 CONTENT_FIXTURE = PROJECT_ROOT / "tests" / "fixtures" / "content_ideas_fictional.json"
 OFFLINE_PSEUDONYM_KEY = b"offline-fixture-key-not-secret"
 
@@ -162,6 +182,235 @@ def bookings_extract(
                 save(fetch)
         except psycopg.OperationalError as exc:
             typer.echo(f"Cannot reach the booking database: {exc}", err=True)
+            raise typer.Exit(code=1) from None
+    typer.echo(f"Run {run_id} done.")
+
+
+@umami_app.command("extract")
+def umami_extract(
+    days: Annotated[int, typer.Option(min=1, max=180, help="Complete days to read, ending yesterday.")] = 90,
+    offline: Annotated[bool, typer.Option(help="Use the fictional fixture instead of Umami.")] = False,
+) -> None:
+    """Daily visits, referrers, clicks and UTMs of the landing page, into raw files."""
+    _guard_offline(offline)
+    settings = get_settings()
+    share_url = settings.umami_share_url
+    if not offline and share_url is None:
+        typer.echo("Set LUMEN_UMAMI_SHARE_URL in .env.", err=True)
+        raise typer.Exit(code=2)
+
+    run_id = new_run_id()
+    now = datetime.now(UTC)
+    stamp = {"run_id": run_id, "extracted_at": now.isoformat()}
+
+    def save(get: umami.Getter, today: date) -> None:
+        first = umami.first_tracked_day(get)
+        if first is None:
+            typer.echo("Umami has no data yet.")
+            return
+        fetched = list(umami.fetch_days(get, umami.days_to_fetch(first, today, days)))
+        if not fetched:
+            typer.echo("No complete day to read yet.")
+            return
+        for dataset, rows in (
+            ("daily_stats", [{**stamp, "day": d.day.isoformat(), **d.stats} for d in fetched]),
+            ("daily_metrics", [{**stamp, "day": d.day.isoformat(), **m} for d in fetched for m in d.metrics]),
+        ):
+            result = write_jsonl(
+                rows,
+                raw_dir=settings.raw_dir,
+                source="umami",
+                dataset=dataset,
+                run_id=run_id,
+                ingest_date=now.date().isoformat(),
+                allow_empty=True,
+            )
+            typer.echo(f"{dataset}: {result.records} rows")
+
+    if offline or share_url is None:
+        fixture_days = json.loads(UMAMI_FIXTURE.read_text(encoding="utf-8"))["days"]
+        save(umami.fixture_getter(UMAMI_FIXTURE), date.fromisoformat(max(fixture_days)) + timedelta(days=1))
+    else:
+        try:
+            for get in umami.share_getter(
+                share_url.get_secret_value(),
+                settings.umami_api_url,
+                settings.http_timeout_seconds,
+            ):
+                save(get, datetime.now(umami.BOGOTA).date())
+        except httpx.HTTPError as exc:
+            typer.echo(f"Cannot read Umami: {type(exc).__name__}", err=True)
+            raise typer.Exit(code=1) from None
+    typer.echo(f"Run {run_id} done.")
+
+
+@search_console_app.command("extract")
+def search_console_extract(
+    days: Annotated[int, typer.Option(min=1, max=480, help="Days to read, ending yesterday.")] = 90,
+    offline: Annotated[bool, typer.Option(help="Use the fictional fixture instead of Google.")] = False,
+) -> None:
+    """Clicks, impressions and position per day, search and page, for every visible property."""
+    _guard_offline(offline)
+    settings = get_settings()
+    client_file, token_file = settings.google_oauth_client_file, settings.google_oauth_token_file
+    if not offline and not (client_file.is_file() and token_file.is_file()):
+        typer.echo(f"Missing Google OAuth files in {client_file.parent} (see docs/adr/0010).", err=True)
+        raise typer.Exit(code=2)
+
+    run_id = new_run_id()
+    now = datetime.now(UTC)
+
+    def save(call: search_console.Caller, today: date) -> None:
+        start, end = search_console.days_to_fetch(today, days)
+        result = write_jsonl(
+            (
+                {"run_id": run_id, "extracted_at": now.isoformat(), **row}
+                for row in search_console.fetch(call, start, end)
+            ),
+            raw_dir=settings.raw_dir,
+            source="search_console",
+            dataset="daily",
+            run_id=run_id,
+            ingest_date=now.date().isoformat(),
+            allow_empty=True,
+        )
+        typer.echo(f"daily: {result.records} rows ({start} to {end})")
+
+    if offline:
+        save(search_console.fixture_caller(SEARCH_CONSOLE_FIXTURE), date(2026, 12, 11))
+    else:
+        try:
+            for call in search_console.oauth_caller(client_file, token_file, settings.http_timeout_seconds):
+                save(call, datetime.now(umami.BOGOTA).date())
+        except httpx.HTTPStatusError as exc:
+            typer.echo(f"Search Console refused the request: HTTP {exc.response.status_code}", err=True)
+            raise typer.Exit(code=1) from None
+        except httpx.HTTPError as exc:
+            typer.echo(f"Cannot reach Google: {type(exc).__name__}", err=True)
+            raise typer.Exit(code=1) from None
+    typer.echo(f"Run {run_id} done.")
+
+
+@google_business_app.command("extract")
+def google_business_extract(
+    days: Annotated[
+        int, typer.Option(min=1, max=google_business.MAX_DAYS, help="Days of metrics, ending yesterday.")
+    ] = 90,
+    months: Annotated[
+        int, typer.Option(min=1, max=18, help="Months of search terms, ending this month.")
+    ] = 6,
+    offline: Annotated[bool, typer.Option(help="Use the fictional fixture instead of Google.")] = False,
+) -> None:
+    """Daily views and actions, monthly search terms and review stars of every managed location."""
+    _guard_offline(offline)
+    settings = get_settings()
+    client_file, token_file = settings.google_oauth_client_file, settings.google_business_token_file
+    if not offline and not (client_file.is_file() and token_file.is_file()):
+        typer.echo(f"Missing Google OAuth files in {client_file.parent} (see docs/adr/0010).", err=True)
+        raise typer.Exit(code=2)
+
+    run_id = new_run_id()
+    now = datetime.now(UTC)
+
+    def write(dataset: str, rows: Iterable[dict[str, Any]]) -> int:
+        return write_jsonl(
+            ({"run_id": run_id, "extracted_at": now.isoformat(), **row} for row in rows),
+            raw_dir=settings.raw_dir,
+            source="google_business",
+            dataset=dataset,
+            run_id=run_id,
+            ingest_date=now.date().isoformat(),
+            allow_empty=True,
+        ).records
+
+    def save(call: google_business.Caller, today: date) -> None:
+        start, end = google_business.days_to_fetch(today, days)
+        names = google_business.locations(call)
+        n = write(
+            "daily_metrics", (r for loc in names for r in google_business.fetch_daily(call, loc, start, end))
+        )
+        typer.echo(f"daily_metrics: {n} rows ({start} to {end})")
+        month_list = google_business.months_to_fetch(today, months)
+        n = write(
+            "search_keywords",
+            (r for loc in names for m in month_list for r in google_business.fetch_keywords(call, loc, m)),
+        )
+        typer.echo(f"search_keywords: {n} rows ({month_list[0]:%Y-%m} to {month_list[-1]:%Y-%m})")
+        n = write("reviews", (r for loc in names for r in google_business.fetch_reviews(call, loc)))
+        typer.echo(f"reviews: {n} rows (stars and dates only)")
+
+    if offline:
+        save(google_business.fixture_caller(GOOGLE_BUSINESS_FIXTURE), date(2026, 12, 11))
+    else:
+        try:
+            for call in google_business.oauth_caller(client_file, token_file, settings.http_timeout_seconds):
+                save(call, datetime.now(umami.BOGOTA).date())
+        except httpx.HTTPStatusError as exc:
+            typer.echo(
+                f"Google Business Profile refused the request: HTTP {exc.response.status_code}", err=True
+            )
+            raise typer.Exit(code=1) from None
+        except httpx.HTTPError as exc:
+            typer.echo(f"Cannot reach Google: {type(exc).__name__}", err=True)
+            raise typer.Exit(code=1) from None
+
+
+@instagram_app.command("extract")
+def instagram_extract(
+    days: Annotated[
+        int, typer.Option(min=1, max=instagram.MAX_DAYS, help="Days of account metrics, ending yesterday.")
+    ] = 30,
+    offline: Annotated[bool, typer.Option(help="Use the fictional fixture instead of Meta.")] = False,
+) -> None:
+    """Daily account metrics, profile, posts with their counts and follower demographics."""
+    _guard_offline(offline)
+    settings = get_settings()
+    token_file = settings.instagram_token_file
+    if not offline and not token_file.is_file():
+        typer.echo(
+            f"Missing Instagram token {token_file.name} in {token_file.parent} (see docs/adr/0010).", err=True
+        )
+        raise typer.Exit(code=2)
+
+    run_id = new_run_id()
+    now = datetime.now(UTC)
+
+    def write(dataset: str, rows: Iterable[dict[str, Any]]) -> int:
+        return write_jsonl(
+            ({"run_id": run_id, "extracted_at": now.isoformat(), **row} for row in rows),
+            raw_dir=settings.raw_dir,
+            source="instagram",
+            dataset=dataset,
+            run_id=run_id,
+            ingest_date=now.date().isoformat(),
+            allow_empty=True,
+        ).records
+
+    def save(call: instagram.Caller, today: date) -> None:
+        account = instagram.account_id(call)
+        day_list = instagram.days_to_fetch(today, days)
+        n = write("account_daily", (r for d in day_list for r in instagram.fetch_day(call, account, d)))
+        typer.echo(f"account_daily: {n} rows ({day_list[0]} to {day_list[-1]})")
+        write("profile", [instagram.fetch_profile(call, account)])
+        n = write("posts", instagram.fetch_posts(call, account))
+        typer.echo(f"posts: {n} rows (counts only, no captions)")
+        n = write("follower_demographics", instagram.fetch_demographics(call, account))
+        typer.echo(f"follower_demographics: {n} rows")
+
+    if offline:
+        save(instagram.fixture_caller(INSTAGRAM_FIXTURE), date(2026, 12, 11))
+    else:
+        try:
+            for call in instagram.token_caller(token_file, settings.http_timeout_seconds):
+                save(call, datetime.now(instagram.BOGOTA).date())
+        except httpx.HTTPStatusError as exc:
+            typer.echo(f"Instagram refused the request: HTTP {exc.response.status_code}", err=True)
+            raise typer.Exit(code=1) from None
+        except httpx.HTTPError as exc:
+            typer.echo(f"Cannot reach Meta: {type(exc).__name__}", err=True)
+            raise typer.Exit(code=1) from None
+        except LookupError as exc:
+            typer.echo(str(exc), err=True)
             raise typer.Exit(code=1) from None
     typer.echo(f"Run {run_id} done.")
 

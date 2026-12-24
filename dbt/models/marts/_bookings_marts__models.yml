@@ -4,6 +4,14 @@ models:
   - name: fct_bookings
     description: One row per booking from the studio's booking app, with family, local time and revenue.
     columns:
+      - name: booking_source
+        description: >
+          How the client heard of the studio, as recorded in the booking app ("Cómo nos conoció"). Null when it
+          was not recorded. Only as good as the habit of filling it in.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [instagram_video, instagram_other, tiktok, facebook, website, whatsapp_status, referral, google, walk_in, returning, other]
       - name: booking_id
         data_tests: [unique, not_null]
       - name: service_family
@@ -29,12 +37,13 @@ models:
         description: >
           booked (has an upcoming booking), active (inside the cycle), due (past the cycle), at_risk
           (`at_risk_after_due_days` past it), lapsed (`lapsed_after_due_days` past it), add_ons_only,
-          never_completed. Same rule as the booking app's follow-up list.
+          never_completed. Same rule as the booking app's follow-up list. erased: the client's data was erased
+          in the app; her bookings still count, but she is never contacted.
         data_tests:
           - not_null
           - accepted_values:
               arguments:
-                values: [booked, active, due, at_risk, lapsed, add_ons_only, never_completed]
+                values: [erased, booked, active, due, at_risk, lapsed, add_ons_only, never_completed]
       - name: expected_cycle_days
         description: The client's cycle in days; see `cycle_source`.
       - name: cycle_source
@@ -179,7 +188,8 @@ unit_tests:
   - name: client_cycle_status_covers_every_case
     description: >
       Status on 2026-12-05 for a 21-day lash cycle, plus the special cases. A first micropigmentation
-      session 25 days ago is still inside its 45-day touch-up window.
+      session 25 days ago is still inside its 45-day touch-up window. A client whose data was erased is never
+      due, whatever her dates.
     model: dim_clients
     given:
       - input: ref('int_bookings__enriched')
@@ -195,6 +205,11 @@ unit_tests:
           addons,2026-11-01,completed,true,add_ons,Adicionales,,15000,,2026-12-05
           never,2026-11-20,cancelled,false,lashes,Pestañas,21,0,,2026-12-05
           micro_new,2026-11-10,completed,true,micropigmentation,Micropigmentación,365,250000,,2026-12-05
+          erased,2026-06-01,completed,true,lashes,Pestañas,21,90000,,2026-12-05
+      - input: ref('stg_bookings_db__clients')
+        rows:
+          - { client_key: lapsed, is_erased: false }
+          - { client_key: erased, is_erased: true }
       - input: ref('int_family_cycles')
         rows:
           - { service_family: lashes, cycle_days_used: 21, first_visit_cycle_days: null }
@@ -209,3 +224,4 @@ unit_tests:
         - { client_key: addons, cycle_status: add_ons_only }
         - { client_key: never, cycle_status: never_completed }
         - { client_key: micro_new, cycle_status: active }
+        - { client_key: erased, cycle_status: erased }

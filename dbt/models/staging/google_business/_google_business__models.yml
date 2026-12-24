@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: stg_google_business__daily_metrics
+    description: >
+      Daily views of the profile on Google Maps and Search (phone and computer) and the actions taken from it:
+      calls, direction requests, website clicks, chats and bookings. A day without a value is 0.
+    data_tests:
+      - unique_combination:
+          arguments: { columns: [location, day, metric] }
+    columns:
+      - name: metric
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - business_impressions_desktop_maps
+                  - business_impressions_desktop_search
+                  - business_impressions_mobile_maps
+                  - business_impressions_mobile_search
+                  - call_clicks
+                  - business_direction_requests
+                  - website_clicks
+                  - business_conversations
+                  - business_bookings
+      - name: metric_group
+        description: views (the profile was shown) or actions (someone did something from it).
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [views, actions]
+      - name: value
+        data_tests:
+          - not_null
+
+  - name: stg_google_business__search_keywords
+    description: >
+      Search terms that showed the profile in each month and how often. For rare terms Google gives only a
+      lower bound: then below_threshold is true and impressions is that bound.
+    data_tests:
+      - unique_combination:
+          arguments: { columns: [location, month, keyword] }
+    columns:
+      - name: impressions
+        data_tests:
+          - not_null
+      - name: below_threshold
+        data_tests:
+          - not_null
+
+  - name: stg_google_business__reviews
+    description: >
+      One row per review on the profile: stars and dates. The reviewer and the text are never read into Lumen.
+    columns:
+      - name: review_id
+        data_tests:
+          - unique
+          - not_null
+      - name: stars
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+      - name: created_day
+        description: Day the review was written, in Bogotá time.

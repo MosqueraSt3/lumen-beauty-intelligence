@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: search_console
+    description: >
+      Daily Search Console aggregates for every property the owner's account can read: the website and the
+      Instagram and TikTok creator profiles. Read by `lumen search-console extract` (ADR 0010). Each run
+      rereads recent days; the newest run wins per property and day.
+    schema: raw
+    config:
+      loaded_at_field: extracted_at
+      freshness:
+        warn_after: { count: 8, period: day }
+        error_after: { count: 15, period: day }
+    tables:
+      - name: search_console__daily
